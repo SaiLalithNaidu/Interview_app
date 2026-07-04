@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   BookOpen,
   Book,
+  Layers,
   HelpCircle,
   Clock,
   PlusCircle,
@@ -15,6 +16,7 @@ import {
 import Dashboard from './components/Dashboard';
 import QuestionReader from './components/QuestionReader';
 import ReactBookView from './components/ReactBookView';
+import Flashcards from './components/Flashcards';
 import QuizView from './components/QuizView';
 import MockInterview from './components/MockInterview';
 import CustomCreator from './components/CustomCreator';
@@ -187,7 +189,8 @@ function App() {
   const navTabs = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'questions', label: 'Questions', icon: BookOpen },
-    // { id: 'pdfBook', label: 'React PDF Book', icon: Book },
+    { id: 'pdfBook', label: 'React PDF Book', icon: Book },
+    { id: 'flashcards', label: 'Flashcards', icon: Layers },
     { id: 'quiz', label: 'Coding Quiz', icon: HelpCircle },
     { id: 'mock', label: 'Mock Test', icon: Clock },
     { id: 'creator', label: 'Custom Qs', icon: PlusCircle },
@@ -327,6 +330,13 @@ function App() {
 
         {activeTab === 'pdfBook' && (
           <ReactBookView />
+        )}
+
+        {activeTab === 'flashcards' && (
+          <Flashcards 
+            questions={allQuestions}
+            topic={topic}
+          />
         )}
 
         {activeTab === 'quiz' && (
