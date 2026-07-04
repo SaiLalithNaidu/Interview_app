@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "React State Batching and Updates",
+    "code": "import React, { useState } from 'react';\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n\n  const handleIncrement = () => {\n    setCount(count + 1);\n    setCount(count + 1);\n    setCount(prev => prev + 1);\n  };\n\n  return (\n    <button onClick={handleIncrement}>Count: {count}</button>\n  );\n}",
+    "options": [
+      { "key": "1", "text": "Count: 3 on first click" },
+      { "key": "2", "text": "Count: 2 on first click" },
+      { "key": "3", "text": "Count: 1 on first click" },
+      { "key": "4", "text": "Count: 0 on first click" }
+    ],
+    "answer": "2",
+    "explanation": "State updates in React are batched. The first two updates `setCount(count + 1)` read the initial count (0) from the closure, so both request to set state to `0 + 1 = 1`. The third update uses a functional state updater `setCount(prev => prev + 1)`. The functional updater receives the updated state in the queue (which is 1) and adds 1 to it, resulting in 2. Therefore, count becomes 2 on the first click.",
+    "tags": ["State Updates", "Batching"]
+  },
+  {
+    "id": 2,
+    "title": "UseEffect Cleanup and Execution Order",
+    "code": "import React, { useState, useEffect } from 'react';\n\nexport default function App() {\n  const [value, setValue] = useState(0);\n\n  useEffect(() => {\n    console.log('Effect:' + value);\n    return () => {\n      console.log('Cleanup:' + value);\n    };\n  }, [value]);\n\n  return (\n    <button onClick={() => setValue(1)}>Trigger: {value}</button>\n  );\n}",
+    "options": [
+      { "key": "1", "text": "Effect:0 -> Cleanup:0 -> Effect:1" },
+      { "key": "2", "text": "Effect:0 -> Effect:1 -> Cleanup:0" },
+      { "key": "3", "text": "Effect:0 -> Cleanup:1 -> Effect:1" },
+      { "key": "4", "text": "Effect:0 -> Cleanup:0 -> Effect:1 (only on click)" }
+    ],
+    "answer": "4",
+    "explanation": "On mount, the effect runs and logs `Effect:0`. When the button is clicked, `value` changes to 1, causing a re-render. Before executing the new effect, React runs the cleanup function of the previous render which captures the previous state in its closure, logging `Cleanup:0`. Then the new effect executes and logs `Effect:1`. Thus, the click outputs `Cleanup:0` followed by `Effect:1`.",
+    "tags": ["Effects", "Lifecycle"]
+  },
+  {
+    "id": 3,
+    "title": "Component Keys and Unmounting",
+    "code": "import React, { useState } from 'react';\n\nfunction Box({ name }) {\n  const [val] = useState(() => Math.random());\n  return <div>{name}: {val.toFixed(2)}</div>;\n}\n\nexport default function App() {\n  const [toggle, setToggle] = useState(false);\n  return (\n    <div>\n      <Box name=\"Box A\" key={toggle ? 'x' : 'y'} />\n      <button onClick={() => setToggle(!toggle)}>Toggle</button>\n    </div>\n  );\n}",
+    "options": [
+      { "key": "1", "text": "The random value changes on every click" },
+      { "key": "2", "text": "The random value remains the same because state is persisted" },
+      { "key": "3", "text": "Box A is unmounted and remounted, resetting its state and changing the random value" },
+      { "key": "4", "text": "React throws a Duplicate Key warning" }
+    ],
+    "answer": "3",
+    "explanation": "In React, changing the `key` prop of a component forces React to destroy the existing component instance (unmount) and mount a fresh one. Because the component is unmounted, its internal state is destroyed, and the random value is regenerated upon remount. Thus, clicking toggle resets the box value.",
+    "tags": ["Keys", "State Persistence"]
+  },
+  {
+    "id": 4,
+    "title": "Updating State during Render",
+    "code": "import React, { useState } from 'react';\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  if (count < 5) {\n    setCount(count + 1);\n  }\n  return <div>Count: {count}</div>;\n}",
+    "options": [
+      { "key": "1", "text": "Infinite re-render loop crashing the browser" },
+      { "key": "2", "text": "Renders 'Count: 5' directly and safely" },
+      { "key": "3", "text": "Renders 'Count: 0' and stops" },
+      { "key": "4", "text": "React throws a 'Render limits exceeded' exception" }
+    ],
+    "answer": "2",
+    "explanation": "React allows calling a state setter function *during* the render phase if it is guarded. When you set state during render, React will immediately abort the current render and restart the render phase with the updated state, without committing the partial render to the DOM or running effects. This loop continues until `count` is 5, at which point the guard is false and it commits 'Count: 5' to the screen.",
+    "tags": ["Render Phase", "Advanced Updates"]
+  },
+  {
+    "id": 5,
+    "title": "Ref Object Updates and Rendering",
+    "code": "import React, { useRef, useState } from 'react';\n\nexport default function App() {\n  const countRef = useRef(0);\n  const [, forceUpdate] = useState({});\n\n  const handleIncrement = () => {\n    countRef.current += 1;\n  };\n\n  return (\n    <div>\n      <span>Ref: {countRef.current}</span>\n      <button onClick={handleIncrement}>Increment Ref</button>\n      <button onClick={() => forceUpdate({})}>Force Render</button>\n    </div>\n  );\n}",
+    "options": [
+      { "key": "1", "text": "Clicking 'Increment Ref' updates the display in real-time" },
+      { "key": "2", "text": "Ref updates are batched and update when state renders" },
+      { "key": "3", "text": "The display updates to show the incremented ref only when clicking 'Force Render'" },
+      { "key": "4", "text": "Ref.current remains 0 because it cannot be modified" }
+    ],
+    "answer": "3",
+    "explanation": "Updating the `current` property of a `useRef` object does NOT trigger a component re-render. The value is updated in memory instantly, but the DOM does not reflect it until the component re-renders for some other reason. Clicking 'Force Render' triggers a state update, causing the component to render and read the updated `countRef.current` value from memory.",
+    "tags": ["useRef", "Re-rendering"]
+  }
+]

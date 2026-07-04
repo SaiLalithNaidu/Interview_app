@@ -1,0 +1,2394 @@
+[
+  {
+    "id": 1,
+    "title": "What is the output of below code",
+    "code": "var car = new Vehicle(\"Honda\", \"white\", \"2010\", \"UK\");\r\nconsole.log(car);\r\n\r\nfunction Vehicle(model, color, year, country) {\r\n  this.model = model;\r\n  this.color = color;\r\n  this.year = year;\r\n  this.country = country;\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "Undefined"
+      },
+      {
+        "key": "2",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "3",
+        "text": "null"
+      },
+      {
+        "key": "4",
+        "text": "{model: \"Honda\", color: \"white\", year: \"2010\", country: \"UK\"}"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The function declarations are hoisted similar to any variables. So the placement for `Vehicle` function declaration doesn't make any difference.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "What is the output of below code",
+    "code": "function foo() {\r\n  let x = (y = 0);\r\n  x++;\r\n  y++;\r\n  return x;\r\n}\r\n\r\nconsole.log(foo(), typeof x, typeof y);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1, undefined and undefined"
+      },
+      {
+        "key": "2",
+        "text": "ReferenceError: X is not defined"
+      },
+      {
+        "key": "3",
+        "text": "1, undefined and number"
+      },
+      {
+        "key": "4",
+        "text": "1, number and number"
+      }
+    ],
+    "answer": "3",
+    "explanation": "Of course the return value of `foo()` is 1 due to the increment operator. But the statement `let x = y = 0` declares a local variable x. Whereas y declared as a global variable accidentally. This statement is equivalent to,\r\n\r\n```javascript\r\nlet x;\r\nwindow.y = 0;\r\nx = window.y;\r\n```\r\n\r\nSince the block scoped variable x is undefined outside of the function, the type will be undefined too. Whereas the global variable `y` is available outside the function, the value is 0 and type is number.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "What is the output of below code",
+    "code": "function main() {\r\n  console.log(\"A\");\r\n  setTimeout(function print() {\r\n    console.log(\"B\");\r\n  }, 0);\r\n  console.log(\"C\");\r\n}\r\nmain();",
+    "options": [
+      {
+        "key": "1",
+        "text": "A, B and C"
+      },
+      {
+        "key": "2",
+        "text": "B, A and C"
+      },
+      {
+        "key": "3",
+        "text": "A and C"
+      },
+      {
+        "key": "4",
+        "text": "A, C and B"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The statements order is based on the event loop mechanism. The order of statements follows the below order,\r\n\r\n1. At first, the main function is pushed to the stack.\r\n2. Then the browser pushes the first statement of the main function( i.e, A's console.log) to the stack, executing and popping out immediately.\r\n3. But `setTimeout` statement moved to Browser API to apply the delay for callback.\r\n4. In the meantime, C's console.log added to stack, executed and popped out.\r\n5. The callback of `setTimeout` moved from Browser API to message queue.\r\n6. The `main` function popped out from stack because there are no statements to execute\r\n7. The callback moved from message queue to the stack since the stack is empty.\r\n8. The `console.log` for B is added to the stack and display on the console.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "What is the output of below equality check",
+    "code": "console.log(0.1 + 0.2 === 0.3);",
+    "options": [
+      {
+        "key": "1",
+        "text": "false"
+      },
+      {
+        "key": "2",
+        "text": "true"
+      }
+    ],
+    "answer": "1",
+    "explanation": "This is due to the float point math problem. Since the floating point numbers are encoded in binary format, the addition operations on them lead to rounding errors. Hence, the comparison of floating points doesn't give expected results.\r\nYou can find more details about the explanation here [0.30000000000000004.com/](https://0.30000000000000004.com/)",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Type Coercion"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "What is the output of below code",
+    "code": "var y = 1;\r\nif (function f() {}) {\r\n  y += typeof f;\r\n}\r\nconsole.log(y);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1function"
+      },
+      {
+        "key": "2",
+        "text": "1object"
+      },
+      {
+        "key": "3",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "4",
+        "text": "1undefined"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The main points in the above code snippets are,\r\n\r\n1. You can see function expression instead function declaration inside if statement. So it always returns true.\r\n2. Since it is not declared(or assigned) anywhere, f is undefined and typeof f is undefined too.\r\n\r\nIn other words, it is same as\r\n\r\n```javascript\r\nvar y = 1;\r\nif (\"foo\") {\r\n  y += typeof f;\r\n}\r\nconsole.log(y);\r\n```\r\n\r\n**Note:** It returns 1object for MS Edge browser",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "What is the output of below code",
+    "code": "function foo() {\r\n  return;\r\n  {\r\n    message: \"Hello World\";\r\n  }\r\n}\r\nconsole.log(foo());",
+    "options": [
+      {
+        "key": "1",
+        "text": "Hello World"
+      },
+      {
+        "key": "2",
+        "text": "Object {message: \"Hello World\"}"
+      },
+      {
+        "key": "3",
+        "text": "Undefined"
+      },
+      {
+        "key": "4",
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": "3",
+    "explanation": "This is a semicolon issue. Normally semicolons are optional in JavaScript. So if there are any statements(in this case, return) missing semicolon, it is automatically inserted immediately. Hence, the function returned as undefined.\r\n\r\nWhereas if the opening curly brace is along with the return keyword then the function is going to be returned as expected.\r\n\r\n```javascript\r\nfunction foo() {\r\n  return {\r\n    message: \"Hello World\",\r\n  };\r\n}\r\nconsole.log(foo()); // {message: \"Hello World\"}\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "What is the output of below code",
+    "code": "var myChars = [\"a\", \"b\", \"c\", \"d\"];\r\ndelete myChars[0];\r\nconsole.log(myChars);\r\nconsole.log(myChars[0]);\r\nconsole.log(myChars.length);",
+    "options": [
+      {
+        "key": "1",
+        "text": "[empty, 'b', 'c', 'd'], empty, 3"
+      },
+      {
+        "key": "2",
+        "text": "[null, 'b', 'c', 'd'], empty, 3"
+      },
+      {
+        "key": "3",
+        "text": "[empty, 'b', 'c', 'd'], undefined, 4"
+      },
+      {
+        "key": "4",
+        "text": "[null, 'b', 'c', 'd'], undefined, 4"
+      }
+    ],
+    "answer": "3",
+    "explanation": "The `delete` operator will delete the object property but it will not reindex the array or change its length. So the number or elements or length of the array won't be changed.\r\nIf you try to print myChars then you can observe that it doesn't set an undefined value, rather the property is removed from the array. The newer versions of Chrome use `empty` instead of `undefined` to make the difference a bit clearer.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "What is the output of below code in latest Chrome",
+    "code": "var array1 = new Array(3);\r\nconsole.log(array1);\r\n\r\nvar array2 = [];\r\narray2[2] = 100;\r\nconsole.log(array2);\r\n\r\nvar array3 = [, , ,];\r\nconsole.log(array3);",
+    "options": [
+      {
+        "key": "1",
+        "text": "[undefined × 3], [undefined × 2, 100], [undefined × 3]"
+      },
+      {
+        "key": "2",
+        "text": "[empty × 3], [empty × 2, 100], [empty × 3]"
+      },
+      {
+        "key": "3",
+        "text": "[null × 3], [null × 2, 100], [null × 3]"
+      },
+      {
+        "key": "4",
+        "text": "[], [100], []"
+      }
+    ],
+    "answer": "2",
+    "explanation": "The latest chrome versions display `sparse array`(they are filled with holes) using this empty x n notation. Whereas the older versions have undefined x n notation.\r\n**Note:** The latest version of FF displays `n empty slots` notation.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "What is the output of below code",
+    "code": "const obj = {\r\n  prop1: function () {\r\n    return 0;\r\n  },\r\n  prop2() {\r\n    return 1;\r\n  },\r\n  [\"prop\" + 3]() {\r\n    return 2;\r\n  },\r\n};\r\n\r\nconsole.log(obj.prop1());\r\nconsole.log(obj.prop2());\r\nconsole.log(obj.prop3());",
+    "options": [
+      {
+        "key": "1",
+        "text": "0, 1, 2"
+      },
+      {
+        "key": "2",
+        "text": "0, { return 1 }, 2"
+      },
+      {
+        "key": "3",
+        "text": "0, { return 1 }, { return 2 }"
+      },
+      {
+        "key": "4",
+        "text": "0, 1, undefined"
+      }
+    ],
+    "answer": "1",
+    "explanation": "ES6 provides method definitions and property shorthands for objects. So both prop2 and prop3 are treated as regular function values.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "What is the output of below code",
+    "code": "console.log(1 < 2 < 3);\r\nconsole.log(3 > 2 > 1);",
+    "options": [
+      {
+        "key": "1",
+        "text": "true, true"
+      },
+      {
+        "key": "2",
+        "text": "true, false"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError, SyntaxError,"
+      },
+      {
+        "key": "4",
+        "text": "false, false"
+      }
+    ],
+    "answer": "2",
+    "explanation": "The important point is that if the statement contains the same operators(e.g, < or >) then it can be evaluated from left to right.\r\nThe first statement follows the below order,\r\n\r\n1. console.log(1 < 2 < 3);\r\n2. console.log(true < 3);\r\n3. console.log(1 < 3); // True converted as `1` during comparison\r\n4. True\r\n\r\nWhereas the second statement follows the below order,\r\n\r\n1. console.log(3 > 2 > 1);\r\n2. console.log(true > 1);\r\n3. console.log(1 > 1); // False converted as `0` during comparison\r\n4. False",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "What is the output of below code in non-strict mode",
+    "code": "function printNumbers(first, second, first) {\r\n  console.log(first, second, first);\r\n}\r\nprintNumbers(1, 2, 3);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1, 2, 3"
+      },
+      {
+        "key": "2",
+        "text": "3, 2, 3"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError: Duplicate parameter name not allowed in this context"
+      },
+      {
+        "key": "4",
+        "text": "1, 2, 1"
+      }
+    ],
+    "answer": "2",
+    "explanation": "In non-strict mode, the regular JavaScript functions allow duplicate named parameters. The above code snippet has duplicate parameters on 1st and 3rd parameters.\r\nThe value of the first parameter is mapped to the third argument which is passed to the function. Hence, the 3rd argument overrides the first parameter.\r\n\r\n**Note:** In strict mode, duplicate parameters will throw a Syntax Error.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "What is the output of below code",
+    "code": "const printNumbersArrow = (first, second, first) => {\r\n  console.log(first, second, first);\r\n};\r\nprintNumbersArrow(1, 2, 3);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1, 2, 3"
+      },
+      {
+        "key": "2",
+        "text": "3, 2, 3"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError: Duplicate parameter name not allowed in this context"
+      },
+      {
+        "key": "4",
+        "text": "1, 2, 1"
+      }
+    ],
+    "answer": "3",
+    "explanation": "Unlike regular functions, the arrow functions doesn't not allow duplicate parameters in either strict or non-strict mode. So you can see `SyntaxError` in the console.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 13,
+    "title": "What is the output of below code",
+    "code": "const arrowFunc = () => arguments.length;\r\nconsole.log(arrowFunc(1, 2, 3));",
+    "options": [
+      {
+        "key": "1",
+        "text": "ReferenceError: arguments is not defined"
+      },
+      {
+        "key": "2",
+        "text": "3"
+      },
+      {
+        "key": "3",
+        "text": "undefined"
+      },
+      {
+        "key": "4",
+        "text": "null"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Arrow functions do not have an `arguments, super, this, or new.target` bindings. So any reference to `arguments` variable tries to resolve to a binding in a lexically enclosing environment. In this case, the arguments variable is not defined outside of the arrow function. Hence, you will receive a reference error.\r\n\r\nWhere as the normal function provides the number of arguments passed to the function\r\n\r\n```javascript\r\nconst func = function () {\r\n  return arguments.length;\r\n};\r\nconsole.log(func(1, 2, 3));\r\n```\r\n\r\nBut If you still want to use an arrow function then rest operator on arguments provides the expected arguments\r\n\r\n```javascript\r\nconst arrowFunc = (...args) => args.length;\r\nconsole.log(arrowFunc(1, 2, 3));\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "What is the output of below code",
+    "code": "console.log(String.prototype.trimLeft.name === \"trimLeft\");\r\nconsole.log(String.prototype.trimLeft.name === \"trimStart\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "True, False"
+      },
+      {
+        "key": "2",
+        "text": "False, True"
+      }
+    ],
+    "answer": "2",
+    "explanation": "In order to be consistent with functions like `String.prototype.padStart`, the standard method name for trimming the whitespaces is considered as `trimStart`. Due to web web compatibility reasons, the old method name 'trimLeft' still acts as an alias for 'trimStart'. Hence, the prototype for 'trimLeft' is always 'trimStart'",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "What is the output of below code",
+    "code": "console.log(Math.max());",
+    "options": [
+      {
+        "key": "1",
+        "text": "undefined"
+      },
+      {
+        "key": "2",
+        "text": "Infinity"
+      },
+      {
+        "key": "3",
+        "text": "0"
+      },
+      {
+        "key": "4",
+        "text": "-Infinity"
+      }
+    ],
+    "answer": "4",
+    "explanation": "-Infinity is the initial comparant because almost every other value is bigger. So when no arguments are provided, -Infinity is going to be returned.\r\n**Note:** Zero number of arguments is a valid case.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "What is the output of below code",
+    "code": "console.log(10 == [10]);\r\nconsole.log(10 == [[[[[[[10]]]]]]]);",
+    "options": [
+      {
+        "key": "1",
+        "text": "True, True"
+      },
+      {
+        "key": "2",
+        "text": "True, False"
+      },
+      {
+        "key": "3",
+        "text": "False, False"
+      },
+      {
+        "key": "4",
+        "text": "False, True"
+      }
+    ],
+    "answer": "1",
+    "explanation": "As per the comparison algorithm in the ECMAScript specification(ECMA-262), the above expression converted into JS as below\r\n\r\n```javascript\r\n10 === Number([10].valueOf().toString()); // 10\r\n```\r\n\r\nSo it doesn't matter about number brackets([]) around the number, it is always converted to a number in the expression.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "What is the output of below code",
+    "code": "console.log(10 + \"10\");\r\nconsole.log(10 - \"10\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "20, 0"
+      },
+      {
+        "key": "2",
+        "text": "1010, 0"
+      },
+      {
+        "key": "3",
+        "text": "1010, 10-10"
+      },
+      {
+        "key": "4",
+        "text": "NaN, NaN"
+      }
+    ],
+    "answer": "2",
+    "explanation": "The concatenation operator(+) is applicable for both number and string types. So if any operand is string type then both operands concatenated as strings. Whereas subtract(-) operator tries to convert the operands as number type.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "What is the output of below code",
+    "code": "console.log([0] == false);\r\nif ([0]) {\r\n  console.log(\"I'm True\");\r\n} else {\r\n  console.log(\"I'm False\");\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "True, I'm True"
+      },
+      {
+        "key": "2",
+        "text": "True, I'm False"
+      },
+      {
+        "key": "3",
+        "text": "False, I'm True"
+      },
+      {
+        "key": "4",
+        "text": "False, I'm False"
+      }
+    ],
+    "answer": "1",
+    "explanation": "In comparison operators, the expression `[0]` converted to Number([0].valueOf().toString()) which is resolved to false. Whereas `[0]` just becomes a truthy value without any conversion because there is no comparison operator.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "What is the output of below code",
+    "code": "console.log([1, 2] + [3, 4]);",
+    "options": [
+      {
+        "key": "1",
+        "text": "[1,2,3,4]"
+      },
+      {
+        "key": "2",
+        "text": "[1,2][3,4]"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "4",
+        "text": "1,23,4"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The + operator is not meant or defined for arrays. So it converts arrays into strings and concatenates them.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "What is the output of below code",
+    "code": "const numbers = new Set([1, 1, 2, 3, 4]);\r\nconsole.log(numbers);\r\n\r\nconst browser = new Set(\"Firefox\");\r\nconsole.log(browser);",
+    "options": [
+      {
+        "key": "1",
+        "text": "{1, 2, 3, 4}, {\"F\", \"i\", \"r\", \"e\", \"f\", \"o\", \"x\"}"
+      },
+      {
+        "key": "2",
+        "text": "{1, 2, 3, 4}, {\"F\", \"i\", \"r\", \"e\", \"o\", \"x\"}"
+      },
+      {
+        "key": "3",
+        "text": "[1, 2, 3, 4], [\"F\", \"i\", \"r\", \"e\", \"o\", \"x\"]"
+      },
+      {
+        "key": "4",
+        "text": "{1, 1, 2, 3, 4}, {\"F\", \"i\", \"r\", \"e\", \"f\", \"o\", \"x\"}"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Since `Set` object is a collection of unique values, it won't allow duplicate values in the collection. At the same time, it is case sensitive data structure.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "What is the output of below code",
+    "code": "console.log(NaN === NaN);",
+    "options": [
+      {
+        "key": "1",
+        "text": "True"
+      },
+      {
+        "key": "2",
+        "text": "False"
+      }
+    ],
+    "answer": "2",
+    "explanation": "JavaScript follows IEEE 754 spec standards. As per this spec, NaNs are never equal for floating-point numbers.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "What is the output of below code",
+    "code": "let numbers = [1, 2, 3, 4, NaN];\r\nconsole.log(numbers.indexOf(NaN));",
+    "options": [
+      {
+        "key": "1",
+        "text": "4"
+      },
+      {
+        "key": "2",
+        "text": "NaN"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "4",
+        "text": "-1"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The `indexOf` uses strict equality operator(===) internally and `NaN === NaN` evaluates to false. Since indexOf won't be able to find NaN inside an array, it returns -1 always.\r\nBut you can use `Array.prototype.findIndex` method to find out the index of NaN in an array or You can use `Array.prototype.includes` to check if NaN is present in an array or not.\r\n\r\n```javascript\r\nlet numbers = [1, 2, 3, 4, NaN];\r\nconsole.log(numbers.findIndex(Number.isNaN)); // 4\r\n\r\nconsole.log(numbers.includes(NaN)); // true\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Type Coercion"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "What is the output of below code",
+    "code": "let [a, ...b, c] = [1, 2, 3, 4, 5];\r\nconsole.log(a, b, c);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1, [2, 3, 4, 5]"
+      },
+      {
+        "key": "2",
+        "text": "1, {2, 3, 4, 5}"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "4",
+        "text": "1, [2, 3, 4]"
+      }
+    ],
+    "answer": "3",
+    "explanation": "When using rest parameters, trailing commas are not allowed and will throw a SyntaxError.\r\nIf you remove the trailing comma and last element then it displays 1st answer\r\n\r\n```javascript\r\nlet [a, ...b] = [1, 2, 3, 4, 5];\r\nconsole.log(a, b); // 1, [2, 3, 4, 5]\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "What is the output of below code",
+    "code": "async function func() {\r\n  return 10;\r\n}\r\nconsole.log(func());",
+    "options": [
+      {
+        "key": "1",
+        "text": "Promise {\\<fulfilled\\>: 10}"
+      },
+      {
+        "key": "2",
+        "text": "10"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "4",
+        "text": "Promise {\\<rejected\\>: 10}"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Async functions always return a promise. But even if the return value of an async function is not explicitly a promise, it will be implicitly wrapped in a promise. The above async function is equivalent to below expression,\r\n\r\n```javascript\r\nfunction func() {\r\n  return Promise.resolve(10);\r\n}\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Async flow"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "What is the output of below code",
+    "code": "async function func() {\r\n  await 10;\r\n}\r\nconsole.log(func());",
+    "options": [
+      {
+        "key": "1",
+        "text": "Promise {\\<fulfilled\\>: 10}"
+      },
+      {
+        "key": "2",
+        "text": "10"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "4",
+        "text": "Promise {\\<resolved\\>: undefined}"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The await expression returns value 10 with promise resolution and the code after each await expression can be treated as existing in a `.then` callback. In this case, there is no return expression at the end of the function. Hence, the default return value of `undefined` is returned as the resolution of the promise. The above async function is equivalent to below expression,\r\n\r\n```javascript\r\nfunction func() {\r\n  return Promise.resolve(10).then(() => undefined);\r\n}\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Async flow"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "What is the output of below code",
+    "code": "function delay() {\r\n  return new Promise(resolve => setTimeout(resolve, 2000));\r\n}\r\n\r\nasync function delayedLog(item) {\r\n  await delay();\r\n  console.log(item);\r\n}\r\n\r\nasync function processArray(array) {\r\n  array.forEach(item => {\r\n    await delayedLog(item);\r\n  })\r\n}\r\n\r\nprocessArray([1, 2, 3, 4]);",
+    "options": [
+      {
+        "key": "1",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "2",
+        "text": "1, 2, 3, 4"
+      },
+      {
+        "key": "3",
+        "text": "4, 4, 4, 4"
+      },
+      {
+        "key": "4",
+        "text": "4, 3, 2, 1"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Even though “processArray” is an async function, the anonymous function that we use for `forEach` is synchronous. If you use await inside a synchronous function then it throws a syntax error.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Async flow"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "What is the output of below code",
+    "code": "function delay() {\r\n  return new Promise((resolve) => setTimeout(resolve, 2000));\r\n}\r\n\r\nasync function delayedLog(item) {\r\n  await delay();\r\n  console.log(item);\r\n}\r\n\r\nasync function process(array) {\r\n  array.forEach(async (item) => {\r\n    await delayedLog(item);\r\n  });\r\n  console.log(\"Process completed!\");\r\n}\r\nprocess([1, 2, 3, 5]);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1 2 3 5 and Process completed!"
+      },
+      {
+        "key": "2",
+        "text": "5 5 5 5 and Process completed!"
+      },
+      {
+        "key": "3",
+        "text": "Process completed! and 5 5 5 5"
+      },
+      {
+        "key": "4",
+        "text": "Process completed! and 1 2 3 5"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The forEach method will not wait until all items are finished but it just runs the tasks and goes next. Hence, the last statement is displayed first followed by a sequence of promise resolutions.\r\n\r\nBut you control the array sequence using for..of loop,\r\n\r\n```javascript\r\nasync function processArray(array) {\r\n  for (const item of array) {\r\n    await delayedLog(item);\r\n  }\r\n  console.log(\"Process completed!\");\r\n}\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Async flow"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "What is the output of below code",
+    "code": "var set = new Set();\r\nset.add(\"+0\").add(\"-0\").add(NaN).add(undefined).add(NaN);\r\nconsole.log(set);",
+    "options": [
+      {
+        "key": "1",
+        "text": "Set(4) {\"+0\", \"-0\", NaN, undefined}"
+      },
+      {
+        "key": "2",
+        "text": "Set(3) {\"+0\", NaN, undefined}"
+      },
+      {
+        "key": "3",
+        "text": "Set(5) {\"+0\", \"-0\", NaN, undefined, NaN}"
+      },
+      {
+        "key": "4",
+        "text": "Set(4) {\"+0\", NaN, undefined, NaN}"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Set has few exceptions from equality check,\r\n\r\n1. All NaN values are equal\r\n2. Both +0 and -0 considered as different values",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Type Coercion"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "What is the output of below code",
+    "code": "const sym1 = Symbol(\"one\");\r\nconst sym2 = Symbol(\"one\");\r\n\r\nconst sym3 = Symbol.for(\"two\");\r\nconst sym4 = Symbol.for(\"two\");\r\n\r\nconsole.log(sym1 === sym2, sym3 === sym4);",
+    "options": [
+      {
+        "key": "1",
+        "text": "true, true"
+      },
+      {
+        "key": "2",
+        "text": "true, false"
+      },
+      {
+        "key": "3",
+        "text": "false, true"
+      },
+      {
+        "key": "4",
+        "text": "false, false"
+      }
+    ],
+    "answer": "3",
+    "explanation": "Symbol follows below conventions,\r\n\r\n1. Every symbol value returned from Symbol() is unique irrespective of the optional string.\r\n2. `Symbol.for()` function creates a symbol in a global symbol registry list. But it doesn't necessarily create a new symbol on every call, it checks first if a symbol with the given key is already present in the registry and returns the symbol if it is found. Otherwise a new symbol created in the registry.\r\n\r\n**Note:** The symbol description is just useful for debugging purposes.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 31,
+    "title": "What is the output of below code",
+    "code": "const sym1 = new Symbol(\"one\");\r\nconsole.log(sym1);",
+    "options": [
+      {
+        "key": "1",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "2",
+        "text": "one"
+      },
+      {
+        "key": "3",
+        "text": "Symbol('one')"
+      },
+      {
+        "key": "4",
+        "text": "Symbol"
+      }
+    ],
+    "answer": "1",
+    "explanation": "`Symbol` is a just a standard function and not an object constructor(unlike other primitives new Boolean, new String and new Number). So if you try to call it with the new operator will result in a TypeError",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "What is the output of below code",
+    "code": "let myNumber = 100;\r\nlet myString = \"100\";\r\n\r\nif (!typeof myNumber === \"string\") {\r\n  console.log(\"It is not a string!\");\r\n} else {\r\n  console.log(\"It is a string!\");\r\n}\r\n\r\nif (!typeof myString === \"number\") {\r\n  console.log(\"It is not a number!\");\r\n} else {\r\n  console.log(\"It is a number!\");\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "2",
+        "text": "It is not a string!, It is not a number!"
+      },
+      {
+        "key": "3",
+        "text": "It is not a string!, It is a number!"
+      },
+      {
+        "key": "4",
+        "text": "It is a string!, It is a number!"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The return value of `typeof myNumber` or `typeof myString` is always a truthy value (either \"number\" or \"string\"). The ! operator operates on either `typeof myNumber` or `typeof myString`, converting them to boolean values. Since the value of both `!typeof myNumber` and `!typeof myString` is false, the if condition fails, and control goes to else block.\r\n\r\nTo make the ! operator operate on the equality expression, one needs to add parentheses:\r\n\r\n```\r\nif (!(typeof myNumber === \"string\"))\r\n```\r\n\r\nOr simply use the inequality operator:\r\n\r\n```\r\nif (typeof myNumber !== \"string\")\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Type Coercion"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "What is the output of below code",
+    "code": "console.log(\r\n  JSON.stringify({ myArray: [\"one\", undefined, function () {}, Symbol(\"\")] })\r\n);\r\nconsole.log(\r\n  JSON.stringify({ [Symbol.for(\"one\")]: \"one\" }, [Symbol.for(\"one\")])\r\n);",
+    "options": [
+      {
+        "key": "1",
+        "text": "{\"myArray\":['one', undefined, {}, Symbol]}, {}"
+      },
+      {
+        "key": "2",
+        "text": "{\"myArray\":['one', null,null,null]}, {}"
+      },
+      {
+        "key": "3",
+        "text": "{\"myArray\":['one', null,null,null]}, \"{ [Symbol.for('one')]: 'one' }, [Symbol.for('one')]\""
+      },
+      {
+        "key": "4",
+        "text": "{\"myArray\":['one', undefined, function(){}, Symbol('')]}, {}"
+      }
+    ],
+    "answer": "2",
+    "explanation": "The symbols has below constraints,\r\n\r\n1. The undefined, Functions, and Symbols are not valid JSON values. So those values are either omitted (in an object) or changed to null (in an array). Hence, it returns null values for the value array.\r\n2. All Symbol-keyed properties will be completely ignored. Hence it returns an empty object({}).",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "What is the output of below code",
+    "code": "class A {\r\n  constructor() {\r\n    console.log(new.target.name);\r\n  }\r\n}\r\n\r\nclass B extends A {\r\n  constructor() {\r\n    super();\r\n  }\r\n}\r\n\r\nnew A();\r\nnew B();",
+    "options": [
+      {
+        "key": "1",
+        "text": "A, A"
+      },
+      {
+        "key": "2",
+        "text": "A, B"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Using constructors, `new.target` refers to the constructor (points to the class definition of class which is initialized) that was directly invoked by new. This also applies to the case if the constructor is in a parent class and was delegated from a child constructor.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "What is the output of below code",
+    "code": "const [x, ...y, z] = [1, 2, 3, 4];\r\nconsole.log(x, y, z);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1, [2, 3], 4"
+      },
+      {
+        "key": "2",
+        "text": "1, [2, 3, 4], undefined"
+      },
+      {
+        "key": "3",
+        "text": "1, [2], 3"
+      },
+      {
+        "key": "4",
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": "4",
+    "explanation": "It throws a syntax error because the rest element should not have a trailing comma. You should always consider using a rest operator as the last element.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "What is the output of below code",
+    "code": "const { a: x = 10, b: y = 20 } = { a: 30 };\r\n\r\nconsole.log(x);\r\nconsole.log(y);",
+    "options": [
+      {
+        "key": "1",
+        "text": "30, 20"
+      },
+      {
+        "key": "2",
+        "text": "10, 20"
+      },
+      {
+        "key": "3",
+        "text": "10, undefined"
+      },
+      {
+        "key": "4",
+        "text": "30, undefined"
+      }
+    ],
+    "answer": "1",
+    "explanation": "The object property follows below rules,\r\n\r\n1. The object properties can be retrieved and assigned to a variable with a different name\r\n2. The property assigned a default value when the retrieved value is `undefined`",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "What is the output of below code",
+    "code": "function area({ length = 10, width = 20 }) {\r\n  console.log(length * width);\r\n}\r\n\r\narea();",
+    "options": [
+      {
+        "key": "1",
+        "text": "200"
+      },
+      {
+        "key": "2",
+        "text": "Error"
+      },
+      {
+        "key": "3",
+        "text": "undefined"
+      },
+      {
+        "key": "4",
+        "text": "0"
+      }
+    ],
+    "answer": "2",
+    "explanation": "If you leave out the right-hand side assignment for the destructuring object, the function will look for at least one argument to be supplied when invoked. Otherwise you will receive an error `Error: Cannot read property 'length' of undefined` as mentioned above.\r\n\r\nYou can avoid the error with either of the below changes,\r\n\r\n1. **Pass at least an empty object:**\r\n\r\n```javascript\r\nfunction area({ length = 10, width = 20 }) {\r\n  console.log(length * width);\r\n}\r\n\r\narea({});\r\n```\r\n\r\n2. **Assign default empty object:**\r\n\r\n```javascript\r\nfunction area({ length = 10, width = 20 } = {}) {\r\n  console.log(length * width);\r\n}\r\n\r\narea();\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "What is the output of below code",
+    "code": "const props = [\r\n  { id: 1, name: \"John\" },\r\n  { id: 2, name: \"Jack\" },\r\n  { id: 3, name: \"Tom\" },\r\n];\r\n\r\nconst [, , { name }] = props;\r\nconsole.log(name);",
+    "options": [
+      {
+        "key": "1",
+        "text": "Tom"
+      },
+      {
+        "key": "2",
+        "text": "Error"
+      },
+      {
+        "key": "3",
+        "text": "undefined"
+      },
+      {
+        "key": "4",
+        "text": "John"
+      }
+    ],
+    "answer": "1",
+    "explanation": "It is possible to combine Array and Object destructuring. In this case, the third element in the array props accessed first followed by name property in the object.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "What is the output of below code",
+    "code": "function checkType(num = 1) {\r\n  console.log(typeof num);\r\n}\r\n\r\ncheckType();\r\ncheckType(undefined);\r\ncheckType(\"\");\r\ncheckType(null);",
+    "options": [
+      {
+        "key": "1",
+        "text": "number, undefined, string, object"
+      },
+      {
+        "key": "2",
+        "text": "undefined, undefined, string, object"
+      },
+      {
+        "key": "3",
+        "text": "number, number, string, object"
+      },
+      {
+        "key": "4",
+        "text": "number, number, number, number"
+      }
+    ],
+    "answer": "3",
+    "explanation": "If the function argument is set implicitly(not passing argument) or explicitly to undefined, the value of the argument is the default parameter. Whereas for other falsy values('' or null), the value of the argument is passed as a parameter.\r\n\r\nHence, the result of function calls categorized as below,\r\n\r\n1. The first two function calls logs number type since the type of default value is number\r\n2. The type of '' and null values are string and object type respectively.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 40,
+    "title": "What is the output of below code",
+    "code": "function add(item, items = []) {\r\n  items.push(item);\r\n  return items;\r\n}\r\n\r\nconsole.log(add(\"Orange\"));\r\nconsole.log(add(\"Apple\"));",
+    "options": [
+      {
+        "key": "1",
+        "text": "['Orange'], ['Orange', 'Apple']"
+      },
+      {
+        "key": "2",
+        "text": "['Orange'], ['Apple']"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Since the default argument is evaluated at call time, a new object is created each time the function is called. So in this case, the new array is created and an element pushed to the default empty array.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 41,
+    "title": "What is the output of below code",
+    "code": "function greet(greeting, name, message = greeting + \" \" + name) {\r\n  console.log([greeting, name, message]);\r\n}\r\n\r\ngreet(\"Hello\", \"John\");\r\ngreet(\"Hello\", \"John\", \"Good morning!\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "2",
+        "text": "['Hello', 'John', 'Hello John'], ['Hello', 'John', 'Good morning!']"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Since parameters defined earlier are available to later default parameters, this code snippet doesn't throw any error.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "What is the output of below code",
+    "code": "function outer(f = inner()) {\r\n  function inner() {\r\n    return \"Inner\";\r\n  }\r\n}\r\nouter();",
+    "options": [
+      {
+        "key": "1",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "2",
+        "text": "Inner"
+      }
+    ],
+    "answer": "1",
+    "explanation": "The functions and variables declared in the function body cannot be referred from default value parameter initializers. If you still try to access, it throws a run-time ReferenceError(i.e, `inner` is not defined).",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "What is the output of below code",
+    "code": "function myFun(x, y, ...manyMoreArgs) {\r\n  console.log(manyMoreArgs);\r\n}\r\n\r\nmyFun(1, 2, 3, 4, 5);\r\nmyFun(1, 2);",
+    "options": [
+      {
+        "key": "1",
+        "text": "[3, 4, 5], undefined"
+      },
+      {
+        "key": "2",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "3",
+        "text": "[3, 4, 5], []"
+      },
+      {
+        "key": "4",
+        "text": "[3, 4, 5], [undefined]"
+      }
+    ],
+    "answer": "3",
+    "explanation": "The rest parameter is used to hold the remaining parameters of a function and it becomes an empty array if the argument is not provided.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "What is the output of below code",
+    "code": "const obj = { key: \"value\" };\r\nconst array = [...obj];\r\nconsole.log(array);",
+    "options": [
+      {
+        "key": "1",
+        "text": "['key', 'value']"
+      },
+      {
+        "key": "2",
+        "text": "TypeError"
+      },
+      {
+        "key": "3",
+        "text": "[]"
+      },
+      {
+        "key": "4",
+        "text": "['key']"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Spread syntax can be applied only to iterable objects. By default, Objects are not iterable, but they become iterable when used in an Array, or with iterating functions such as `map(), reduce(), and assign()`. If you still try to do it, it still throws `TypeError: obj is not iterable`.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "What is the output of below code",
+    "code": "function* myGenFunc() {\r\n  yield 1;\r\n  yield 2;\r\n  yield 3;\r\n}\r\nvar myGenObj = new myGenFunc();\r\nconsole.log(myGenObj.next().value);",
+    "options": [
+      {
+        "key": "1",
+        "text": "1"
+      },
+      {
+        "key": "2",
+        "text": "undefined"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "4",
+        "text": "TypeError"
+      }
+    ],
+    "answer": "4",
+    "explanation": "Generators are not constructible type. But if you still proceed to do, there will be an error saying \"TypeError: myGenFunc is not a constructor\"",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 46,
+    "title": "What is the output of below code",
+    "code": "function* yieldAndReturn() {\r\n  yield 1;\r\n  return 2;\r\n  yield 3;\r\n}\r\n\r\nvar myGenObj = yieldAndReturn();\r\nconsole.log(myGenObj.next());\r\nconsole.log(myGenObj.next());\r\nconsole.log(myGenObj.next());",
+    "options": [
+      {
+        "key": "1",
+        "text": "{ value: 1, done: false }, { value: 2, done: true }, { value: undefined, done: true }"
+      },
+      {
+        "key": "2",
+        "text": "{ value: 1, done: false }, { value: 2, done: false }, { value: undefined, done: true }"
+      },
+      {
+        "key": "3",
+        "text": "{ value: 1, done: false }, { value: 2, done: true }, { value: 3, done: true }"
+      },
+      {
+        "key": "4",
+        "text": "{ value: 1, done: false }, { value: 2, done: false }, { value: 3, done: true }"
+      }
+    ],
+    "answer": "1",
+    "explanation": "A return statement in a generator function will make the generator finish. If a value is returned, it will be set as the value property of the object and done property to true. When a generator is finished, subsequent next() calls return an object of this form: `{value: undefined, done: true}`.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 47,
+    "title": "What is the output of below code",
+    "code": "const myGenerator = (function* () {\r\n  yield 1;\r\n  yield 2;\r\n  yield 3;\r\n})();\r\nfor (const value of myGenerator) {\r\n  console.log(value);\r\n  break;\r\n}\r\n\r\nfor (const value of myGenerator) {\r\n  console.log(value);\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "1,2,3 and 1,2,3"
+      },
+      {
+        "key": "2",
+        "text": "1,2,3 and 4,5,6"
+      },
+      {
+        "key": "3",
+        "text": "1 and 1"
+      },
+      {
+        "key": "4",
+        "text": "1"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The generator should not be re-used once the iterator is closed. i.e, Upon exiting a loop(on completion or using break & return), the generator is closed and trying to iterate over it again does not yield any more results. Hence, the second loop doesn't print any value.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "What is the output of below code",
+    "code": "const num = 0o38;\r\nconsole.log(num);",
+    "options": [
+      {
+        "key": "1",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "2",
+        "text": "38"
+      }
+    ],
+    "answer": "1",
+    "explanation": "If you use an invalid number(outside of 0-7 range) in the octal literal, JavaScript will throw a SyntaxError. In ES5, it treats the octal literal as a decimal number.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "What is the output of below code",
+    "code": "const squareObj = new Square(10);\r\nconsole.log(squareObj.area);\r\n\r\nclass Square {\r\n  constructor(length) {\r\n    this.length = length;\r\n  }\r\n\r\n  get area() {\r\n    return this.length * this.length;\r\n  }\r\n\r\n  set area(value) {\r\n    this.area = value;\r\n  }\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "100"
+      },
+      {
+        "key": "2",
+        "text": "ReferenceError"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Unlike function declarations, class declarations are not hoisted. i.e, First You need to declare your class and then access it, otherwise it will throw a ReferenceError \"Uncaught ReferenceError: Square is not defined\".\r\n\r\n**Note:** Class expressions also applies to the same hoisting restrictions of class declarations.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 50,
+    "title": "What is the output of below code",
+    "code": "function Person() {}\r\n\r\nPerson.prototype.walk = function () {\r\n  return this;\r\n};\r\n\r\nPerson.run = function () {\r\n  return this;\r\n};\r\n\r\nlet user = new Person();\r\nlet walk = user.walk;\r\nconsole.log(walk());\r\n\r\nlet run = Person.run;\r\nconsole.log(run());",
+    "options": [
+      {
+        "key": "1",
+        "text": "undefined, undefined"
+      },
+      {
+        "key": "2",
+        "text": "Person, Person"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "4",
+        "text": "Window, Window"
+      }
+    ],
+    "answer": "4",
+    "explanation": "When a regular or prototype method is called without a value for **this**, the methods return an initial this value if the value is not undefined. Otherwise global window object will be returned. In our case, the initial `this` value is undefined so both methods return window objects.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "What is the output of below code",
+    "code": "class Vehicle {\r\n  constructor(name) {\r\n    this.name = name;\r\n  }\r\n\r\n  start() {\r\n    console.log(`${this.name} vehicle started`);\r\n  }\r\n}\r\n\r\nclass Car extends Vehicle {\r\n  start() {\r\n    console.log(`${this.name} car started`);\r\n    super.start();\r\n  }\r\n}\r\n\r\nconst car = new Car(\"BMW\");\r\nconsole.log(car.start());",
+    "options": [
+      {
+        "key": "1",
+        "text": "SyntaxError"
+      },
+      {
+        "key": "2",
+        "text": "BMW vehicle started, BMW car started"
+      },
+      {
+        "key": "3",
+        "text": "BMW car started, BMW vehicle started"
+      },
+      {
+        "key": "4",
+        "text": "BMW car started, BMW car started"
+      }
+    ],
+    "answer": "3",
+    "explanation": "The super keyword is used to call methods of a superclass. Unlike other languages the super invocation doesn't need to be a first statement. i.e, The statements will be executed in the same order of code.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 52,
+    "title": "What is the output of below code",
+    "code": "const USER = { age: 30 };\r\nUSER.age = 25;\r\nconsole.log(USER.age);",
+    "options": [
+      {
+        "key": "1",
+        "text": "30"
+      },
+      {
+        "key": "2",
+        "text": "25"
+      },
+      {
+        "key": "3",
+        "text": "Uncaught TypeError"
+      },
+      {
+        "key": "4",
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Even though we used constant variables, the content of it is an object and the object's contents (e.g properties) can be altered. Hence, the change is going to be valid in this case.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "What is the output of below code",
+    "code": "console.log(\"🙂\" === \"🙂\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "false"
+      },
+      {
+        "key": "2",
+        "text": "true"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Emojis are unicodes and the unicode for smile symbol is \"U+1F642\". The unicode comparison of same emojies is equivalent to string comparison. Hence, the output is always true.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "What is the output of below code?",
+    "code": "console.log(typeof typeof typeof true);",
+    "options": [
+      {
+        "key": "1",
+        "text": "string"
+      },
+      {
+        "key": "2",
+        "text": "boolean"
+      },
+      {
+        "key": "3",
+        "text": "NaN"
+      },
+      {
+        "key": "4",
+        "text": "number"
+      }
+    ],
+    "answer": "1",
+    "explanation": "The typeof operator on any primitive returns a string value. So even if you apply the chain of typeof operators on the return value, it is always string.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "What is the output of below code?",
+    "code": "let zero = new Number(0);\r\n\r\nif (zero) {\r\n  console.log(\"If\");\r\n} else {\r\n  console.log(\"Else\");\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "If"
+      },
+      {
+        "key": "2",
+        "text": "Else"
+      },
+      {
+        "key": "3",
+        "text": "NaN"
+      },
+      {
+        "key": "4",
+        "text": "SyntaxError"
+      }
+    ],
+    "answer": "1",
+    "explanation": "1. The type of operator on new Number always returns object. i.e, typeof new Number(0) --> object.\r\n2. Objects are always truthy in if block\r\n\r\nHence the above code block always goes to if section.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "What is the output of below code in non strict mode?",
+    "code": "let msg = \"Good morning!!\";\r\n\r\nmsg.name = \"John\";\r\n\r\nconsole.log(msg.name);",
+    "options": [
+      {
+        "key": "1",
+        "text": "\"\""
+      },
+      {
+        "key": "2",
+        "text": "Error"
+      },
+      {
+        "key": "3",
+        "text": "John"
+      },
+      {
+        "key": "4",
+        "text": "Undefined"
+      }
+    ],
+    "answer": "4",
+    "explanation": "It returns undefined for non-strict mode and returns Error for strict mode. In non-strict mode, the wrapper object is going to be created and get the mentioned property. But the object get disappeared after accessing the property in next line.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "What is the output of below code?",
+    "code": "let count = 10;\r\n\r\n(function innerFunc() {\r\n  if (count === 10) {\r\n    let count = 11;\r\n    console.log(count);\r\n  }\r\n  console.log(count);\r\n})();",
+    "options": [
+      {
+        "key": "1",
+        "text": "11, 10"
+      },
+      {
+        "key": "2",
+        "text": "11, 11"
+      },
+      {
+        "key": "3",
+        "text": "10, 11"
+      },
+      {
+        "key": "4",
+        "text": "10, 10"
+      }
+    ],
+    "answer": "1",
+    "explanation": "11 and 10 is logged to the console.\r\n\r\nThe innerFunc is a closure which captures the count variable from the outerscope. i.e, 10. But the conditional has another local variable `count` which overwrites the ourter `count` variable. So the first console.log displays value 11.\r\nWhereas the second console.log logs 10 by capturing the count variable from outerscope.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 57,
+    "title": "What is the output of below code ?",
+    "code": "",
+    "options": [
+      {
+        "key": "1",
+        "text": "console.log(true && 'hi');"
+      },
+      {
+        "key": "2",
+        "text": "console.log(true && 'hi' && 1);"
+      },
+      {
+        "key": "3",
+        "text": "console.log(true && '' && 0);"
+      },
+      {
+        "key": "1",
+        "text": "hi"
+      },
+      {
+        "key": "2",
+        "text": "1"
+      },
+      {
+        "key": "3",
+        "text": "''"
+      },
+      {
+        "key": "1",
+        "text": "0"
+      },
+      {
+        "key": "2",
+        "text": "''"
+      },
+      {
+        "key": "3",
+        "text": "null"
+      },
+      {
+        "key": "4",
+        "text": "undefined"
+      },
+      {
+        "key": "5",
+        "text": "NAN"
+      }
+    ],
+    "answer": "",
+    "explanation": "",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 58,
+    "title": "What is the output of below code ?",
+    "code": "let arr = [1, 2, 3];\r\nlet str = \"1,2,3\";\r\n\r\nconsole.log(arr == str);",
+    "options": [
+      {
+        "key": "1",
+        "text": "false"
+      },
+      {
+        "key": "2",
+        "text": "Error"
+      },
+      {
+        "key": "3",
+        "text": "true"
+      }
+    ],
+    "answer": "3",
+    "explanation": "Arrays have their own implementation of `toString` method that returns a comma-separated list of elements. So the above code snippet returns true. In order to avoid conversion of array type, we should use === for comparison.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 59,
+    "title": "What is the output of below code?",
+    "code": "getMessage();\r\n\r\nvar getMessage = () => {\r\n  console.log(\"Good morning\");\r\n};",
+    "options": [
+      {
+        "key": "1",
+        "text": "Good morning"
+      },
+      {
+        "key": "2",
+        "text": "getMessage is not a function"
+      },
+      {
+        "key": "3",
+        "text": "getMessage is not defined"
+      },
+      {
+        "key": "4",
+        "text": "Undefined"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Hoisting will move variables and functions to be the top of scope. Even though getMessage is an arrow function the above function will considered as a variable due to it's variable declaration or assignment. So the variables will have undefined value in memory phase and throws an error '`getMessage` is not a function' at the code execution phase.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 60,
+    "title": "What is the output of below code?",
+    "code": "let quickPromise = Promise.resolve();\r\n\r\nquickPromise.then(() => console.log(\"promise finished\"));\r\n\r\nconsole.log(\"program finished\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "program finished"
+      },
+      {
+        "key": "2",
+        "text": "Cannot predict the order"
+      },
+      {
+        "key": "3",
+        "text": "program finished, promise finished"
+      },
+      {
+        "key": "4",
+        "text": "promise finished, program finished"
+      }
+    ],
+    "answer": "3",
+    "explanation": "Even though a promise is resolved immediately, it won't be executed immediately because its **.then/catch/finally** handlers or callbacks(aka task) are pushed into the queue. Whenever the JavaScript engine becomes free from the current program, it pulls a task from the queue and executes it. This is the reason why last statement is printed first before the log of promise handler.\r\n\r\n**Note:** We call the above queue as \"MicroTask Queue\"",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Async flow"
+    ]
+  },
+  {
+    "id": 61,
+    "title": "What is the output of below code?",
+    "code": "console\r\n  .log(\"First line\")\r\n  [(\"a\", \"b\", \"c\")].forEach((element) => console.log(element));\r\nconsole.log(\"Third line\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "`First line`, then print `a, b, c` in a new line, and finally print `Third line` as next line"
+      },
+      {
+        "key": "2",
+        "text": "`First line`, then print `a, b, c` in a first line, and print `Third line` as next line"
+      },
+      {
+        "key": "3",
+        "text": "Missing semi-colon error"
+      },
+      {
+        "key": "4",
+        "text": "Cannot read properties of undefined"
+      }
+    ],
+    "answer": "4",
+    "explanation": "When JavaScript encounters a line break without a semicolon, the JavaScript parser will automatically add a semicolon based on a set of rules called `Automatic Semicolon Insertion` which determines whether line break as end of statement or not to insert semicolon. But it does not assume a semicolon before square brackets [...]. So the first two lines considered as a single statement as below.\r\n\r\n```javascript\r\nconsole\r\n  .log(\"First line\")\r\n  [(\"a\", \"b\", \"c\")].forEach((element) => console.log(element));\r\n```\r\n\r\nHence, there will be **cannot read properties of undefined** error while applying the array square bracket on log function.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 62,
+    "title": "Write a function that returns a random HEX color",
+    "code": "const HEX_ALPHABET = [\r\n  \"0\",\r\n  \"1\",\r\n  \"2\",\r\n  \"3\",\r\n  \"4\",\r\n  \"5\",\r\n  \"6\",\r\n  \"7\",\r\n  \"8\",\r\n  \"9\",\r\n  \"a\",\r\n  \"b\",\r\n  \"c\",\r\n  \"d\",\r\n  \"e\",\r\n  \"f\",\r\n];\r\nconst HEX_PREFIX = \"#\";\r\nconst HEX_LENGTH = 6;\r\n\r\nfunction generateRandomHex() {\r\n  let randomHex = \"\";\r\n\r\n  for (let i = 0; i < HEX_LENGTH; i++) {\r\n    const randomIndex = Math.floor(Math.random() * HEX_ALPHABET.length);\r\n    randomHex += HEX_ALPHABET[randomIndex];\r\n  }\r\n\r\n  return HEX_PREFIX + randomHex;\r\n}",
+    "options": [],
+    "answer": "",
+    "explanation": "```javascript\r\nconst HEX_ALPHABET = [\r\n  \"0\",\r\n  \"1\",\r\n  \"2\",\r\n  \"3\",\r\n  \"4\",\r\n  \"5\",\r\n  \"6\",\r\n  \"7\",\r\n  \"8\",\r\n  \"9\",\r\n  \"a\",\r\n  \"b\",\r\n  \"c\",\r\n  \"d\",\r\n  \"e\",\r\n  \"f\",\r\n];\r\nconst HEX_PREFIX = \"#\";\r\nconst HEX_LENGTH = 6;\r\n\r\nfunction generateRandomHex() {\r\n  let randomHex = \"\";\r\n\r\n  for (let i = 0; i < HEX_LENGTH; i++) {\r\n    const randomIndex = Math.floor(Math.random() * HEX_ALPHABET.length);\r\n    randomHex += HEX_ALPHABET[randomIndex];\r\n  }\r\n\r\n  return HEX_PREFIX + randomHex;\r\n}\r\n```",
+    "tags": [
+      "Coding Quiz"
+    ]
+  },
+  {
+    "id": 63,
+    "title": "What is the output of below code?",
+    "code": "var of = [\"of\"];\r\nfor (var of of of) {\r\n  console.log(of);\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "of"
+      },
+      {
+        "key": "2",
+        "text": "SyntaxError: Unexpected token of"
+      },
+      {
+        "key": "3",
+        "text": "SyntaxError: Identifier 'of' has already been declared"
+      },
+      {
+        "key": "4",
+        "text": "ReferenceError: of is not defined"
+      }
+    ],
+    "answer": "1",
+    "explanation": "In JavaScript, `of` is not considered as a reserved keyword. So the variable declaration with `of` is accepted and prints the array value `of` using for..of loop.\r\n\r\nBut if you use reserved keyword such as `in` then there will be a syntax error saying `SyntaxError: Unexpected token in`,\r\n\r\n```javascript\r\nvar in = ['in'];\r\nfor(var in in in) {\r\n  console.log(in[in]);\r\n}\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 64,
+    "title": "What is the output of below code?",
+    "code": "const numbers = [11, 25, 31, 23, 33, 18, 200];\r\nnumbers.sort();\r\nconsole.log(numbers);",
+    "options": [
+      {
+        "key": "1",
+        "text": "[11, 18, 23, 25, 31, 33, 200]"
+      },
+      {
+        "key": "2",
+        "text": "[11, 18, 200, 23, 25, 31, 33]"
+      },
+      {
+        "key": "3",
+        "text": "[11, 25, 31, 23, 33, 18, 200]"
+      },
+      {
+        "key": "4",
+        "text": "Cannot sort numbers"
+      }
+    ],
+    "answer": "2",
+    "explanation": "By default, the sort method sorts elements alphabetically. This is because elemented converted to strings and strings compared in UTF-16 code units order. Hence, you will see the above numbers not sorted as expected. In order to sort numerically just supply a comparator function which handles numeric sorts.\r\n\r\n```javascript\r\nconst numbers = [11, 25, 31, 23, 33, 18, 200];\r\nnumbers.sort((a, b) => a - b);\r\nconsole.log(numbers);\r\n```\r\n\r\n**Note:** Sort() method changes the original array.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 65,
+    "title": "What is the output order of below code?",
+    "code": "setTimeout(() => {\r\n  console.log(\"1\");\r\n}, 0);\r\nPromise.resolve(\"hello\").then(() => console.log(\"2\"));\r\nconsole.log(\"3\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "1, 2, 3"
+      },
+      {
+        "key": "2",
+        "text": "1, 3, 2"
+      },
+      {
+        "key": "3",
+        "text": "3, 1, 2"
+      },
+      {
+        "key": "4",
+        "text": "3, 2, 1"
+      }
+    ],
+    "answer": "4",
+    "explanation": "",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 66,
+    "title": "What is the output of below code?",
+    "code": "console.log(name);\r\nconsole.log(message());\r\nvar name = \"John\";\r\n(function message() {\r\n  console.log(\"Hello John: Welcome\");\r\n});",
+    "options": [
+      {
+        "key": "1",
+        "text": "John, Hello John: Welcome"
+      },
+      {
+        "key": "2",
+        "text": "undefined, Hello John, Welcome"
+      },
+      {
+        "key": "3",
+        "text": "Reference error: name is not defined, Reference error: message is not defined"
+      },
+      {
+        "key": "4",
+        "text": "undefined, Reference error: message is not defined"
+      }
+    ],
+    "answer": "4",
+    "explanation": "IIFE(Immediately Invoked Function Expression) is just like any other function expression which won't be hoisted. Hence, there will be a reference error for message call.\r\nThe behavior would be the same with below function expression of message1,\r\n\r\n```javascript\r\nconsole.log(name);\r\nconsole.log(message());\r\nvar name = 'John';\r\nvar message = function () {\r\n   console.log('Hello John: Welcome');\r\n});\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 67,
+    "title": "What is the output of below code?",
+    "code": "message();\r\n\r\nfunction message() {\r\n  console.log(\"Hello\");\r\n}\r\nfunction message() {\r\n  console.log(\"Bye\");\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "Reference error: message is not defined"
+      },
+      {
+        "key": "2",
+        "text": "Hello"
+      },
+      {
+        "key": "3",
+        "text": "Bye"
+      },
+      {
+        "key": "4",
+        "text": "Compile time error"
+      }
+    ],
+    "answer": "3",
+    "explanation": "As part of hoisting, initially JavaScript Engine or compiler will store first function in heap memory but later rewrite or replaces with redefined function content.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 68,
+    "title": "What is the output of below code?",
+    "code": "var currentCity = \"NewYork\";\r\n\r\nvar changeCurrentCity = function () {\r\n  console.log(\"Current City:\", currentCity);\r\n  var currentCity = \"Singapore\";\r\n  console.log(\"Current City:\", currentCity);\r\n};\r\n\r\nchangeCurrentCity();",
+    "options": [
+      {
+        "key": "1",
+        "text": "NewYork, Singapore"
+      },
+      {
+        "key": "2",
+        "text": "NewYork, NewYork"
+      },
+      {
+        "key": "3",
+        "text": "undefined, Singapore"
+      },
+      {
+        "key": "4",
+        "text": "Singapore, Singapore"
+      }
+    ],
+    "answer": "3",
+    "explanation": "Due to hositing feature, the variables declared with `var` will have `undefined` value in the creation phase so the outer variable `currentCity` will get same `undefined` value. But after few lines of code JavaScript engine found a new function call(`changeCurrentCity()`) to update the current city with `var` re-declaration. Since each function call will create a new execution context, the same variable will have `undefined` value before the declaration and new value(`Singapore`) after the declaration. Hence, the value `undefined` print first followed by new value `Singapore` in the execution phase.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 69,
+    "title": "What is the output of below code in an order?",
+    "code": "function second() {\r\n  var message;\r\n  console.log(message);\r\n}\r\n\r\nfunction first() {\r\n  var message = \"first\";\r\n  second();\r\n  console.log(message);\r\n}\r\n\r\nvar message = \"default\";\r\nfirst();\r\nconsole.log(message);",
+    "options": [
+      {
+        "key": "1",
+        "text": "undefined, first, default"
+      },
+      {
+        "key": "2",
+        "text": "default, default, default"
+      },
+      {
+        "key": "3",
+        "text": "first, first, default"
+      },
+      {
+        "key": "4",
+        "text": "undefined, undefined, undefined"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Each context(global or functional) has it's own variable environment and the callstack of variables in a LIFO order. So you can see the message variable value from second, first functions in an order followed by global context message variable value at the end.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 70,
+    "title": "What is the output of below code?",
+    "code": "var expressionOne = function functionOne() {\r\n  console.log(\"functionOne\");\r\n};\r\nfunctionOne();",
+    "options": [
+      {
+        "key": "1",
+        "text": "functionOne is not defined"
+      },
+      {
+        "key": "2",
+        "text": "functionOne"
+      },
+      {
+        "key": "3",
+        "text": "console.log(\"functionOne\")"
+      },
+      {
+        "key": "4",
+        "text": "undefined"
+      }
+    ],
+    "answer": "1",
+    "explanation": "The function call `functionOne` is not going to be part of scope chain and it has it's own execution context with the enclosed variable environment. i.e, It won't be accessed from global context. Hence, there will be an error while invoking the function as `functionOne is not defined`.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 71,
+    "title": "What is the output of below code?",
+    "code": "const user = {\r\n  name: \"John\",\r\n  eat() {\r\n    console.log(this);\r\n    var eatFruit = function () {\r\n      console.log(this);\r\n    };\r\n    eatFruit();\r\n  },\r\n};\r\nuser.eat();",
+    "options": [
+      {
+        "key": "1",
+        "text": "{name: \"John\", eat: f}, {name: \"John\", eat: f}"
+      },
+      {
+        "key": "2",
+        "text": "Window {...}, Window {...}"
+      },
+      {
+        "key": "3",
+        "text": "{name: \"John\", eat: f}, undefined"
+      },
+      {
+        "key": "4",
+        "text": "{name: \"John\", eat: f}, Window {...}"
+      }
+    ],
+    "answer": "4",
+    "explanation": "`this` keyword is dynamic scoped but not lexically scoped . In other words, it doesn't matter where `this` has been written but how it has been invoked really matter. In the above code snippet, the `user` object invokes `eat` function so `this` keyword refers to `user` object but `eatFruit` has been invoked by `eat` function and `this` will have default `Window` object.\r\n\r\nThe above pit fall fixed by three ways,\r\n\r\n1. In ES6, the arrow function will make `this` keyword as lexically scoped. Since the surrounding object of `this` object is `user` object, the `eatFruit` function will contain `user` object for `this` object.\r\n\r\n```javascript\r\nconst user = {\r\n  name: \"John\",\r\n  eat() {\r\n    console.log(this);\r\n    var eatFruit = () => {\r\n      console.log(this);\r\n    };\r\n    eatFruit();\r\n  },\r\n};\r\nuser.eat();\r\n```\r\n\r\nThe next two solutions have been used before ES6 introduced.\r\n\r\n2.  It is possible create a reference of `this` into a separate variable and use that new variable inplace of `this` keyword inside `eatFruit` function. This is a common practice in jQuery and AngularJS before ES6 introduced.\r\n\r\n```javascript\r\nconst user = {\r\n  name: \"John\",\r\n  eat() {\r\n    console.log(this);\r\n    var self = this;\r\n    var eatFruit = () => {\r\n      console.log(self);\r\n    };\r\n    eatFruit();\r\n  },\r\n};\r\nuser.eat();\r\n```\r\n\r\n3. The `eatFruit` function can bind explicitly with `this` keyword where it refers `Window` object.\r\n\r\n```javascript\r\nconst user = {\r\n  name: \"John\",\r\n  eat() {\r\n    console.log(this);\r\n    var eatFruit = function () {\r\n      console.log(this);\r\n    };\r\n    return eatFruit.bind(this);\r\n  },\r\n};\r\nuser.eat()();\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 72,
+    "title": "What is the output of below code?",
+    "code": "let message = \"Hello World!\";\r\nmessage[0] = \"J\";\r\nconsole.log(message);\r\n\r\nlet name = \"John\";\r\nname = name + \" Smith\";\r\nconsole.log(name);",
+    "options": [
+      {
+        "key": "1",
+        "text": "Jello World!, John Smith"
+      },
+      {
+        "key": "2",
+        "text": "Jello World!, John"
+      },
+      {
+        "key": "3",
+        "text": "Hello World!, John Smith"
+      },
+      {
+        "key": "4",
+        "text": "Hello World!, John"
+      }
+    ],
+    "answer": "3",
+    "explanation": "In JavaScript, primitives are immutable i.e. there is no way to change a primitive value once it gets created. So when you try to update the string's first character, there is no change in the string value and prints the same initial value `Hello World!`. Whereas in the later example, the concatenated value is re-assigned to the same variable which will result into creation of new memory block with the reference pointing to `John Smith` value and the old memory block value(`John`) will be garbage collected.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 73,
+    "title": "What is the output of below code?",
+    "code": "let user1 = {\r\n  name: \"Jacob\",\r\n  age: 28,\r\n};\r\n\r\nlet user2 = {\r\n  name: \"Jacob\",\r\n  age: 28,\r\n};\r\n\r\nconsole.log(user1 === user2);",
+    "options": [
+      {
+        "key": "1",
+        "text": "True"
+      },
+      {
+        "key": "2",
+        "text": "False"
+      },
+      {
+        "key": "3",
+        "text": "Compile time error"
+      }
+    ],
+    "answer": "2",
+    "explanation": "In JavaScript, the variables such as objects, arrays and functions comes under pass by reference. When you try to compare two objects with same content, it is going to compare memory address or reference of those variables. These variables always create separate memory blocks hence the comparison is always going to return false value.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 74,
+    "title": "What is the output of below code?",
+    "code": "function greeting() {\r\n  setTimeout(function () {\r\n    console.log(message);\r\n  }, 5000);\r\n  const message = \"Hello, Good morning\";\r\n}\r\ngreeting();",
+    "options": [
+      {
+        "key": "1",
+        "text": "Undefined"
+      },
+      {
+        "key": "2",
+        "text": "Reference error:"
+      },
+      {
+        "key": "3",
+        "text": "Hello, Good morning"
+      },
+      {
+        "key": "4",
+        "text": "null"
+      }
+    ],
+    "answer": "3",
+    "explanation": "The variable `message` is still treated as closure(since it has been used in inner function) eventhough it has been declared after setTimeout function. The function with in setTimeout function will be sent to WebAPI and the variable declaration executed with in 5 seconds with the assigned value. Hence, the text declared for the variable will be displayed.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 75,
+    "title": "What is the output of below code?",
+    "code": "const a = new Number(10);\r\nconst b = 10;\r\nconsole.log(a === b);",
+    "options": [
+      {
+        "key": "1",
+        "text": "False"
+      },
+      {
+        "key": "2",
+        "text": "True"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Eventhough both variables `a` and `b` refer a number value, the first declaration is based on constructor function and the type of the variable is going to be `object` type. Whereas the second declaration is primitive assignment with a number and the type is `number` type. Hence, the equality operator `===` will output `false` value.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Type Coercion"
+    ]
+  },
+  {
+    "id": 76,
+    "title": "What is the type of below function?",
+    "code": "function add(a, b) {\r\n  console.log(\"The input arguments are: \", a, b);\r\n  return a + b;\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "Pure function"
+      },
+      {
+        "key": "2",
+        "text": "Impure function"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Eventhough the above function returns the same result for the same arguments(input) that are passed in the function, the `console.log()` statement causes a function to have side effects because it affects the state of an external code. i.e, the `console` object's state and depends on it to perform the job. Hence, the above function considered as impure function.",
+    "tags": [
+      "Coding Quiz"
+    ]
+  },
+  {
+    "id": 77,
+    "title": "What is the output of below code?",
+    "code": "const promiseOne = new Promise((resolve, reject) => setTimeout(resolve, 4000));\r\nconst promiseTwo = new Promise((resolve, reject) => setTimeout(reject, 4000));\r\n\r\nPromise.all([promiseOne, promiseTwo]).then((data) => console.log(data));",
+    "options": [
+      {
+        "key": "1",
+        "text": "[{status: \"fulfilled\", value: undefined}, {status: \"rejected\", reason: undefined}]"
+      },
+      {
+        "key": "2",
+        "text": "[{status: \"fulfilled\", value: undefined}, Uncaught(in promise)]"
+      },
+      {
+        "key": "3",
+        "text": "Uncaught (in promise)"
+      },
+      {
+        "key": "4",
+        "text": "[Uncaught(in promise), Uncaught(in promise)]"
+      }
+    ],
+    "answer": "3",
+    "explanation": "The above promises settled at the same time but one of them resolved and other one rejected. When you use `.all` method on these promises, the result will be short circuted by throwing an error due to rejection in second promise. But If you use `.allSettled` method then result of both the promises will be returned irrespective of resolved or rejected promise status without throwing any error.\r\n\r\n```javascript\r\nPromise.allSettled([promiseOne, promiseTwo]).then((data) => console.log(data));\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Async flow"
+    ]
+  },
+  {
+    "id": 78,
+    "title": "What is the output of below code?",
+    "code": "try {\r\n  setTimeout(() => {\r\n    console.log(\"try block\");\r\n    throw new Error(`An exception is thrown`);\r\n  }, 1000);\r\n} catch (err) {\r\n  console.log(\"Error: \", err);\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "try block, Error: An exception is thrown"
+      },
+      {
+        "key": "2",
+        "text": "Error: An exception is thrown"
+      },
+      {
+        "key": "3",
+        "text": "try block, Uncaught Error: Exception is thrown"
+      },
+      {
+        "key": "4",
+        "text": "Uncaught Error: Exception is thrown"
+      }
+    ],
+    "answer": "3",
+    "explanation": "If you put `setTimeout` and `setInterval` methods inside the try clause and an exception is thrown, the catch clause will not catch any of them. This is because the try...catch statement works synchronously, and the function in the above code is executed asynchronously after a certain period of time. Hence, you will see runtime exception without catching the error. To resolve this issue, you have to put the try...catch block inside the function as below,\r\n\r\n```javascript\r\nsetTimeout(() => {\r\n  try {\r\n    console.log(\"try block\");\r\n    throw new Error(`An exception is thrown`);\r\n  } catch (err) {\r\n    console.log(\"Error: \", err);\r\n  }\r\n}, 1000);\r\n```\r\n\r\nYou can use `.catch()` function in promises to avoid these issues with asynchronous code.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis",
+      "Async flow"
+    ]
+  },
+  {
+    "id": 79,
+    "title": "What is the output of below code?",
+    "code": "let a = 10;\r\nif (true) {\r\n  let a = 20;\r\n  console.log(a, \"inside\");\r\n}\r\nconsole.log(a, \"outside\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "20, \"inside\" and 20, \"outside\""
+      },
+      {
+        "key": "2",
+        "text": "20, \"inside\" and 10, \"outside\""
+      },
+      {
+        "key": "3",
+        "text": "10, \"inside\" and 10, \"outside\""
+      },
+      {
+        "key": "4",
+        "text": "10, \"inside\" and 20, \"outside\""
+      }
+    ],
+    "answer": "2",
+    "explanation": "The variable \"a\" declared inside \"if\" has block scope and does not affect the value of the outer \"a\" variable.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 80,
+    "title": "What is the output of below code?",
+    "code": "let arr = [1, 2, 3, 4, 5, -6, 7];\r\narr.length = 0;\r\nconsole.log(arr);",
+    "options": [
+      {
+        "key": "1",
+        "text": "0"
+      },
+      {
+        "key": "2",
+        "text": "Undefined"
+      },
+      {
+        "key": "3",
+        "text": "null"
+      },
+      {
+        "key": "4",
+        "text": "[ ]"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The length of the array 'arr' has been set to 0, so the array becomes empty.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 81,
+    "title": "How do you verify two strings are anagrams or not?",
+    "code": "function verifyAnagrams(word1, word2) {\r\n  return word1.split(\"\").sort().join(\"\") === word2.split(\"\").sort().join(\"\");\r\n}\r\nconsole.log(verifyAnagrams(\"eat\", \"ate\"));",
+    "options": [],
+    "answer": "",
+    "explanation": "",
+    "tags": [
+      "Coding Quiz"
+    ]
+  },
+  {
+    "id": 82,
+    "title": "What is the output of below code?",
+    "code": "printHello();\r\n\r\nprintMessage();\r\n\r\nfunction printHello() {\r\n  console.log(\"Hello\");\r\n\r\n  function printMessage() {\r\n    console.log(\"Good day\");\r\n  }\r\n}",
+    "options": [
+      {
+        "key": "1",
+        "text": "Hello, Good day"
+      },
+      {
+        "key": "2",
+        "text": "Reference Error: printHello is not defined, Reference Error: printMessage is not defined"
+      },
+      {
+        "key": "3",
+        "text": "Reference Error: printHello is not defined, Good day"
+      },
+      {
+        "key": "4",
+        "text": "Hello, Reference Error: printMessage is not defined"
+      }
+    ],
+    "answer": "4",
+    "explanation": "The function `printHello` is hoisted to the top of the global scope and prints \"Hello\" to the console. Even `printMessage` function is hoisted, but it is lifted to the local scope(in \"printHello\") it was declared in. That is the reason you will endup with reference error for second function call.\r\n\r\nBut if the second function is invoked in the first function itself, there won't be any reference error.\r\n\r\n```javascript\r\nprintHello();\r\n\r\nfunction printHello() {\r\n  printMessage();\r\n  console.log(\"Hello\");\r\n\r\n  function printMessage() {\r\n    console.log(\"Good day\");\r\n  }\r\n}\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 83,
+    "title": "What is the time taken to execute below timeout callback?",
+    "code": "console.log(\"Start code\");\r\n\r\nsetTimeout(function () {\r\n  console.log(\"Callback code\");\r\n}, 5000);\r\n\r\nconsole.log(\"After callback\");\r\n\r\nlet startTime = new Date().getTime();\r\nlet endTime = startTime;\r\n\r\nwhile (endTime <= startTime + 10000) {\r\n  endTime = new Date().getTime();\r\n}\r\n\r\nconsole.log(\"End code\");",
+    "options": [
+      {
+        "key": "1",
+        "text": "> 10 sec"
+      },
+      {
+        "key": "2",
+        "text": "Immediately"
+      },
+      {
+        "key": "3",
+        "text": "< 10 sec"
+      },
+      {
+        "key": "4",
+        "text": "<= 5sec"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Even though there is a timer of 5 seconds supplied to `setTimeout` callback, it won't get executed until the main thread is free and finished executing the remaining part of the code. In this example, the remaining code(while loop) takes 10seconds to finish it's execution. In the mean time, the callback will be stored in callback queue upon completion of its 5 seconds timer. After 10 seconds, the callback will be moved to callstack because the callstack is empty by poping out global execution context.",
+    "tags": [
+      "Coding Quiz"
+    ]
+  },
+  {
+    "id": 84,
+    "title": "What is the output of below code?",
+    "code": "let arr = [\"wöchentlich\", \"Woche\", \"wäre\", \"Wann\"];\r\nconsole.log(arr.sort());",
+    "options": [
+      {
+        "key": "1",
+        "text": "['wöchentlich','Woche', 'wäre', 'Wann']"
+      },
+      {
+        "key": "2",
+        "text": "['Wann', 'wäre', 'Woche', 'wöchentlich']"
+      },
+      {
+        "key": "3",
+        "text": "['Wann', 'Woche', 'wäre', 'wöchentlich']"
+      },
+      {
+        "key": "4",
+        "text": "['wäre', 'Wann', 'wöchentlich','Woche']"
+      }
+    ],
+    "answer": "3",
+    "explanation": "JavaScript has a native method sort that allows sorting an array of elements in-place. It will treat each element as a string and sort it alphabetically. But if you try to sort an array of strings which has non-ASCII characters, you will receive a strange result. This is because characters with an accent have higher character codes.\r\n\r\nIn this case, the sort order of an array is ['Wann', 'Woche', 'wäre', 'wöchentlich'].\r\n\r\nIf you want to sort an array of string values which has non-ASCII characters in an ascending order, there are two possible options like **localeCompare** and **Intl.Collator** provided by ECMAScript Internationalization API.\r\n\r\n**localeCompare:**\r\n\r\n```javascript\r\nlet arr = [\"wöchentlich\", \"Woche\", \"wäre\", \"Wann\"];\r\nconsole.log(arr.sort((a, b) => a.localeCompare(b))); //['Wann', 'wäre', 'Woche', 'wöchentlich']\r\n```\r\n\r\n**Intl.Collator:**\r\n\r\n```javascript\r\nlet arr = [\"wöchentlich\", \"Woche\", \"wäre\", \"Wann\"];\r\nconsole.log(arr.sort(Intl.Collator().compare)); //['Wann', 'wäre', 'Woche', 'wöchentlich']\r\n```",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 85,
+    "title": "What is the output of below code?",
+    "code": "function func(a, b = 2) {\r\n  console.log(arguments.length);\r\n}\r\n\r\nfunc(undefined);\r\nfunc();",
+    "options": [
+      {
+        "key": "1",
+        "text": "1, 0"
+      },
+      {
+        "key": "2",
+        "text": "0, 0"
+      },
+      {
+        "key": "3",
+        "text": "0, 1"
+      },
+      {
+        "key": "4",
+        "text": "1, 1"
+      }
+    ],
+    "answer": "1",
+    "explanation": "If a function is called with `undefined`, the `undefined` value is treated as a parameter. But if the function is not passed with any parameters, the `arguments` object doesn't include any argument eventhough the function has default function parameter. Hence, the function invocation with `undefined` has one argument and function call without any arguments has 0 arguments.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  },
+  {
+    "id": 86,
+    "title": "What is the output of below code?",
+    "code": "const numbers = [1, 2, 3];\r\n\r\n// Count how many numbers are odd\r\nlet xorAccumulator = numbers.reduce((sum, value) => {\r\n  return sum + (value % 2);\r\n}, 0);\r\n\r\n// IIFE applying XOR of each element shifted by its index\r\n(function(arr) {\r\n  for (let index = 0; index < arr.length; index++) {\r\n    xorAccumulator ^= (arr[index] << index);\r\n  }\r\n})(numbers);\r\n\r\nconsole.log(xorAccumulator);",
+    "options": [
+      {
+        "key": "1",
+        "text": "5"
+      },
+      {
+        "key": "2",
+        "text": "7"
+      },
+      {
+        "key": "3",
+        "text": "11"
+      },
+      {
+        "key": "4",
+        "text": "1"
+      }
+    ],
+    "answer": "3",
+    "explanation": "This question is really showcasing how JavaScript mixes array reduction with low-level bitwise tricks. The code first uses .reduce() to turn the array into a single value by counting how many elements are odd, then an IIFE immediately kicks in and loops through the array again, shifting each number left by its index and XOR-ing it into the accumulator. The whole vibe is about understanding how reduction works for summarizing arrays and how bit shifting plus XOR can transform values in a way that feels mathematical rather than typical JS.",
+    "tags": [
+      "Coding Quiz",
+      "Output Analysis"
+    ]
+  }
+]
