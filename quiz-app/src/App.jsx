@@ -1,18 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  LayoutDashboard, 
-  BookOpen, 
-  HelpCircle, 
-  Clock, 
-  PlusCircle, 
-  Sun, 
-  Moon, 
-  Menu 
+import {
+  LayoutDashboard,
+  BookOpen,
+  Book,
+  HelpCircle,
+  Clock,
+  PlusCircle,
+  Sun,
+  Moon,
+  Menu
 } from 'lucide-react';
 
 // Import subcomponents
 import Dashboard from './components/Dashboard';
 import QuestionReader from './components/QuestionReader';
+import ReactBookView from './components/ReactBookView';
 import QuizView from './components/QuizView';
 import MockInterview from './components/MockInterview';
 import CustomCreator from './components/CustomCreator';
@@ -22,7 +24,7 @@ function App() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'dark';
   });
-  
+
   // Selected topic: 'javascript' | 'react'
   const [topic, setTopic] = useState(() => localStorage.getItem('active_topic') || 'javascript');
 
@@ -51,12 +53,12 @@ function App() {
           fetch('/react_questions.json'),
           fetch('/react_coding_exercises.json')
         ]);
-        
+
         const qData = await qRes.json();
         const ceData = await ceRes.json();
         const rqData = await rqRes.json();
         const rceData = await rceRes.json();
-        
+
         setJsQuestions(qData);
         setJsExercises(ceData);
         setReactQuestions(rqData);
@@ -83,22 +85,22 @@ function App() {
   // Swap progress values when active subject changes
   useEffect(() => {
     const prefix = topic === 'javascript' ? 'js_' : 'react_';
-    
+
     const read = localStorage.getItem(prefix + 'readQuestions');
     setReadQuestions(read ? JSON.parse(read) : []);
-    
+
     const bms = localStorage.getItem(prefix + 'bookmarks');
     setBookmarks(bms ? JSON.parse(bms) : []);
-    
+
     const nts = localStorage.getItem(prefix + 'notes');
     setNotes(nts ? JSON.parse(nts) : {});
-    
+
     const qp = localStorage.getItem(prefix + 'quizProgress');
     setQuizProgress(qp ? JSON.parse(qp) : {});
-    
+
     const cq = localStorage.getItem(prefix + 'customQuestions');
     setCustomQuestions(cq ? JSON.parse(cq) : []);
-    
+
     const mh = localStorage.getItem(prefix + 'mockHistory');
     setMockHistory(mh ? JSON.parse(mh) : []);
 
@@ -185,6 +187,7 @@ function App() {
   const navTabs = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'questions', label: 'Questions', icon: BookOpen },
+    // { id: 'pdfBook', label: 'React PDF Book', icon: Book },
     { id: 'quiz', label: 'Coding Quiz', icon: HelpCircle },
     { id: 'mock', label: 'Mock Test', icon: Clock },
     { id: 'creator', label: 'Custom Qs', icon: PlusCircle },
@@ -198,9 +201,9 @@ function App() {
       {/* Desktop Sidebar */}
       <aside className="sidebar">
         <div className="logo-container">
-          <div className="logo-icon" style={{ 
-            background: topic === 'javascript' 
-              ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))' 
+          <div className="logo-icon" style={{
+            background: topic === 'javascript'
+              ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))'
               : ''
           }}>{logoIcon}</div>
           <span className="logo-text">{logoText}</span>
@@ -210,13 +213,13 @@ function App() {
         <div className="topic-selector-container">
           <span className="topic-label">Subject Syllabus</span>
           <div className="topic-buttons">
-            <button 
+            <button
               className={`topic-btn ${topic === 'javascript' ? 'active' : ''}`}
               onClick={() => setTopic('javascript')}
             >
               JS Core
             </button>
-            <button 
+            <button
               className={`topic-btn ${topic === 'react' ? 'active' : ''}`}
               onClick={() => setTopic('react')}
             >
@@ -224,7 +227,7 @@ function App() {
             </button>
           </div>
         </div>
-        
+
         <nav className="nav-links">
           {navTabs.map(tab => {
             const Icon = tab.icon;
@@ -252,18 +255,18 @@ function App() {
       {/* Mobile Sticky Header */}
       <header className="mobile-header">
         <div className="logo-container">
-          <div className="logo-icon" style={{ 
-            background: topic === 'javascript' 
-              ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))' 
+          <div className="logo-icon" style={{
+            background: topic === 'javascript'
+              ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))'
               : '',
             width: '32px', height: '32px', borderRadius: '8px', fontSize: '1rem'
           }}>{logoIcon}</div>
           <span className="logo-text" style={{ fontSize: '1.1rem' }}>{logoText}</span>
         </div>
-        
+
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <select 
-            className="form-control" 
+          <select
+            className="form-control"
             style={{ padding: '6px 12px', fontSize: '0.8rem', width: '100px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
@@ -297,7 +300,7 @@ function App() {
       {/* Main Content Body */}
       <main className="main-content">
         {activeTab === 'dashboard' && (
-          <Dashboard 
+          <Dashboard
             topic={topic}
             questions={allQuestions}
             exercises={codingExercises}
@@ -308,9 +311,9 @@ function App() {
             setActiveTab={setActiveTab}
           />
         )}
-        
+
         {activeTab === 'questions' && (
-          <QuestionReader 
+          <QuestionReader
             topic={topic}
             questions={allQuestions}
             readQuestions={readQuestions}
@@ -322,8 +325,12 @@ function App() {
           />
         )}
 
+        {activeTab === 'pdfBook' && (
+          <ReactBookView />
+        )}
+
         {activeTab === 'quiz' && (
-          <QuizView 
+          <QuizView
             exercises={codingExercises}
             quizProgress={quizProgress}
             setQuizProgress={setQuizProgress}
@@ -331,7 +338,7 @@ function App() {
         )}
 
         {activeTab === 'mock' && (
-          <MockInterview 
+          <MockInterview
             questions={allQuestions}
             mockHistory={mockHistory}
             setMockHistory={setMockHistory}
@@ -339,7 +346,7 @@ function App() {
         )}
 
         {activeTab === 'creator' && (
-          <CustomCreator 
+          <CustomCreator
             customQuestions={customQuestions}
             setCustomQuestions={setCustomQuestions}
             topic={topic}

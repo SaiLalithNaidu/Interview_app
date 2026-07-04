@@ -1,0 +1,1776 @@
+[
+  {
+    "id": 1,
+    "title": "React-Basics - I",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is React ? What is the Role of React in software development?",
+        "answer": "Q. What is React? What is the Role of React in software development?  React (library)/ Angular  (framework)  CSS, HTML & Javascript  (languages)  .NET(C#) / Spring(Java) / Laravel(PHP)  (framework)  C# / Java / PHP  (languages)  UI/ Client/ Frontendend   API Server/ Middleware   Database Server  SOL Server / Oracle  (RDBMS)  SQL  (languages)  Request  Response\n\n❖   3 Main Point about React:  1.   React is an open source Javascript Library.  2.   React is used for building user interfaces(UI).  3.   React simplifies the creation of SPA by using   reusable components.",
+        "pages": [
+          5,
+          6
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are the Key Features of React?",
+        "answer": "Q. What are the Key Features of React?  7 Key Features of React  1. Virtual DOM  2. Component Based Architecture  3. Reusability & Composition  4. JSX  (JavaScript XML)  5. Declarative Syntax  6. Community & Ecosystem  7. React Hooks\n\nQ. What are the Key Features of React?  React utilizes a virtual representation of the DOM, allowing efficient updates by   minimizing  direct manipulation of the actual DOM , resulting in improved performance. 1. Virtual DOM:  React structures user interfaces as modular,   reusable components , promoting a more  maintainable and scalable approach to building applications.  2. Component-Based Architecture:  React enables the creation of reusable components that can be composed together, fostering a  modular and efficient development process.  3. Reusability & Composition:  JSX is a syntax extension for JavaScript used in React, allowing developers to write   HTML-like code   within JavaScript, enhancing readability and maintainability. 4. JSX (JavaScript XML):  React have a declarative programming style(JSX), where developers   focus on \"what\" the UI should look like   and React handles the \"how\" behind the scenes. This simplify the code. 5. Declarative Syntax:  React benefits from a vibrant and   extensive community , contributing to a rich ecosystem of libraries, tools, and resources, fostering collaborative development and innovation. 6. Community & Ecosystem:  Hooks are functions that enable functional components to   manage state and lifecycle features , providing a more concise and expressive way to handle component logic. 7. React Hooks:",
+        "pages": [
+          7,
+          8
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is DOM ? What is the difference between HTML and DOM ?",
+        "answer": "Q. What is DOM? What is the difference between HTML and DOM?  DOM Tree(Real)  ❖   DOM( Document Object Model ) represents the web page as a   tree-like structure   which allows JavaScript to dynamically access and manipulate the content and  structure of a web page.  Static HTML",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is Virtual DOM ? Difference between DOM and Virtual DOM ?",
+        "answer": "Q. What is Virtual DOM? Difference between DOM and Virtual DOM?  DOM Tree(Real) Virtual DOM  Reconciliation  (React Libraries)  ❖   React uses a virtual DOM to efficiently update the UI   without re- render the entire page , which helps improve performance and make the application more responsive.\n\nQ. What is Virtual DOM? Difference between DOM and Virtual DOM?  D OM   Virtual DOM  1. DOM is   actual representation of the webpage.  Virtual DOM is lightweight copy of the DOM.  2.   Re-renders the entire page when updates occur.  Re-renders only the changed parts efficiently.  3.   Can be slower, especially with frequent updates.   Optimized for faster rendering.  4.   Suitable for static websites and simple applications  Ideal for dynamic and complex single-page applications with frequent updates",
+        "pages": [
+          10,
+          11
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What are React Components ? What are the main elements of it?",
+        "answer": "❖   In React, a component is a   reusable  building block   for creating user interfaces.",
+        "pages": [
+          12
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What is SPA(Single Page Application )?",
+        "answer": "❖   A Single Page Application (SPA) is a web application  that have only one   single web page .  ❖   Whenever user do some action on the website, then in response content is dynamically updated without refreshing or loading a new page.",
+        "pages": [
+          13
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What are the 5 Advantages of React?",
+        "answer": "1. Simple to build Single Page Application (by using Components)  2. React is cross platform and open source(Free to use)  3. Lightweight and very fast (Virtual DOM)  4. Large Community and Ecosystem  5. Testing is easy",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What are the Disadvantages of React?",
+        "answer": "❖   React is not a good choice for very small applications.",
+        "pages": [
+          15
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What is the role of JSX in React? (3 points)",
+        "answer": "Q. What is the role of JSX in React? (3 points)  Babel  1.   JSX stands for   JavaScript XML .  2.   JSX is used by React to write   HTML-like code .  3.   JSX is converted to JavaScript via tools like   Babel . Because Browsers understand JavaScript not JSX.",
+        "pages": [
+          16
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "What is the difference between Declarative & Imperative syntax?",
+        "answer": "Q. What is the difference between Declarative & Imperative syntax?  7 Key Features of React  1. Virtual DOM  2. Component Based Architecture  3. Reusability &  Composition  4. JSX  (JavaScript XML)  5. Declarative Syntax  6. Community &  Ecosystem  7. React Hooks\n\n1.   Declarative syntax focuses on   describing the desired  result   without specifying the step-by-step process.  2.   JSX   in React is used to write declarative syntax.  1.   Imperative syntax involves   step by step process   to achieve a particular goal.  2.   JavaScript   has an imperative syntax.",
+        "pages": [
+          17,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "React-Basics - II",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is Arrow Function Expression in JSX?",
+        "answer": "❖   The arrow function expression syntax is a concise way of defining functions.  =",
+        "pages": [
+          20
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "How to Setup React first project?",
+        "answer": "1. Install Node.js from below link:  https://nodejs.org/en/download  2. Install code editor (VS Code):  https://code.visualstudio.com/download  3. Create first React Project (Open VS Code -> Terminal -> New Terminal)  run command:   “ npx create-react-app my- app”  4. Open Project  Click File - > Open Project Folder “my - app”  5. Run Project  Open terminal(ctrl + ‘) key   -> run   “ npm   start”",
+        "pages": [
+          21
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What are the Main Files in a React project?",
+        "answer": "❖   Main Files in a React project:  1.   index.html:   Single page for React application.  2.   Components/component1.js:   Your application components.  3.   App.js:   Main component or container or Root component.  4.   App.test.js(Optional):   Used for writing tests for the App.js file.  5.   Index.css(Optional):   This is a global CSS file that serves as the main stylesheet for the entire application.  6.   index.js:   Entry point for JavaScript. Renders the main React  component (App) into the root DOM element.",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "How React App Load and display the components in browser?",
+        "answer": "Q. How React App Load and display the components in browser?  Request  Display  index.html  index.js  App.js  Single Page  Entry Point(JS)  Root Component  Comp1.js  Comp1.js  Comp1.js\n\nQ. How React App load and display the components in browser?  ChildComponent.js  Custom child components placed over app component.  App.js  Root component which is the container of all the child components.  index.js  Replace root element of index.html file by App component  index.html  Single page which loads index.js by React libraries",
+        "pages": [
+          23,
+          24
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is the difference between React and Angular ?",
+        "answer": "Q. What is the difference between React and Angular?  React   Angular  React and Angular both are used to create single page UI applications using components.  1.   React is a JavaScript library   Angular is a complete framework.  2.   React uses a   virtual DOM   which makes it faster.   Angular uses a real DOM  3.   React is smaller in size and   lightweight   and therefore faster sometime.  Angular is bigger because it is a complete framework.  4. React depends on external libraries for many complex features, so developer has to write many lines of code for complex functionalities.  Since Angular is a complete framework, therefore it provide   built-in support   for features like   routing, forms, validation, and HTTP requests.  5. React is   simple to learn   and more popular than Angular.  5. Angular is slightly difficult to learn as it has Typescript, OOPS concept and many more thing.",
+        "pages": [
+          25
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What are other 5 JS frameworks other than React?",
+        "answer": "Q. What are other 5 JS frameworks other than React?  JS frameworks / libraries  Angular  Vue.js  AngularJS  Backbone .js  Ember.js",
+        "pages": [
+          26
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "Whether React is a Framework or a Library ? What is the difference?",
+        "answer": "❖   Library:   Developers import the libraries at the top and then used its functions in components.  ❖   React is commonly referred to as a JavaScript  library.  ❖   Framework:   Developers need to follow a specific  structure or pattern defined by the framework.  ❖   Angular is a framework.",
+        "pages": [
+          27
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "How React provides Reusability and Composition ?",
+        "answer": "❖   React provides reusability and composition through its   component-based architecture .  ❖   Reusability:   Once you create a component, you can   re-use   it in different parts of your application  or even in multiple projects.  ❖   Composition:   Composition is creating   new and big components by   combining existing small components . Its advantage is, change to one  small component will not impact other  components.  10  10",
+        "pages": [
+          28
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What are State, Stateless, Stateful and State Management terms?",
+        "answer": "❖   \"state\" refers to the current data of the component.  ❖   Stateful or state management means, when a user performs some actions on the UI, then the React application should be able to   update and re-render that data or state   on the UI.",
+        "pages": [
+          29
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "What are Props n JSX?",
+        "answer": "❖   props (properties) are a way to   pass  data   from a parent component to a child component.",
+        "pages": [
+          30
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Project Files & Folders",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is NPM ? What is the role of node_modules folder?",
+        "answer": "❖   NPM(Node Package Manager) is used to manage the  dependencies   for your React project, including the  React library   itself.  ❖   node_modules folder contains all the dependencies of the project, including the React libraries.",
+        "pages": [
+          32
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What is the role of public folder in React?",
+        "answer": "❖   Public folder contains   static assets   that are served directly to the user's browser, such as images, fonts, and the index.html file.",
+        "pages": [
+          33
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is the role of src folder in React?",
+        "answer": "❖   src folder is used to   store all the source code  of the application which is then responsible for the dynamic changes in your web application.",
+        "pages": [
+          34
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is the role of index.html page in React?",
+        "answer": "❖   index.html file is the main HTML file(SPA) in  React applcication.  ❖   Here the div with “id=root” will be replaced  by the component inside index.js file.",
+        "pages": [
+          35
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is the role of index.js file and ReactDOM in React?",
+        "answer": "❖   ReactDOM is a JavaScript library that renders components to the DOM or browser.  ❖   The index.js file is the JavaScript file that replaces the root element of the index.html file with the newly rendered components.",
+        "pages": [
+          36
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What is the role of App.js file in React?",
+        "answer": "Q. What is the role of App.js file in React?  Root Component (App.js)  Component 1  Component 2  Component 3  Component 4\n\n❖   App.js file contain the   root component(App)   of React application.  ❖   App component is like a   container   for other components.  ❖   App.js defines the structure, layout, and routing in the application.  Q. What is the role of App.js file in React?",
+        "pages": [
+          37,
+          38
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What is the role of function and return inside App.js?",
+        "answer": "❖   The function keyword is used to   define a JavaScript function   that represents your React component.  ❖   function is like a placeholder which contains  all the code or logic of component.  ❖   The function takes in props as its argument (if needed) and returns JSX  ❖   return   is used to return the element from the function.",
+        "pages": [
+          39
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "Can we have a function without a return inside App.js?",
+        "answer": "❖   Yes , a function without a return statement is possible.  ❖   In that case, your component will not render anything in UI.  ❖   The common use case is for   logging   purpose.",
+        "pages": [
+          40
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What is the role of export default inside App.js?",
+        "answer": "❖   Export statement is used to make a component available  for import using “import” statement in other files.",
+        "pages": [
+          41
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "Does the file name and the component name must be same in React?",
+        "answer": "❖   No,   the file name and the component name don't have to be the same.  ❖   However, it is recommended to keep them same for easier to organize and understand your code.",
+        "pages": [
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "JSX",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is the role of JSX in React? (3 points)",
+        "answer": "Q. What is the role of JSX in React? (3 points)  Babel  1.   JSX stands for   JavaScript XML .  2.   JSX is used by React to write   HTML-like code .  3.   JSX is converted to JavaScript via tools like   Babel . Because Browsers understand JavaScript not JSX.",
+        "pages": [
+          44
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are the 5 Advantages of JSX?",
+        "answer": "Q. What are the 5 Advantages of JSX?  Advantage of JSX  1. Improve code readability and writability  2. Error checking in advance(Type safety)  3. Support JavaScript expressions  4. Improved performance  5. Code reusability",
+        "pages": [
+          45
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is Babel ?",
+        "answer": "❖   Babel in React is used to transpile JSX syntax into regular JavaScript which browser can  understand.",
+        "pages": [
+          46
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is the role of Fragment in JSX?",
+        "answer": "❖   In React, a fragment is a way to   group multiple children's   elements.  ❖   Using a Fragment prevents the addition of unnecessary nodes to the DOM.  Separate elements(Error)   Fragment (<>, <Fragment>)",
+        "pages": [
+          47
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is Spread Operator in JSX?",
+        "answer": "❖   The spread operator (...) is used to  expand or spread an array or object.",
+        "pages": [
+          48
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What are the types of Conditional Rendering in JSX?",
+        "answer": "Q. What are the types of Conditional Rendering in JSX?  Conditional Rendering  1. If/else statements   2.   Ternary operator   3.   && operator   4. Switch statement",
+        "pages": [
+          49
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "How do you iterate over a list in JSX? What is map() method?",
+        "answer": "❖   map() method allows you to iterate over an array and modify its elements using a callback function.",
+        "pages": [
+          50
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "Can a browser read a JSX File?",
+        "answer": "❖   No , browsers cannot directly interpret or understand  JSX files.  ❖   Babel takes JSX and converts it into equivalent JavaScript code that browsers can understand.",
+        "pages": [
+          51
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What is Transpiler ? What is the difference between Compiler & Transpiler ?",
+        "answer": "❖   A Transpiler is a tool that converts source code from one high-level programming language(JSX) to another high-level programming language(JavaScript). Example: Babel  ❖   A compiler is a tool that converts high-level programming language(Java) into a lower- level language(machine code or bytecode).",
+        "pages": [
+          52
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "Is it possible to use JSX without React ?",
+        "answer": "❖   Yes , it's possible to use JSX without React by creating your own transpiler like Babel.  ❖   However, this is not recommended since JSX is tightly integrated with React and relies on many React-specific  features.",
+        "pages": [
+          53
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Components (Functional/Class)",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What are React Components ? What are the main elements of it?",
+        "answer": "❖   In React, a component is a   reusable  building block   for creating user interfaces.",
+        "pages": [
+          55
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are the Types of React components? What are Functional Components ?",
+        "answer": "❖   Functional components are declared as a  JavaScript function .  ❖   They are   stateless component , but with the help of hooks, they can now manage state also.  Types of Components  1. Functional Components  2. Class Components",
+        "pages": [
+          56
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "How do you pass data between functional components in React?",
+        "answer": "❖   props (properties)   are a way to pass  data from a parent component to a child component.",
+        "pages": [
+          57
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is Prop Drilling in React?",
+        "answer": "❖   Prop drilling is the process of   passing down props  through multiple layers of components.  Parent Component   •   Data  Child Component   •   Data  Gran Child Component   •   Data",
+        "pages": [
+          58
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "Why to Avoid Prop Drilling? In how many ways can avoid Prop Drilling?",
+        "answer": "Q. Why to Avoid Prop Drilling? In how many ways can avoid Prop Drilling?  Root App  Parent 1   Parent 2  Child 1   Child 2  Data  Data Data  Data  Root App  Parent 1   Parent 2  Child 1   Child 2  Data  Using Prop Drilling   Avoiding Prop Drilling\n\n❖   Why to avoid Prop Drilling:  1.   Maintenance:   Prop drilling can make code harder to maintain as changes in data flow require updates across multiple components.  2.   Complexity:   It increases code complexity and reduces code readability.  3.   Debugging:   Debugging becomes challenging when props need to be traced through numerous components.  5 Ways to avoid Prop Drilling  1. Using Context API  2. Using Redux  3. Using Component Composition  4. Using Callback Functions  5. Using Custom Hooks",
+        "pages": [
+          59,
+          60
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What are Class Components In React?",
+        "answer": "❖   Class components are defined using   JavaScript classes .  ❖   They are stateful components by using the   lifecycle methods.  ❖   The render method in a class component is responsible  for returning JSX.  Types of  Components  1. Functional Components  2. Class  Components",
+        "pages": [
+          61
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "How to pass data between class components in React?",
+        "answer": "❖   this.props   can be used in child component to access properties/ data passed from parent component.",
+        "pages": [
+          62
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What is the role of this keyword in class components?",
+        "answer": "❖   this keyword is used to refer to the   instance of the class .",
+        "pages": [
+          63
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What are the 5 differences btw Functional components & Class components ?",
+        "answer": "Q. What are the 5 differences btw Functional components & Class components?  Functional Component   Class Component  1. Syntax:   Defined as a JS function.   Defined as a JS(ES6) class.  2.   State:   Originally stateless but can now maintain state using hooks.   Can manage local state with this.state.  3. L ifecycle methods:   No   Yes  4. Readability:   more readable & concise.   Verbose(complex).  5. this keyword:   No   Yes (Access props using this.props)  6.   Do not have render method.   Have   render   method.",
+        "pages": [
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Routing",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is Routing and Router in React?",
+        "answer": "Q. What is Routing and Router in React?  Routing allows you to create a single- page web application with   navigation ,  without the need for a full-page refresh.  Routing  React Router is a library for handling  routing and enables navigation and rendering of different components   based on the URL .  React Router",
+        "pages": [
+          66
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "How to Implement Routing in React?",
+        "answer": "❖   Command to install router:\n\nQ. How to Implement Routing in React?  Step 1   •   Install React Router  Step 2   •   Create Navigation  Step 3   •   Create Routes",
+        "pages": [
+          67,
+          68
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What are the roles of <Routes > & <Route> component in React Routing?",
+        "answer": "❖   The <Routes> component is used as the root container for declaring your   collection of routes .  ❖   The <Route> component is used to define a  route and specify the component that  should render when the   route matches .  ❖   For example, in this code if user enter  “websitename.com/about” in   url, then  matching “About” component will be  rendered.",
+        "pages": [
+          69
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What are Route Parameters in React Routing?",
+        "answer": "❖   Route parameters in React Router are a  way to pass dynamic values(data) to the component   as part of the URL path .",
+        "pages": [
+          70
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is the role of Switch Component in React Routing?",
+        "answer": "❖   Switch component ensures that only the  first matching <Route> is rendered   and rest are ignored.  ❖   For example, Switch is commonly used to handle 404 or \"not found\" routes.",
+        "pages": [
+          71
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What is the role of exact prop in React Routing?",
+        "answer": "❖   exact prop is used with the <Route> component to   match exactly   to the provided path.",
+        "pages": [
+          72
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "useState / useEffect",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What are React Hooks ? What are the Top React Hooks?",
+        "answer": "1.   React Hooks are inbuilt functions provided by  React that allow functional components to   use state   and   lifecycle features .  2.   Before Hooks, class components lifecycle methods were used to maintain state in React applications.  3.   To use React Hook first we first have to import it from React library:  State 1. useState:  Side effects 2. useEffect:  Context 3. useContext:  Complex state 4. useReducer:  Memoization 5. useCallback:  Performance 6. useMemo:  Refs 7. useRef:  Synchronous Side effects. 8. useLayoutEffect:",
+        "pages": [
+          74
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are State, Stateless, Stateful and State Management terms?",
+        "answer": "❖   \"state\" refers to the current data of the component.  ❖   Stateful or state management means, when a user performs some actions on the UI, then the React application should be able to   update and re-render that data or state   on the UI.",
+        "pages": [
+          75
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is the role of useState () hook and how it works?",
+        "answer": "❖   The useState hook enables functional components to   manage state .  ❖   useState() working: usestate() function accept the initial state value as the parameter and returns an array with two elements:  1.   The first element is the current state value (count in this code).  2.   Second element is the function that is used to update the state (setCount in this code).  ❖   The concept of assign array elements to individual variables is called   array destructuring .",
+        "pages": [
+          76,
+          77
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is the role of useEffect (). How it works and what is its use ?",
+        "answer": "❖   The useEffect Hook in React is used to perform   side effects   in functional components.  ❖   For example, data fetching from API, subscriptions or any other operation that needs to be performed after the component has been rendered.  2. Rendered after side effects by useEffect(eg: Loading data from external API)  Rendered initially\n\n❖   2 points to remember about useEffect():  1.   useEffect() is called after the component  renders. Example, side effects.  2.   useEffect() function will accept two parameter: (Effect function, dependency array).  Browser Output",
+        "pages": [
+          78,
+          79
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is Dependency Array in useEffect() hook?",
+        "answer": "❖   Dependencies arrays(optional) act as triggers for useEffect to rerun; meaning if any of dependencies values change, the code inside useEffect() will be executed again.\n\n",
+        "pages": [
+          80,
+          81
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What is the meaning of the empty array [] in the useEffect()?",
+        "answer": "❖   An empty array [] indicates that the effect function should only   run once .",
+        "pages": [
+          82
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "useContext / useReducer",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is the role of useContext() hook?",
+        "answer": "Q. What is the role of useContext() hook?  Root App  Parent 1   Parent 2  Child 1   Child 2  Data  Data Data  Data  Root App  Parent 1   Parent 2  Child 1   Child 2  Data  Using Prop Drilling   Avoiding Prop Drilling  ❖   Prop drilling is the process of   passing down props  through multiple layers of components.\n\n❖   useContext in React provides a way to pass data from  parent to child component without using props.",
+        "pages": [
+          84,
+          85
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What is createContext () method? What are Provider & Consumer properties?",
+        "answer": "❖   createContext() function returns an object with Provider and Consumer properties.  ❖   The Provider property is responsible for providing the context value to all its child components.  ❖   useContext() method or Consumer property can be used to consume the context value in child components.",
+        "pages": [
+          86
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "When to use useContext() hook instead of props in real applications?",
+        "answer": "Q. When to use useContext() hook instead of props in real applications?  •   You can centralize and pass the theme selection of the  application from the parent to all the deep child  components.  1. Theme Switching (Dark/ Light)  •   You can centralize and pass the language selection of the application from the parent to all the child components.  2. Localization (language selection)  •   Common configuration settings like API endpoints can be centralized and change in the parent component will pass  the setting to all its child components  3. Centralize Configuration Settings  •   Any other user preferences apart from theme and localization can also be centralized.  4. User Preferences  •   Components that trigger or display notifications can access the notification state from the context.  5. Notification System  ❖   Use useContext instead of props when you want  to   avoid prop drilling   and access context values directly within deeply nested components.  Component 1  Component 2  Component 3  Component 4  Component 1  Component 2  ❖   Props are good   ❖   useContext is good",
+        "pages": [
+          87
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What are the similarities between useState () and useReducer () hook?",
+        "answer": "❖   3 Similarities between useState() and useReducer() hook:  1.   Both hooks provide a way to   update state   and trigger a re-render of the component.  2.   Both useState and useReducer   return an array with two elements :  a.   First element is current state  b.   Second element is a function that can be used to update the state.",
+        "pages": [
+          88,
+          89
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is useReducer () hook? When to use useState() and when useReducer()?",
+        "answer": "❖   useReducer() is an alternative to the useState() hook when dealing with  complex state   in your components.  Component (Event Handler)  Dispatch  Reducer (Function)  Complex State  Update  Component  Re-render  Q. What is useReducer() hook? When to use useState() and when useReducer()?",
+        "pages": [
+          90,
+          91,
+          92
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What are the differences between useState () and useReducer () Hook?",
+        "answer": "Q. What are the differences between useState() and useReducer() Hook?  useState   useReducer  1.   useState is   simpler   to use and used for managing simple state values.  useReducer is more appropriate for  complex state   logic or when the next state  depends on the previous one.  2.   It is suitable for managing a   single piece of state .  It is well-suited for managing   multiple pieces of state   that needs to be updated together.  3.   The useState hook takes an initial state as  an argument and returns an array with two elements: the current state and a function to update the state.  The useReducer hook takes a reducer  function and an initial state as arguments and returns the current state and a dispatch function.",
+        "pages": [
+          93
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What are dispatch & reducer function in useReducer Hook?",
+        "answer": "❖   dispatch function is returned by the useReducer hook, and it is used to dispatch actions(type) to reducer function that trigger state updates.  ❖   The reducer function is a function responsible for updating the state based on the action received from dispatch function.",
+        "pages": [
+          94
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What is the purpose of passing initial state as an object in UseReducer ?",
+        "answer": "❖   By setting initial state as an object, you can manage  complex states with useReducer functions.",
+        "pages": [
+          95
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "useCallback / useMemo / useRef / useLayoutEffect",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is the role of useCallback () hook in React?",
+        "answer": "❖   The useCallback hook is used to   memorize functions   in functional components.  ❖   When passing function as a prop from parent component to child component, then passing memorized function avoid unnecessary re- creation of the function on each render.",
+        "pages": [
+          97
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What parameters does the useCallback hook accept & what does it returns?",
+        "answer": "❖   The first parameter is the callback function that you  want to memorize.  ❖   The second parameter is  an array of dependencies. It specifies the values that, when changed, will cause the memoized callback to be re-created.  ❖   The useCallback hook returns the memoized version of the callback  function.",
+        "pages": [
+          98
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is the role of useMemo () Hook?",
+        "answer": "❖   The useMemo hook is a performance optimization function that   memorizes the result   of a computation.  ❖   The advantage is it   prevent unnecessary recalculations and rendering . It is particularly useful when dealing with expensive calculations.  ❖   userMemo accept two parameters:  1.   The first argument of useMemo() is a function  that performs some expensive computation  and return some result(processData).  2.   The second argument([data]) is an array of dependencies ([data]). The memorized value will only be recalculated if this dependency  will change.  ❖   useMemo returns a memorized version of the calculated value.",
+        "pages": [
+          99
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is the role of useRef () Hook?",
+        "answer": "❖   The useRef hook is primarily used for accessing and   interacting with the DOM elements .  ❖   The advantage is, the useRef hook   persists across renders   and does not trigger re-renders when it changes.",
+        "pages": [
+          100
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is useLayoutEffect () Hook? Compare it with useEffect () hook.",
+        "answer": "Q. What is useLayoutEffect() Hook? Compare it with useEffect() hook.  Rendered after side effects by useEffect(eg: Loading data from external API)  Rendered initially\n\nQ. What useLayoutEffect() Hook? Compare it with useEffect() hook.\n\nQ. What useLayoutEffect() Hook? Compare it with useEffect() hook.  useEffect  useEffect runs asynchronously and is scheduled after the UI has been rendered.  This means useEffect won't block the browser from updating the UI.  useLayoutEffect  useLayoutEffect run synchronously with the UI rendering.  This means useLayoutEffect can block the  browser from updating the UI.",
+        "pages": [
+          101,
+          102,
+          103
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "When to use useLayoutEffect () Hook?",
+        "answer": "❖   For example, below the paragraph element style(bold/ normal) is dependent on the side effect data, then we use useLayoutEffect.\n\n❖   The useLayoutEffect hook in React should be used when you  need to perform actions that involve manipulating the layout of the DOM based on side effects, such as data fetching.  ❖   In other words, you want the layout changes to be reflected before the browser paints the updated UI.",
+        "pages": [
+          104,
+          105
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Hooks - Best Practices / Short Answer",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What are the Rules or Best Practices for hooks implementation?",
+        "answer": "❖   Rules or Best Practices for hooks implementation  1.   Hooks can only be called at the top level of a component.  2.   Hooks can only be called directly inside React components.  3.   Keep hooks order consistent.",
+        "pages": [
+          107
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are Custom Hooks ?",
+        "answer": "❖   Custom Hooks in React are JavaScript functions  developed by developers to encapsulate reusable  logic for their applications.",
+        "pages": [
+          108
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "Tell 3 scenarios in which you can use useEffect() hook?",
+        "answer": "Q. Tell 3 scenarios in which you can use useEffect() hook?  useEffect() hook can be used for:  1. Fetching data from external API.  2. For managing subscriptions or event listeners.  3. For manual DOM manipulations.  4. For setting up timers or intervals.",
+        "pages": [
+          110
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What useState() hook return in React?",
+        "answer": "1. StateVariable is the current state value.  1. stateUpdaterFunction is a function that used to update the state.",
+        "pages": [
+          109
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "How can you conditionally run effects with useEffect?",
+        "answer": "❖   In React, you can conditionally run  effects with the useEffect hook by  placing the if-else condition inside  the hook itself.",
+        "pages": [
+          111
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What problem do React Hooks solve?",
+        "answer": "❖   React Hooks solve problems related to managing  state ,   lifecycle , and   side effects   in functional components",
+        "pages": [
+          112
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What is the advantage of React Hooks over Lifecycle methods?",
+        "answer": "❖   Simplicity:   Hooks eliminate the need for class components, making the code more readable and reducing boilerplate.",
+        "pages": [
+          113
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What is Context API ?",
+        "answer": "❖   Context API is a   broader concept   for the creation of context and its management.  ❖   It can be achieved by   using useContect Hook .",
+        "pages": [
+          114
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What are the uses of all the Hooks in React?",
+        "answer": "Q. What are the uses of all the Hooks in React?  State 1. useState:  Side effects 2. useEffect:  Context 3. useContext:  Complex state 4. useReducer:  Memorize function 5. useCallback:  Memorize function result 6. useMemo:  Refs 7. useRef:  Synchronous Side effects. 8. useLayoutEffect:\n\nQ. What are the uses of all the Hooks in React?  Used for adding state to functional components.  1. useState:  Enables performing side effects in functional components, such as data fetching.  2. useEffect:  Allows functional components to consume values from a React context.  3. useContext:  Provides an alternative to   useState   when the state logic is more complex.  4. useReducer:  Memoizes a callback function to prevent unnecessary re-renders of child components.  5. useCallback:  Memoizes the result of a function to optimize performance by avoiding unnecessary  recalculations.  6. useMemo:  Creates a mutable object that persists across renders (used for interacting with DOM elements).  7. useRef:  Similar to   useEffect   but fires synchronously after all DOM mutations.  8. useLayoutEffect:",
+        "pages": [
+          115,
+          116
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Lifecycle Methods - I",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What are Component life cycle phases ?",
+        "answer": "Q. What are Component life cycle phases?  Component Life Cycle Phases  1. Mounting Phase  (Component creation started)  2. Updating Phase  (Component updates)  3. Unmounting Phase  (Removal from the DOM )  ❖   This phase occurs when an instance of a component is being created and inserted  into the DOM.  ❖   This phase occurs when a component is being re- rendered as a result of changes  to either its props or state.  ❖   This phase occurs when a component is being removed from the DOM.",
+        "pages": [
+          118
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are Component life cycle methods ?",
+        "answer": "❖   Component lifecycle methods are special methods that get called at various stages of a component's life.  Component Life Cycle  Mounting Phase  constructor()  getDerivedStateFromProps()  render()  componentDidMount()  Updating Phase  getDerivedStateFromProps()  shouldComponentUpdate()  render()  getSnapshotBeforeUpdate()  componentDidUpdate()  Unmounting Phase  componentWillUnmount()",
+        "pages": [
+          119
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What are Constructors in class components? When to use them?",
+        "answer": "❖   constructor is a   special method   that is called when an instance of the class is created.  ❖   Constructor is   used for initializing the component's state   or performing any setup that is needed before the component is rendered.  Component Life Cycle  Mounting Phase  constructor()  Updating Phase   Unmounting  Phase",
+        "pages": [
+          120
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is the role of super keyword in constructor?",
+        "answer": "❖   super keyword is used in the constructor of a class component to   call the constructor of the parent class .  ❖   This is necessary to ensure that the initialization logic of the parent class is executed.",
+        "pages": [
+          121
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is the role of render() method in component life cycle?",
+        "answer": "Q. What is the role of render() method in component life cycle?  Component Life Cycle  Mounting Phase  constructor()  getDerivedStateFromProps()  render()  componentDidMount()  Updating Phase  getDerivedStateFromProps()  shouldComponentUpdate()  render()  getSnapshotBeforeUpdate()  componentDidUpdate()  Unmounting Phase  componentWillUnmount()\n\n❖   Render() method   returns the React elements  that will be rendered to the DOM.",
+        "pages": [
+          122,
+          123
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "How the State can be maintained in a class component?",
+        "answer": "❖   Two step process to maintain state:  1.   this.setState()   method is used to update the  state.  2.   this . state   property is used to render the update state in DOM.",
+        "pages": [
+          124
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What is the role of componentDidMount () method in component life cycle?",
+        "answer": "Q. What is the role of componentDidMount() method in component life cycle?  Component Life Cycle  Mounting Phase  constructor()  getDerivedStateFromProps()  render()  componentDidMount()  Updating Phase  getDerivedStateFromProps()  shouldComponentUpdate()  render()  getSnapshotBeforeUpdate()  componentDidUpdate()  Unmounting Phase  componentWillUnmount()\n\nQ. What is the role of componentDidMount() method in component life cycle?  2. Rendered after componentDidMount() to run  Side effects (ex: loading data from external API) and then call render() method of updating phase again.  1. Rendered after constructor initialization.\n\n❖   componentDidMount() lifecycle method in React is the part of mounting phase and is   called after a component has been rendered   to the DOM.  ❖   Mostly used for   side effects . For example, external data  fetching or setting up subscriptions.",
+        "pages": [
+          125,
+          126,
+          127
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Lifecycle Methods - II",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is the role of componentDidUpdate () method in component life cycle?",
+        "answer": "Q. What is the role of componentDidUpdate() method in component life cycle?  Component Life Cycle  Mounting Phase  constructor()  getDerivedStateFromProps()  render()  componentDidMount()  Updating Phase  getDerivedStateFromProps()  shouldComponentUpdate()  render()  getSnapshotBeforeUpdate()  componentDidUpdate()  Unmounting Phase  componentWillUnmount()\n\nQ. What is the role of componentDidUpdate() method in component life cycle?  2. Rendered after  componentDidMount() Side  effects.  1. Rendered after constructor initialization.  3. For   any property or state  change , componentDidUpdate() method will refetch the data and re-rendered in the DOM.\n\n❖   componentDidUpdate() lifecycle method is the part of updating phase and is called   after a component has been updated (property of state change).  ❖   For example, after data is initially fetched by the  componentDidMount method, if the user changes some property in the component (e.g., triggering a re-render with updated props or state), then the componentDidUpdate method can be used to re- fetch data again.",
+        "pages": [
+          129,
+          130,
+          131
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What is the role of componentWillUnmount () method in component life cycle?",
+        "answer": "Q. What is the role of componentWillUnmount() method in component life cycle?  Component Life Cycle  Mounting Phase  constructor()  getDerivedStateFromProps()  render()  componentDidMount()  Updating Phase  getDerivedStateFromProps()  shouldComponentUpdate()  render()  getSnapshotBeforeUpdate()  componentDidUpdate ()  Unmounting Phase  componentWillUnmount()\n\nQ. What is the role of componentWillUnmount() method in component life cycle?  2. Rendered after  componentDidMount().  1. Rendered after  constructor()   initialization.  3. Re-rendered after,  componentDidUpdate()   on any state or property change.  3. Before unmounting of  component,  componentWillUnmount()  will do the cleanup task.\n\n❖   componentWillUnmount() lifecycle method is called just   before a component is unmounted   and removed from the DOM.  ❖   It is used for   cleanup tasks , freeing up resources or canceling any ongoing processes. For example, remove event listener or unsubscribe from any external service.",
+        "pages": [
+          132,
+          133,
+          134
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "How do you initialize state in a class component?",
+        "answer": "❖   In a React class component, state is initialized in  the   constructor .",
+        "pages": [
+          135
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "In which lifecycle phase component will be re-rendered?",
+        "answer": "❖   In the   updating phase   component will be re-rendered  if any props or state is changed.  Component Life Cycle Phases  1. Mounting Phase  (Component creation started)  2. Updating Phase  (Component updates)  3. Unmounting Phase  (Removal from the DOM )",
+        "pages": [
+          136
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What will happen if you don’t define a constructor in your React component?",
+        "answer": "❖   If you don't define a constructor in your React component, React will   automatically create a default constructor for you . This default constructor will call the constructor of the base class (Component) using super(props).",
+        "pages": [
+          137
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "Why we need class components when we already have functional components?",
+        "answer": "❖   Previously, class components were used for managing state in React applications since functional  components were stateless. However, with the introduction of hooks, functional components can also handle the state.  ❖   When we need class components now?  1.   To manage   existing projects(legacy code) , especially those built before the introduction of hooks.  2.   To support some   third-party libraries   that might still be written as class components.  3.   To support component lifecycle methods of the existing legacy code.",
+        "pages": [
+          138
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What are the 5 main methods of component lifecycle?",
+        "answer": "Q. What are the 5 main methods of component lifecycle?  Component Life Cycle Main Methods  1. constructor()  2. render()  3. componentDidMount()  4. componentDidUpdate()  5. componentWillUnmount()\n\nQ. What are the 5 main methods of component lifecycle?  Initializes the component's state and automatically called when the component is being created. 1. constructor()  Returns UI elements based on the current state and props; 2. render()  Invoked after the component has been added to the DOM; used for data fetching and subscribing to external data sources. 3. componentDidMount()  Invoked after a component's state or props have been updated and it has been re-rendered; used for handling side effects after updates. 4. componentDidUpdate()  Called just before a component is unmounted and removed from the  DOM; used for cleanup tasks and releasing resources. 5. componentWillUnmount()",
+        "pages": [
+          139,
+          140
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Controlled Components",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What are Controlled Components in React?",
+        "answer": "❖   A controlled component is a component whose form elements (like input fields or checkboxes) are   controlled by the state  of the application.",
+        "pages": [
+          142
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are the Differences btw Controlled & Uncontrolled Components?",
+        "answer": "Q. What are the Differences btw Controlled & Uncontrolled Components?  Controlled Components   Uncontrolled Components  1.   Values are controlled by   React state .   Values are not controlled by React state.  2.   Event handlers   update React state .   No explicit state update; values can be accessed  directly from the DOM .  3. Don’t depend on   useRef().   Commonly uses   useRef()   to access form element values.  4.   Re-renders   on state changes.   Less re-rendering since values are not directly tied to  React state.  5.   A   recommended   and standard practice for form handling in React.  Useful in certain scenarios but less commonly considered a best practice.",
+        "pages": [
+          143,
+          144
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What are characteristics of controlled components?",
+        "answer": "❖   Characteristics of controlled components:  1.   State Control:   The value of the form element is stored in the component's state.  2.   Event Handling:   Changes to the form element trigger an event (e.g., onChange for input fields).  3.   State Update:   The event handler updates the component's state with the new value of the form element.  4.   Re-rendering:   The component re-renders  with the updated state, and the form element reflects the new value.",
+        "pages": [
+          145
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What are the advantages of using controlled components in React forms?",
+        "answer": "❖   Top 3 benefits of using controlled components in React forms:  1.   In controlled components, form elements have their values managed by React state, ensuring a   single source of truth .  2.   This approach facilitates predictable and synchronized updates, making it easier to implement features such as form validation, and dynamic rendering, and seamless integration with React's lifecycle methods.  3.   Controlled components offer better control and maintainability  compared to uncontrolled components, making them the best  practice for handling forms in React applications.",
+        "pages": [
+          146
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "How to handle forms in React?",
+        "answer": "❖   The preferred and recommended approach  for handling forms in React is   by using controlled components .",
+        "pages": [
+          147
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "How can you handle multiple input fields in a controlled form?",
+        "answer": "❖   Maintain   separate state variables   for each  input field and update them individually using the   onChange event .",
+        "pages": [
+          148
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "How do you handle form validation in a controlled component?",
+        "answer": "❖   By using conditional rendering based on the  state and validate input values before updating the state.",
+        "pages": [
+          149
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "In what scenarios might using uncontrolled components be advantageous?",
+        "answer": "❖   Uncontrolled components can be beneficial  when integrating with non-React libraries, or when dealing with forms where controlled components are not possible.",
+        "pages": [
+          150
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Code Splitting",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is Code Splitting in React?",
+        "answer": "Bundle project files  Q. What is Code Splitting in React?  ❖   Code splitting is a technique to split the JavaScript bundle into   smaller chunks , which are   loaded on- demand .  .css  .png  .sass  .js  .css  .png  .sass  .js  With Code Splitting Implemented  All in one Request  Each chunk Loaded on demand  Without Code Splitting",
+        "pages": [
+          152
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "How to Implement Code Splitting in React?",
+        "answer": "❖   3 steps for Code splitting in React:  1.   Use   React.lazy()   to lazily import components.  2.   Wrap components with   Suspense   to handle loading.  3.   Configure your build tool (e.g.,   Webpack ) for dynamic imports.\n\n",
+        "pages": [
+          153,
+          154
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is the role of Lazy and Suspense methods in React?",
+        "answer": "❖   React.lazy is a function that allows you to  load a component lazily .  ❖   It enables code splitting by allowing you  to import a component asynchronously/ dynamically, meaning component is loaded only when needed only.  ❖   The Suspense component is used to display a fallback UI while the lazily loaded component is being fetched.",
+        "pages": [
+          155
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What are the Pros and Cons of Code Splitting ?",
+        "answer": "Q. What are the Pros and Cons of Code Splitting?  5 Pros of Code Splitting:  1. Faster Initial Load Time:   Code splitting reduces the initial load time of your application by only loading the necessary code for the current view or feature. Good for performance.  2. Optimized Bandwidth Usage:   By loading only, the code needed for a specific page, it reduces the amount of data transferred over the network. Good for slow network.  3. Improved Caching:   Smaller, more focused code chunks are more likely to be cached by the browser.  4. Parallel Loading:   Multiple smaller chunks can be loaded simultaneously, leading to faster overall loading times.  5. Easier Maintenance:   Code splitting can make your codebase more modular, independent and easier to maintain.\n\nQ. What are the Pros and Cons of Code Splitting?  5 Cons of Code Splitting:  1. Complexity:   Implementing code splitting introduces additional complexity to your application. This complexity can make the development process slow.  2. Tooling Dependencies:   Proper code splitting often requires specific build tools and configurations, such as Webpack and Babel. Managing these tools is challenging.  3. Potential for Runtime Errors:   Dynamically loading code at runtime can introduce the possibility of runtime errors. Careful testing is necessary to catch such issues.  4. Increased Number of Requests:   Code splitting may increase the number of HTTP requests needed to fetch all the necessary chunks. This can impact performance.  5. Learning Curve:   Developers who are new to code splitting may need time to understand the concepts and best practices. This can be a challenging.",
+        "pages": [
+          156,
+          157
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is the role of the import() function in code splitting?",
+        "answer": "❖   The import() function returns a promise that allow   dynamic loading of modules .",
+        "pages": [
+          158
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What is the purpose of the fallback prop in Suspense?",
+        "answer": "❖   The fallback prop provides a   loading indicator   or UI while the dynamically imported component is being loaded.",
+        "pages": [
+          159
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "Can you dynamically load CSS files using code splitting in React?",
+        "answer": "❖   Yes , using dynamic import() for CSS files allows you to load styles on-demand along with the corresponding components.",
+        "pages": [
+          160
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "How do you inspect and analyze the generated chunks in a React application?",
+        "answer": "❖   Use tools like   Webpack Bundle Analyzer   to  analyze the size and composition of chunks.",
+        "pages": [
+          161
+        ]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "React - Others",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is a Higher-Order Component in React?",
+        "answer": "❖   A Higher-Order Component is a component which  takes   another component as an argument   and adds  extra features to another component.  ❖   HOC can be used for providing   logging functionality  to all the components in a reusable way.",
+        "pages": [
+          163
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are the 5 ways to Style React components? Explain Inline Styles?",
+        "answer": "Q. What are the 5 ways to Style React components? Explain Inline Styles?  5 ways to Style React components  1. Inline Styles  2. CSS Stylesheets  3. CSS-Modules  4. Global Stylesheets  5. CSS Frameworks",
+        "pages": [
+          164
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What are the differences between React & React Native ?",
+        "answer": "Q. What are the differences between React & React Native?  React   React Native  1.   React is a library   React Native is a framework.  2.   React is used for   building web interfaces.   React Native is used for building mobile applications.  3.   Run on   Web browsers.   Run on iOS and Android platforms.  4. HTML and CSS are used for UI.   Native UI components (e.g., View, Text) are used for UI.  5. Deployed as web applications.   Deployed through app stores( e.g.,   App Store, Google Play).",
+        "pages": [
+          165
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is GraphQL ?",
+        "answer": "❖   GraphQL is a   query language for APIs   (Application  Programming Interfaces) and a runtime for executing those queries with your existing data.  ❖   GraphQL and React are often used together. React components can use GraphQL queries to fetch the data required for rendering.",
+        "pages": [
+          166
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What are the Top 3 ways to achieve state management? When to use what in React?",
+        "answer": "Q. What are the Top 3 ways to achieve state management? When to use what in React?  •   When to use:   Simple component-level state.  •   Reason:   Ideal for applications having small components and isolated state because it is  Lightweight and built into React only.  1. useState Hook:  •   When to use:   Prop drilling avoidance for sharing global data.  •   Reason:   Simplifies data passing through the component tree, reducing the need for manual prop drilling.  2. Context API:  •   When to use:   Large-scale applications with complex state.  •   Reason:   Centralized store and actions provide a predictable state management pattern, aiding in debugging and scalability.  3. Redux:",
+        "pages": [
+          167
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "How can you Implement Authentication in a React application?",
+        "answer": "Q. How can you Implement Authentication in a React application?  Front-end/ Client-side   Middleware/ Server-side/ Backend  1. POST: {username, password}  2. Authenticate &  create JWT   Token 3. Return Response {JWT token}  4. Store JWT token at local storage   5. Request Data {JWT token: Header}  7. Send Data  6. Validate token signature 8. Display data on browser",
+        "pages": [
+          168
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What is the use of React Profiler ?",
+        "answer": "❖   React Profiler is a set of tools in React that allows developers to profile(analyze) the  performance   of a React application.",
+        "pages": [
+          169
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What is the difference between fetch & axios for api calls in React?",
+        "answer": "1.   fetch is a   built-in JavaScript function , so it doesn't require any additional libraries.  2.   fetch   returns Promises , making it easy to work with asynchronous code using async/await  syntax.  3.   If you want to keep   http requests simple,   fetch is a good choice.  1.   Axios is a   third-party library,   that simplifies the process of making HTTP requests.  2.   Axios allows you to   use interceptors , which can be good for tasks like request/response logging,  authentication, and error handling.  3.   If you want to intercept http request/response, or improve error handling then Azios has more features to do it.",
+        "pages": [
+          170
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What are the popular Testing Libraries for React?",
+        "answer": "Q. What are the popular Testing Libraries for React?  Testing  Libraries in  React  Jest  React  Testing  Library  Enzyme  Cypress",
+        "pages": [
+          171
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "How can you Optimize Performance in a React application?",
+        "answer": "1. Memoization with useMemo and useCallback:  2. Optimizing Renders with React.Fragment:  3. Lazy Loading with React.lazy:  4. Code Splitting:  5. Optimizing Images and Assets\n\nQ. How can you Optimize Performance in a React application?  Use this hooks to memoize values and, reducing unnecessary recalculations.  1. Memoization with  useMemo and useCallback:  Use it to avoid unnecessary wrapper elements that could cause additional DOM nodes.  2. Optimizing Renders with React.Fragment:  Use it to load components lazily, reducing the initial bundle size and improving initial loading performance.  3. Lazy Loading with React.lazy:  Employ code splitting to divide your application into smaller chunks that are loaded on demand, improving initial load times.  4. Code Splitting:  Compress and optimize images, use responsive images, and leverage lazy loading for images to reduce network and rendering overhead.  5. Optimizing Images and Assets:",
+        "pages": [
+          172,
+          173
+        ]
+      },
+      {
+        "qNum": 11,
+        "title": "Explain Reactive Programming with example?",
+        "answer": "❖   Reactive programming is a programming paradigm that focuses on   reacting to changes and events   in a declarative and asynchronous manner.  ❖   Declarative means a programming style where you write the code for what you want to achieve, rather than specifying step-by-step how to achieve it. For example,   JSX in React has declarative syntax.  ❖   Asynchronously means an action that does not block other actions.  Live Search Suggestion",
+        "pages": [
+          174
+        ]
+      },
+      {
+        "qNum": 12,
+        "title": "In how many ways can we implement Reactive Programming in React?",
+        "answer": "Q. In how many ways can we implement Reactive Programming in React?  Reacting to changes in local component state and passing data reactively through props.  1. State and Props  Leveraging   useState   and   useEffect   hooks for managing state and side effects in functional components.  2. React Hooks:  Reacting to user interactions through event handling and updating state accordingly.  3. Event Handling:  Sharing and managing global state reactively across components using the Context  API.  4. Context API:  Using state management libraries like Redux for managing complex application state reactively.  5. Redux:  Using class components and lifecycle methods for handling side effects and updates.  6. Component Lifecycle Methods:  Utilizing   async/await   syntax for handling asynchronous operations reactively.  7. Async/Await:  Leveraging RxJS for handling asynchronous operations and data streams in a reactive manner.  8. RxJS and Observables:",
+        "pages": [
+          175
+        ]
+      },
+      {
+        "qNum": 13,
+        "title": "How to pass data from child component to parent Component in React?",
+        "answer": "❖   Parent provides a   callback function   to child and then child component can then invoke this callback to pass data back to the parent.",
+        "pages": [
+          176
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Action / Store / Reducer",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is the role of Redux in React?",
+        "answer": "❖   Redux is an open-source JavaScript  library used for   state management .  ❖   Redux provides a   centralized store  that holds the entire state of an application and allows components to access and update the state in a predictable manner.   Store  (Centralize  state)  Component1  Component2  Component3  Component4  Dispatcher  Dispatcher  Dispatcher  Dispatcher  Action  R  e d u c  e  r  Action  Action  Action",
+        "pages": [
+          178
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "When to use Hooks and when to use Redux in React applications?",
+        "answer": "❖   Use React with Hooks when:  1.   Your application is small or medium (5-50 Components)  2.   Your application has simple state management.  3.   State is specific to components.  ❖   Use React with Redux when:  1.   Your application is big or complex (>50 Components)  2.   Your application has complex global state management.  3.   Share state among multiple components.",
+        "pages": [
+          179
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is the Flow of data in React while using Redux?",
+        "answer": "Q. What is the Flow of data in React while using Redux?  Component  (Component.js)  Action Creators  (action.js)  Store  (store.js)  Reducer  (reducer.js)  Interaction (click, mouse etc.)  Action Dispatch  (Component.js)  ❖   Flow of Data in React-Redux application  (Previous state, action)   (New/ Current  state)  (Current state)",
+        "pages": [
+          180
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "How to install Redux for React application?",
+        "answer": "❖   Install the necessary packages using npm  (run this command):",
+        "pages": [
+          181
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What are Action Creators in React Redux?",
+        "answer": "❖   Action creators are functions that   create and return action objects .",
+        "pages": [
+          182
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "Difference between Action Creators , Action Object & Action Type ?",
+        "answer": "❖   Action creator functions are functions that create and return action objects.  ❖   Action object are plain JavaScript objects returned by action creator functions.  ❖   An action type is a string constant that defines the  type of action.",
+        "pages": [
+          183
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "Explain React Component Structure while using Redux?",
+        "answer": "❖   Example video of expected state management:  Component  (Component.js)  Action Creators  (action.js)  Store  (store.js)  Reducer  (reducer.js)  Interaction (click, mouse etc.)  Action Dispatch  (Component.js)  ❖   Flow of Data in React-Redux application  (Previous state, action)   (New state)  (Current state)\n\n\n\n❖   5 Steps to implement Redux integration in component:  1.   Import dependencies like connect function and action creators.  2.   Define Functional Component to render & display elements.  3.   Define function to dispatch action to reducer via store.  4.   Define function to get state from Redux store back to component.  5.   Connect both the above functions and the component to Redux store by connect() function.",
+        "pages": [
+          184,
+          185,
+          186
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What is the role of Store in React Redux?",
+        "answer": "❖   Redux store enables the application to   update state  using the defined reducer .  ❖   Redux Store is a   centralized place   for holding the state of all the components in the application.  Component  (Component.js)  Action Creators  (action.js)  Store  (store.js)  Reducer  (reducer.js)  Interaction (click, mouse etc.)  Action Dispatch  (Component.js)  ❖   Flow of Data in React-Redux application  (Previous state, action)   (New state)  (Current state)",
+        "pages": [
+          187
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What is the role of Reducer in Redux?",
+        "answer": "❖   A reducer is a function that takes the  previous state   and   an action   as arguments and returns the new state of the application.  Store  (store.js)  Reducer  (reducer.js)  (Previous state, action)   (New state)",
+        "pages": [
+          188
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Core Principles / Pros-Cons / Local & Redux State",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "Explain the Core Principles of Redux?",
+        "answer": "1. Single Source of Truth (Store)  2. State is Read-Only (Unidirectional)  3. Changes using Pure Functions (Reducers)  4. Actions Trigger State Changes (Actions)  5. Predictable State Changes (Actions)  Component  (Component.js)  Action Creators  (action.js)  Store  (store.js)  Reducer  (reducer.js)  Interaction (click, mouse etc.)  ❖   Flow of Data in React-Redux application  (Previous state, action)  (Current  state)\n\nQ. Explain the Core Principles of Redux?  The entire application state is stored in one place, simplifying data management and ensuring a consistent view of the application. 1. Single Source of Truth:  State cannot be directly modified. To make changes to the state, you need to  dispatch an action. This ensures that the state transitions are explicit and traceable. 2. State is Read-Only:  This ensures predictability and consistency because pure functions returns the same result if the same arguments are passed.  3. Changes using Pure Functions (Reducers):  Plain JavaScript objects (actions) describe state changes, guiding the store to invoke reducers and update the application state accordingly.  4. Actions Trigger State Changes:  State changes are determined by actions, fostering a predictable flow of data and simplifying debugging in response to specific actions.  5. Predictable State Changes with Actions:",
+        "pages": [
+          190,
+          191
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "List 5 benefits of using Redux in React?",
+        "answer": "Q. List 5 benefits of using Redux in React?  The application state is stored in a single, predictable and centralize source (the store). 1. Predictability & Centralization:  For larger application, Redux is a structured and scalable approach for managing state. 2. Maintainability:  Redux has powerful developer tools that make it easier to trace and debug state changes. 3. Debuggability:  Redux can be used with various JavaScript frameworks and libraries. 4. Interoperability:  Redux has a large and active community, resulting in a rich ecosystem of tools and extensions. 5. Community &  Ecosystem:",
+        "pages": [
+          192
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What are the differences between local component state & Redux state ?",
+        "answer": "Q. What are the differences between local component state & Redux state?  Local Component State   Redux State  1. Scope:   Limited to the component where defined.   Global and accessible across components.  2.   Management:   Managed internally by the component.   Managed externally by the Redux store.  3. Performance :   Generally, more performant for small- scale applications.   More performant for large applications.  4. Complexity:   Simpler to set up and manage.   Comparatively complex to manage.  5. Testing:   Simpler to test with component-specific  state.  Requires more comprehensive testing due to global nature and interactions between components.",
+        "pages": [
+          193
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What are the challenges or disadvantages while using Redux?",
+        "answer": "1. Boilerplate Code  2. Learning Curve  3. Verbosity and Complexity  4. Overhead for Small Projects  5. Global State for Local Components  6. Integration with Non-React Libraries\n\nQ. What are the challenges or disadvantages while using Redux?  Implementing Redux requires writing extensive boilerplate code in action, reducer, store, increasing code volume and complexity.  1. Boilerplate Code:  Understanding Redux concepts can be challenging, posing a learning curve for developers, especially those new to React state management.  2. Learning Curve:  As projects grow, Redux code may become verbose and complex, demanding careful management of actions and reducers.  3. Verbosity and  Complexity:  In small projects, Redux may introduce unnecessary complexity, potentially  outweighing its benefits in development efficiency.  4. Overhead for Small Projects:  Overusing Redux for local state introduces unnecessary complexity, as not all state  requires a global scope.  5. Global State for Local Components:  Integrating Redux with non-React libraries or frameworks may demand additional effort and customization, potentially adding complexity to the project.  6. Integration with Non- React Libraries:",
+        "pages": [
+          194,
+          195
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Redux - Short Answer",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is Provider Component ? How components getting the state from Redux store?",
+        "answer": "❖   Provider component of react-redux will   make the Redux store available   to all connected components.",
+        "pages": [
+          197
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What is the role of Connect function in React-Redux?",
+        "answer": "❖   The connect function is used to   make the connection   between a React component and the Redux store.",
+        "pages": [
+          198
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What are the 4 Important Files in React-Redux project?",
+        "answer": "Q. What are the 4 Important Files in React-Redux project?  src/  |-- actions.js  |-- reducer.js  |-- store.js  |-- CounterComponent.js  |-- App.js  |-- index.js  ❖   Important File for Redux Implementation:  1.   actions.js:   Defines action creators.  2.   reducer.js:   Update the state based on the action and previous state received from the store.  3.   store.js:   Stores the updated state received from reducer and export it to the components.  4.   CounterComponent.js:   React component connected  to Redux, uses state and actions to render UI and handle user interactions.",
+        "pages": [
+          199
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "How to structure the project and maintain state in multiple components ?",
+        "answer": "Q. How to structure the project and maintain state in multiple components?  src/  |-- actions/  |   |-- counterActions.js  |   |-- userActions.js  |  |-- reducers/  |   |-- counterReducer.js  |   |-- userReducer.js  |  |-- store/  |   |-- configureStore.js  |  |-- components/  |   |-- CounterComponent.js  |   |-- UserComponent.js  |  |-- App.js  |-- index.js  Root Component(App.js)  CounterComponent  src/  |-- actions.js  |-- reducer.js  |-- store.js  |-- CounterComponent.js  |-- App.js  |-- index.js  Root Component(App.js)  CounterComponent  UserComponent  ❖   Single component project structure   ❖   Multiple component project structure",
+        "pages": [
+          200
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "Explain the concept of immutability in the context of Redux?",
+        "answer": "❖   In Redux, immutability is the principle that once an object (such as the state which is readonly) is created, it   cannot be changed   or modified directly.  ❖   To make changes to the state, you need to dispatch an action.",
+        "pages": [
+          201
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "Which are the typical properties of an Action object in React-Redux project?",
+        "answer": "❖   2 Typical properties in most of the React-Redux project:  1.   Type:   Type   describes the type of action being performed.  2.   Payload:   Carries data from mostly from external API’s.",
+        "pages": [
+          202
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "Difference btw mapDispatchToProps & mapStateToProps in the connect?",
+        "answer": "❖   mapDispatchToProps() function dispatches  action to the store to   update the state   using a reducer.  ❖   mapStateToProps() function   gets the state   for the component from Redux store.",
+        "pages": [
+          203
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What is the meaning of Unidirectional Data Flow in Redux?",
+        "answer": "❖   In a unidirectional data flow architecture, data follows a single, clear path.  ❖   Redux enforces this pattern to provide a  predictable state management mechanism.  Component  (Component.js)  Action Creators  (action.js)  Store  (store.js)  Reducer  (reducer.js)  Interaction (click, mouse etc.)  Action Dispatch  (Component.js)  ❖   Flow of Data in React-Redux application  (Previous state, action)   (New state)  (Current state)",
+        "pages": [
+          204
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "How does Redux handle communication between components?",
+        "answer": "❖   Redux handles communication between components through a   centralized state management system(store) .  Store  (Centralize  state)  Component1  Component2  Component3  Component4  Dispatcher  Dispatcher  Dispatcher  Dispatcher  Action  R  e d u c  e  r  Action  Action  Action",
+        "pages": [
+          205
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "What is Payload property in Redux?",
+        "answer": "❖   Along with the action type, payload property in Redux actions   holds the data   being sent to the reducer.  ❖   Payload contains information necessary for the reducer to update the state based on the action.",
+        "pages": [
+          206
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Thunk / Middleware / Flux",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is the difference between Regular Action creator & Thunk action creator?",
+        "answer": "❖   A regular action creator   returns a plain JavaScript object   with a type property, describing the type of action to be performed.  ❖   3 main points about Thunks:  1.   A Thunk action creator is a function that   returns another function .  2.   This returned function dispatched to the Redux store.  3.   Thunks are used to handle complex asynchronous operations, such as data fetching or API calls, based on which the action will be decide.",
+        "pages": [
+          208
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "Explain the concept of Middleware in React-Redux?",
+        "answer": "Q. Explain the concept of Middleware in React-Redux?  Component  (Component.js)  Action Creators  (action.js)  Store  (store.js)  Reducer  (reducer.js)  Interaction (click, mouse etc.)  Action Dispatch  (Component.js)  ❖   Flow of Data in React-Redux application with Middleware  (Previous state, action)   (New state)  (Current state)   Middleware   API  ❖   Middleware provides a mechanism to   add extra functionality   to the Redux store.  ❖   Middleware can intercept actions, modify  them, or execute additional logic in actions before they reach the reducers.",
+        "pages": [
+          209
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "How can you handle Asynchronous Operations & side-effect in React-Redux?",
+        "answer": "❖   Use middleware and Redux Thunk action creators   to handle asynchronous operations .",
+        "pages": [
+          210
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "How does Error Handling work in Redux?",
+        "answer": "❖   Error handling in Redux can be done by using   try-catch blocks   in action creator, middleware and reducers.",
+        "pages": [
+          211
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What is the difference between Flux & Redux ?",
+        "answer": "❖   Flux is an   architecture pattern . It provides a set of design principles for organizing code to manage state in a unidirectional data flow.  ❖   Redux is a library that implements the Flux architecture.",
+        "pages": [
+          212
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "JS Essentials for React",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What are Variables ? What is the difference between var, let, and const ?",
+        "answer": "❖   Variables are used to   store   data.\n\n❖   const can be assigned only once, and its  value   cannot be changed   afterwards.  ❖   var creates a   function-scoped  variable.  ❖   let creates a   block-scoped  variable",
+        "pages": [
+          215,
+          216
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "What are the T ypes of Conditions statements in JS?",
+        "answer": "Q. What are the types of conditions statements in JS?  Types of condition statements  1. If/ else statements   2.   Ternary operator   3. Switch statement",
+        "pages": [
+          217,
+          218
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is Error Handling in JS?",
+        "answer": "❖   Error handling is the process of  managing errors .",
+        "pages": [
+          219
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is the difference between Spread and Rest operator in JS?",
+        "answer": "❖   The spread operator(...) is used to   expand or spread elements   from an iterable (such as an array, string, or object) into individual elements.  Uses of Spread Operator  Copying an Array  Merging Arrays  Passing Multiple Arguments to a Function\n\n❖   The rest operator is used in function parameters to collect all   remaining arguments   into an array.",
+        "pages": [
+          220,
+          221
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What are Arrays in JS? How to get, add & remove elements from arrays?",
+        "answer": "❖   An array is a data type that allows you to  store multiple values   in a single variable.  Multiple  Variables  Array1  Array2  Array3  Array4\n\nQ. What are Arrays in JS? How to get, add & remove elements from arrays?  Arrays methods  Get  indexOf()  find()  filter()  Slice()  Add  push()  concat ()  Remove  pop()  shift()  splice()  Modify  map()  forEach()  Others  join()  length  sort()  reverse()  reduce()  some()  every()\n\n❖   Pictorial representation of important method of arrays",
+        "pages": [
+          222,
+          223,
+          224
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What is Array Destructuring in JS?",
+        "answer": "Q. What is Array Destructuring in JS?  Multiple  Variables  Array1  Array2  Array3  Array4  Structuring  Destructuring  ❖   Array destructuring allows you to extract elements from an array and assign them to   individual variables   in a single statement.  ❖   Array destructuring is introduced in   ECMAScript 6 (ES6) .\n\n",
+        "pages": [
+          225,
+          226
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What are Functions in JS? What are the types of function?",
+        "answer": "❖   A function is a   reusable block of code  that performs a specific task.  Function keyword   Function name   Parameters list  Function body  Function call  Argument list\n\nQ. What are Functions in JS? What are the types of function?  Types of Functions  Named Function  Anonymous Function  Function Expression  Arrow Function  IIFE  Callback Function  Higher-Order Function",
+        "pages": [
+          227,
+          228
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "Difference between Named and Anonymous functions ? When to use what?",
+        "answer": "Q. What is the difference between named and anonymous functions?  When to use what in applications?  ❖   Named functions have a   name identifier   ❖   Anonymous functions   do not have a name identifier  and cannot be referenced directly by name.  ❖   Use named functions for   big and complex   logics.  ❖   Use when you want to   reuse   one function at multiple places.  ❖   Use anonymous functions for   small logics .  ❖   Use when want to use a function in a   single place .",
+        "pages": [
+          229
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What is Function Expression in JS?",
+        "answer": "❖   A function expression is a way to define a function  by   assigning it to a variable .",
+        "pages": [
+          230
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "What are Arrow Functions in JS? What is it use?",
+        "answer": "❖   Arrow functions, also known as fat arrow functions, is a   simpler and shorter   way for defining functions in JavaScript.  Parameters list   Function body",
+        "pages": [
+          231
+        ]
+      },
+      {
+        "qNum": 11,
+        "title": "What are Callback Functions ? What is it use?",
+        "answer": "❖   A callback function is a function that is  passed as an argument   to another function.   Callback function Higher-order function",
+        "pages": [
+          232
+        ]
+      },
+      {
+        "qNum": 12,
+        "title": "What is Higher-order function In JS?",
+        "answer": "❖   A Higher order function:  1.   Take one or more functions as   arguments (callback function) OR  2.   Return   a function as a result  Callback function  High-order function",
+        "pages": [
+          233
+        ]
+      },
+      {
+        "qNum": 13,
+        "title": "What are Pure and Impure functions in JS?",
+        "answer": "1.   A pure function is a function that always produces the   same output for the same input .  2.   Pure functions cannot modify the   state .  3.   Pure functions cannot have   side effects .  1.   An impure function, can produce   different outputs for the same input .  2.   Impure functions can modify the state.  3.   Impure functions can have side effects.",
+        "pages": [
+          234
+        ]
+      },
+      {
+        "qNum": 14,
+        "title": "What are template literals and string interpolation in strings?",
+        "answer": "❖   A template literal, also known as a template string, is a feature introduced in ECMAScript 2015 (ES6) for   string interpolation   and  multiline strings   in JavaScript.",
+        "pages": [
+          235
+        ]
+      },
+      {
+        "qNum": 15,
+        "title": "What are Objects in JS?",
+        "answer": "❖   An object is a data type that allows you to store   key-value   pairs.  Object  String/ number/  boolean/ null/  undefined  Array  Function  Object",
+        "pages": [
+          236,
+          237
+        ]
+      },
+      {
+        "qNum": 16,
+        "title": "What is the difference between an array and an object ?",
+        "answer": "An **Array** is a special type of object in JavaScript designed for storing ordered lists of data. An **Object** is a collection of unordered key-value pairs.\n\n### Key Differences:\n\n1. **Accessing Elements**:\n   - Arrays use numeric, zero-indexed indices (e.g., `arr[0]`).\n   - Objects use string-based keys (e.g., `obj.name` or `obj['name']`).\n\n2. **Ordering**:\n   - Array elements have a guaranteed insertion order.\n   - Object properties are unordered (though modern JS engines follow specific ordering rules, they are not index-based).\n\n3. **Use Case**:\n   - Use Arrays when order matters (like lists of names, numbers, objects).\n   - Use Objects to represent structured entities with properties (like a User profile with a name, age, and email).",
+        "pages": [
+          238
+        ]
+      },
+      {
+        "qNum": 17,
+        "title": "How do you add or modify or delete properties of an object?",
+        "answer": "In JavaScript, properties on an object can be dynamically created, updated, or removed using different syntax options.\n\n### 1. Adding/Modifying Properties:\nYou can use **Dot Notation** or **Bracket Notation** to add a new property or update an existing one.\n\n```javascript\nconst user = {};\n\n// Dot notation\nuser.name = \"Happy\";\n\n// Bracket notation (useful for dynamic keys)\nuser[\"age\"] = 35;\n```\n\n### 2. Deleting Properties:\nThe `delete` operator is used to remove a property entirely from an object.\n\n```javascript\ndelete user.age; // removes the age property\n```",
+        "pages": [
+          239
+        ]
+      },
+      {
+        "qNum": 18,
+        "title": "What is asynchronous programming in JS? What is its use?",
+        "answer": "❖   Asynchronous programming allows multiple tasks or operations to be initiated and   executed concurrently .  ❖   Asynchronous operations   do not block   the execution  of the code.  Use of  Asynchronous  Operations  Fetching Data from API  Downloading Files  Uploading Files  Animations and Transitions  Time taking operations…",
+        "pages": [
+          240,
+          241
+        ]
+      },
+      {
+        "qNum": 19,
+        "title": "What is the difference between synchronous and asynchronous programming?",
+        "answer": "JavaScript is single-threaded, meaning it can only execute one task at a time. The execution style determines how blocking tasks are handled.\n\n### Synchronous Programming (Blocking):\nTasks are executed sequentially, one after another. If a task takes a long time (e.g., fetching data from a database), it blocks the execution of subsequent tasks.\n\n```javascript\nconsole.log(\"Start\");\n// Blocks the next line until execution completes\nconst data = getSyncData(); \nconsole.log(\"End\");\n```\n\n### Asynchronous Programming (Non-blocking):\nTasks can start executing without blocking the main execution thread. The runtime will execute other instructions while waiting for the asynchronous operation to complete (using the Event Loop).\n\n```javascript\nconsole.log(\"Start\");\n// Non-blocking callback or promise\ngetAsyncData((data) => {\n  console.log(\"Data loaded\");\n});\nconsole.log(\"End\");\n```",
+        "pages": [
+          242
+        ]
+      },
+      {
+        "qNum": 20,
+        "title": "What are Promises in JavaScript?",
+        "answer": "❖   Important points about promises:  1.   Promises in JavaScript are a way to handle  asynchronous operations .  2.   A Promise can be in one of three states:   pending, resolved, or rejected .  3.   A promise represents a value that   may not be available yet   but will be available at some point in the   future .",
+        "pages": [
+          243
+        ]
+      },
+      {
+        "qNum": 21,
+        "title": "How to implement Promises in JavaScript?",
+        "answer": "Q. Explain the use of async and await keywords in JS?  ❖   The   async keyword   is used to define a function as an   asynchronous function , which means the code inside async function will not block the execution other code.  ❖   The   await keyword   is used within an async  function to   pause the execution   of the function until a Promise is resolved or rejected.",
+        "pages": [
+          244,
+          245,
+          246
+        ]
+      },
+      {
+        "qNum": 22,
+        "title": "What is the purpose of async/ await ? Compare it with Promises?",
+        "answer": "`async/await` is a modern JavaScript feature that acts as syntactic sugar built on top of **Promises**. It makes asynchronous code cleaner, more readable, and easier to debug.\n\n### Promises:\nA Promise represents the eventual completion (or failure) of an asynchronous operation and its resulting value. You use `.then()` and `.catch()` callbacks to handle results.\n\n```javascript\nfetchData()\n  .then(data => console.log(data))\n  .catch(err => console.error(err));\n```\n\n### Async/Await:\n`async/await` allows you to write asynchronous code that looks and behaves like synchronous code. You declare a function with `async` and use the `await` keyword inside it.\n\n```javascript\nasync function getData() {\n  try {\n    const data = await fetchData();\n    console.log(data);\n  } catch (err) {\n    console.error(err);\n  }\n}\n```",
+        "pages": []
+      },
+      {
+        "qNum": 23,
+        "title": "What are Classes in JS?",
+        "answer": "❖   Classes serve as   blueprints   for creating objects and define their structure and behavior.  ❖   Advantages of classes:  1.   Object Creation  2.   Encapsulation  3.   Inheritance  4.   Code Reusability  5.   Polymorphism  6.   Abstraction",
+        "pages": [
+          247
+        ]
+      },
+      {
+        "qNum": 24,
+        "title": "What is a Constructor ?",
+        "answer": "❖   Constructors are special methods within classes that are   automatically called   when an object is created of the class using the  new keyword.",
+        "pages": [
+          248
+        ]
+      },
+      {
+        "qNum": 25,
+        "title": "What is the use of this keyword ?",
+        "answer": "❖   this keyword provides a way to access the  current object or class .",
+        "pages": [
+          249
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Typescript",
+    "questions": [
+      {
+        "qNum": 1,
+        "title": "What is Typescript ? Or What is the difference between Typescript and Javascript?",
+        "answer": "What is Typescript? What are the advantages of Typescript over Javascript? ❖   Typescript is an open-source programming language.  It’s advantage are:  1.   Typescript is a strongly typed language.  2.   Typescript is a superset of JavaScript.  3.   It has Object oriented features.  4.   Detect error at compile time.  ❖   In image, you can see TS(Typescript) contains JS(Javascript) and other additional features(type  system, custom types, generics, enums, interfaces).  ❖   Browser can’t execute typescript, so finally TS  Compiler will convert the TS to JS only, which browser can understand.  What is Typescript? Or What is the difference between Typescript and Javascript?",
+        "pages": [
+          252
+        ]
+      },
+      {
+        "qNum": 2,
+        "title": "How to install Typescript and check version?",
+        "answer": "How to install Typescript and check version? ❖   Here is the command which can be used to install typescript  on your system(without Angular).  How to install Typescript and check version?",
+        "pages": [
+          253
+        ]
+      },
+      {
+        "qNum": 3,
+        "title": "What is the difference between let and var keyword?",
+        "answer": "What is the difference between let and var keyword? ❖   var and let are both used for variable declaration, but the difference between them is that   var is global function scoped and let is block scoped .  Compile time error, since let  variable “ i ” scope is only  limited inside for loop.  No error, since var variable “j” scope  is not limited inside for loop, but inside the whole function fnLetVar().  What is the difference between let and var keyword?",
+        "pages": [
+          254
+        ]
+      },
+      {
+        "qNum": 4,
+        "title": "What is Type annotation ?",
+        "answer": "What is Type annotation in Typescript? ❖   Type annotations helps the compiler in checking the types of variable and avoid errors.  For example, in below image when we set variable “ i ” as  number. And now if you assign “ i ” a string or Boolean  value, then Typescript will show the compile time error, which is good.  What is Type annotation?",
+        "pages": [
+          255
+        ]
+      },
+      {
+        "qNum": 5,
+        "title": "What are Built in/ Primitive and User-Defined/ Non-primitive Types in Typescript?",
+        "answer": "What are Built in/ Primitive and User-Defined/ Non-primitive Types in Typescript? ❖   Built-in Data types are used to store simple data. Such as  string, number, Boolean.  ❖   User-Defined types are used to store complex data. Such as array, enum, classes.  What are Built in/ Primitive and User-Defined/ Non-primitive Types in Typescript?",
+        "pages": [
+          256
+        ]
+      },
+      {
+        "qNum": 6,
+        "title": "What is “any” type in Typescript?",
+        "answer": "What is “any” type in Typescript? ❖   When a value is of type any, then   no typechecking(no compile time errror)   will be done by compiler and the flexibility is there to do anything with this variable.  For example, see in the image there is no compile time error for  assigning different types to variable “x” because it is of any type.  What is “any” type in Typescript?",
+        "pages": [
+          257
+        ]
+      },
+      {
+        "qNum": 7,
+        "title": "What is Enum type in Typescript?",
+        "answer": "What is Enum type in Typescript? ❖   Enums allows to define a set of   named constants .  Suppose you have a family of constants(Directions) like this in image.  Now if you want to insert some direction, for  example SouthWest between 1 and 2, then it will be a problem, as you have to change this in all of your application.  So here enum   is a better way as you don’t have to  assign the numbers then.  What is Enum type in Typescript?",
+        "pages": [
+          258
+        ]
+      },
+      {
+        "qNum": 8,
+        "title": "What is the difference between void and never types in Typescript?",
+        "answer": "What is the difference between void and never types in Typescript? ❖   void means no type. It is used when the function  will return empty.  In image, fnVoid() function will return empty.  ❖   never means it will return never. It is used to throw error only.  For example, in image fnNever function which will  not reach to its last line, and it always throws an exception.  What is the difference between void and never types in Typescript?",
+        "pages": [
+          259
+        ]
+      },
+      {
+        "qNum": 9,
+        "title": "What is Type Assertion in Typescript?",
+        "answer": "What is Type Assertion in Typescript? ❖   Type assertion is a technique that informs the compiler about the type of a variable.  For example, in below image, if we do not put <String>, then typescript will  try to assume the type of “ secondname ” by itself automatically.  But by putting <String>, we are asserting and informing the compiler about  the type of secondName as String and now compiler will not do automatic  typechecking.  What is Type Assertion in Typescript?",
+        "pages": [
+          260
+        ]
+      },
+      {
+        "qNum": 10,
+        "title": "What are Arrow Functions in Typescript?",
+        "answer": "What are Arrow Functions in Typescript? ❖   An   arrow function   expression is a compact alternative to a traditional function expression.  In below image, you can see how the same function can be written using arrow function.  What are Arrow Functions in Typescript?",
+        "pages": [
+          261
+        ]
+      },
+      {
+        "qNum": 11,
+        "title": "What is Object Oriented Programming in Typescript?",
+        "answer": "What is Object Oriented Programming(OOPS) in Typescript? ❖   Object oriented programming is used to design structured and better applications.  In the image, you can see the concepts used in object oriented programming.  OOPS  Classes & Objects  Encapsulation  (Data Security)  Inheritance (Code Reusability)  Polymorphism (Multiple Forms)  Abstraction (Hide Complexity)  What is Object Oriented Programming in Typescript?",
+        "pages": [
+          262
+        ]
+      },
+      {
+        "qNum": 12,
+        "title": "What are Classes and Objects in Typescript?",
+        "answer": "What are Classes and Objects in Typescript? ❖   Classes are blueprint for individual objects.  ❖   Objects are instances of a class.  Person is a class with two properties(name, age) and one method(familyCount)  objPerson is the  object/instance of Person class. By this object only we can set Person class properties and call the method of the class.  What are Classes and Objects in Typescript?",
+        "pages": [
+          263
+        ]
+      },
+      {
+        "qNum": 13,
+        "title": "What is Constructor ?",
+        "answer": "What is a Constructor in Angular? ❖   The constructor is a method in a   TypeScript class  that automatically gets called when the class is  being   instantiated .  ❖   Constructor is widely used to inject  dependencies(services)   into the component class.  ❖   Constructor always run before any angular hook and it is not a part of Lifecycle Hooks.  What is Constructor?",
+        "pages": [
+          264
+        ]
+      },
+      {
+        "qNum": 14,
+        "title": "What are Access Modifiers in Typescript?",
+        "answer": "What are Access Modifiers in Typescript? Access Modifiers  public   private   protected  ❖   3 types of Access modifiers in Typescript:  1.   The public modifier allows class varibale, properties and methods to be accessible from all locations.  2.   The private modifier limits the visibility to the same-  class only.  3.   The protected modifier allows properties and methods of a class to be accessible within same class and within subclasses/derived/child.  What are Access Modifiers in Typescript?\n\nWhat are Access Modifiers in Typescript? 1. empId no error, as it is public.  2. empName error, as it is out of the class  and it is private.  3. empAge error, as it is out of the class and it is protected.  3. But in PermanentEmployee empAge no  error, because it is inside the derived class(PermanentEmployee) of Employee.",
+        "pages": [
+          265,
+          266
+        ]
+      },
+      {
+        "qNum": 15,
+        "title": "What is Encapsulation in Typescript?",
+        "answer": "What is Encapsulation in Typescript? ❖   Encapsulation is the wrapping up of data and function  together to access the data.  For example, here in code _empId is the data. We can make it public and then it can be accessible outside the Employee class.  But as per OOPS concept encapsulation this is wrong as it can lead to data security issues.  Therefore, we should mark this _empId data as private. And then create a function(getEmpId), which will help in accessing this _empId outside of this class.  Outside the class, in the last line we are calling getEmpId method to access/dispaly the data _empId.  ❖   What is the advantage of Encapsulation?  This is good for data security to prevent direct data access.  What is Encapsulation in Typescript?",
+        "pages": [
+          267
+        ]
+      },
+      {
+        "qNum": 16,
+        "title": "What is Inheritance in Typescript?",
+        "answer": "What is Inheritance in Typescript? Animal  Eat()  Sleep()  Dog  Bark()  Cat  Meaow()  Base/ Parent/ Super Class  Derived/ Child/  Sub Class  ❖   Inheritance is a feature where derive class will acquire the properties and methods of base class.  For example, in the image Dog and Cat class are  derived from Animal base class.  Therefore, Eat() and Sleep() methods of Animal base class will be automatically available inside Dog and Cat derived class without even writing it.  ❖   What is the advantage of Inheritance?  Inheritance is good for reusability of code. As you can write one method in base class, and then use it in multiple derived classes.  What is Inheritance in Typescript?\n\nWhat is Inheritance in Typescript? Both Eat() and Bark() method are accessible via Dog class object. Eat is from the base class but.",
+        "pages": [
+          268,
+          269
+        ]
+      },
+      {
+        "qNum": 17,
+        "title": "What is Polymorphism in Typescript?",
+        "answer": "What is Polymorphism in Typescript? Father  GetName()  GetSurName()  Son  GetName()  Base/ Parent/ Super Class  Derived/ Child/ Sub Class  ❖   Polymorphism means same name method can take multiple Forms.  For example, in the image Son can inherit the GetSurName() method implementation of  father. But the GetName() method  implementation should be different for son. So son can have a different implementation but the method name can be same as GetName().  ❖   What is the advantage of Polymorphism?  Like in dictionary, a word “Running” can have  multiple meanings: Running a race or Running a computer.  Similarly in programming, Polymorphism can be used to do multiple things with the same name.  What is Polymorphism in Typescript?\n\nWhat is Polymorphism in Typescript? GetName() method of Father class object output is different, and Getname() method of Son class object output is different. Same name method taking  multiple forms.",
+        "pages": [
+          270,
+          271
+        ]
+      },
+      {
+        "qNum": 18,
+        "title": "What is Interface in Typescript?",
+        "answer": "What is Interface and why to use them in Typescript? ❖   An interface is a contract where methods are only declared.  ❖   What is the advantage of creating Interface?  For example, we have multiple classes PermanentEmployee, ContractEmployee etc.  They all must have the Role() method, but the body of Role() method can be different.  Now to maintain consistency we will create the Interface IEmployee, with just declaration of Role() method and implement this interface in all the classes.  This will make sure all the Employees classes are in sync with the  Role method. It will also help in unit testing.  ❖   One advantage is, multiple inheritance can be achieved via interfaces only.  ❖   Also, if we create interfaces for the classes in application  then unit testing is very easy, otherwise it is difficult.  What is Interface in Typescript?",
+        "pages": [
+          272
+        ]
+      },
+      {
+        "qNum": 19,
+        "title": "What's the difference between extends and implements in TypeScript ?",
+        "answer": "What's the difference between extends and implements? ❖   Extends   used for base class inheritance.   ❖   Implements   used for interface inheritance.  What's the difference between extends and implements in TypeScript",
+        "pages": [
+          273
+        ]
+      },
+      {
+        "qNum": 20,
+        "title": "Is Multiple Inheritance possible in Typescript?",
+        "answer": "Is Multiple Inheritance possible in Typescript? ❖   Multiple inheritance means when one derived class is inherited from multiple base classes.  ❖   Multiple inheritance in typescript only possible via Interfaces.  See in first image there is the compile time error in Employee2 as multiple base classes are not  allowed, but in second image with multiple interfaces iit is working.  Is Multiple Inheritance possible in Typescript?\n\nAll the best for your interviews Never ever give up",
+        "pages": [
+          274,
+          275
+        ]
+      }
+    ]
+  }
+]
