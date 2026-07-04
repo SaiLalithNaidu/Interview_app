@@ -28,15 +28,27 @@ function Dashboard({
   const completedQuizzes = Object.keys(quizProgress).length;
   const quizPercent = totalQuizzes > 0 ? Math.round((completedQuizzes / totalQuizzes) * 100) : 0;
 
-  // Category breakdown details
-  const categories = [
-    'Asynchronous', 
-    'Arrays', 
-    'Objects', 
-    'Functions', 
-    'Web Storage', 
-    'DOM & Events', 
+  // Category breakdown details should reflect the current topic's available tags.
+  const allTags = questions.reduce((acc, q) => {
+    q.tags.forEach(tag => {
+      if (!acc.includes(tag)) acc.push(tag);
+    });
+    return acc;
+  }, []);
+
+  const defaultCategories = [
+    'Asynchronous',
+    'Arrays',
+    'Objects',
+    'Functions',
+    'Web Storage',
+    'DOM & Events',
     'Core Basics'
+  ];
+
+  const categories = [
+    ...defaultCategories.filter(tag => allTags.includes(tag)),
+    ...allTags.filter(tag => !defaultCategories.includes(tag))
   ];
 
   const categoryStats = categories.map(cat => {

@@ -1,11 +1,99 @@
 import React, { useState } from 'react';
-import { PlusCircle, Trash2, Tag, BookOpen, AlertCircle } from 'lucide-react';
+import { PlusCircle, Trash2, Tag, BookOpen, AlertCircle, FileText } from 'lucide-react';
+import * as pdfjsLib from 'pdfjs-dist';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
+
+const parsePdfQuestionsFromText = (text, topic) => {
+  const normalizedLines = text
+    .replace(/\r/g, '')
+    .replace(/\u00a0/g, ' ')
+    .split(/\n+/)
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  const sections = [];
+  let current = null;
+  let currentConcept = '';
+  const fallbackTag = topic === 'javascript' ? 'Core Basics' : 'Modern React (v18/19)';
+
+  const flushEntry = () => {
+    if (!current) return;
+    const cleanedAnswer = current.answer.replace(/\s+/g, ' ').trim();
+    if (cleanedAnswer) {
+      sections.push({
+        title: current.title,
+        body: cleanedAnswer,
+        tags: [current.tag || fallbackTag],
+        source: 'pdf',
+        pdfIndex: current.index
+      });
+    }
+    current = null;
+  };
+
+  normalizedLines.forEach(line => {
+    const conceptMatch = line.match(/^(?:Concept|Topic|Section|Chapter)\s*:?(.*)$/i);
+    if (conceptMatch) {
+      currentConcept = conceptMatch[1].trim();
+      return;
+    }
+
+    const numberedMatch = line.match(/^(\d{1,3}(?:\.\d+)*)(?:\s*[-.):]\s*|\s+)(.+)$/);
+    if (numberedMatch) {
+      flushEntry();
+      current = {
+        index: numberedMatch[1],
+        title: numberedMatch[2].replace(/\s+/g, ' ').trim(),
+        answer: '',
+        tag: currentConcept || fallbackTag
+      };
+      return;
+    }
+
+    const questionMatch = line.match(/^(?:Q|Question)\s*(\d{1,3})\s*[:.-]\s*(.+)$/i);
+    if (questionMatch) {
+      flushEntry();
+      current = {
+        index: questionMatch[1],
+        title: questionMatch[2].replace(/\s+/g, ' ').trim(),
+        answer: '',
+        tag: currentConcept || fallbackTag
+      };
+      return;
+    }
+
+    if (current) {
+      current.answer += current.answer ? `\n${line}` : line;
+    }
+  });
+
+  flushEntry();
+
+  if (sections.length === 0) {
+    const safeText = text.replace(/\s+/g, ' ').trim();
+    return [{
+      title: safeText.slice(0, 120) || 'Imported PDF question',
+      body: safeText.slice(0, 2000) || 'No readable content was found in this PDF.',
+      tags: [fallbackTag],
+      source: 'pdf',
+      pdfIndex: '1'
+    }];
+  }
+
+  return sections;
+};
 
 function CustomCreator({ customQuestions, setCustomQuestions, topic }) {
   const [title, setTitle] = useState('');
   const [answer, setAnswer] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
   const [message, setMessage] = useState('');
+  const [pdfText, setPdfText] = useState('');
+  const [isImporting, setIsImporting] = useState(false);
+
+  const pdfQuestions = customQuestions.filter(q => q.source === 'pdf');
+  const manualQuestions = customQuestions.filter(q => q.source !== 'pdf');
 
   const tagsList = topic === 'javascript'
     ? [
@@ -45,19 +133,68 @@ function CustomCreator({ customQuestions, setCustomQuestions, topic }) {
       title: title.trim(),
       body: answer.trim(),
       tags: selectedTags.length > 0 ? selectedTags : ['General'],
-      isCustom: true
+      isCustom: true,
+      source: 'custom'
     };
 
     setCustomQuestions(prev => [...prev, newQuestion]);
     setTitle('');
     setAnswer('');
     setSelectedTags([]);
+    setPdfText('');
     setMessage('Custom question created successfully! You can read and search it in the Questions tab.');
     
-    // Clear status notification after 4 seconds
     setTimeout(() => {
       setMessage('');
     }, 4000);
+  };
+
+  const handlePdfImport = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsImporting(true);
+    setMessage('Importing PDF content...');
+
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let extractedText = '';
+
+      for (let i = 1; i <= pdf.numPages; i += 1) {
+        const page = await pdf.getPage(i);
+        const textContent = await page.getTextContent();
+        const pageText = textContent.items.map(item => item.str).join(' ');
+        extractedText += `\n\n${pageText}`;
+      }
+
+      const cleanText = extractedText.replace(/\s+/g, ' ').trim();
+      setPdfText(cleanText);
+
+      if (cleanText) {
+        const parsedQuestions = parsePdfQuestionsFromText(cleanText, topic);
+        const questionsToSave = parsedQuestions.map((question, index) => ({
+          ...question,
+          id: 1000 + customQuestions.length + index + 1,
+          isCustom: true
+        }));
+
+        setCustomQuestions(prev => [...prev, ...questionsToSave]);
+        setTitle(parsedQuestions[0]?.title || 'Imported PDF question');
+        setAnswer(parsedQuestions[0]?.body || '');
+        setSelectedTags(parsedQuestions[0]?.tags || [topic === 'javascript' ? 'Core Basics' : 'Modern React (v18/19)']);
+        setPdfText('');
+        setMessage(`Imported ${parsedQuestions.length} PDF question${parsedQuestions.length > 1 ? 's' : ''} and added them to the PDF Imported Questions section.`);
+      } else {
+        setMessage('No readable text found in the selected PDF.');
+      }
+    } catch (err) {
+      console.error(err);
+      setMessage('Failed to import PDF. Please use a text-based PDF.');
+    } finally {
+      setIsImporting(false);
+      e.target.value = '';
+    }
   };
 
   const deleteQuestion = (id) => {
@@ -90,6 +227,22 @@ function CustomCreator({ customQuestions, setCustomQuestions, topic }) {
           
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             
+            <div className="form-group">
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <FileText size={14} color="var(--primary)" />
+                Import PDF Questions
+              </label>
+              <input
+                type="file"
+                accept="application/pdf"
+                className="form-control"
+                onChange={handlePdfImport}
+              />
+              <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '6px' }}>
+                {topic === 'react' ? 'Upload your React PDF and the app will read it, split it into indexed question cards, and add them to the PDF Imported Questions section.' : 'Switch to ReactJS to import React PDF content.'}
+              </p>
+            </div>
+
             <div className="form-group">
               <label>Question Title</label>
               <input
@@ -136,82 +289,105 @@ function CustomCreator({ customQuestions, setCustomQuestions, topic }) {
               </div>
             </div>
 
-            <button type="submit" className="btn-primary" style={{ marginTop: '8px' }}>
-              Add Question
+            <button type="submit" className="btn-primary" style={{ marginTop: '8px' }} disabled={isImporting}>
+              {isImporting ? 'Importing...' : 'Add Question'}
             </button>
           </form>
 
           {message && (
-            <div style={{
-              marginTop: '16px',
-              padding: '12px 16px',
-              borderRadius: '8px',
-              backgroundColor: message.includes('successfully') ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)',
-              border: `1px solid ${message.includes('successfully') ? 'var(--success)' : 'var(--error)'}`,
-              color: message.includes('successfully') ? 'var(--success)' : 'var(--error)',
-              fontSize: '0.85rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}>
-              <AlertCircle size={16} />
-              <span>{message}</span>
-            </div>
+            <>
+              {pdfText && (
+                <div style={{ marginTop: '12px', padding: '10px 12px', borderRadius: '8px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: '6px' }}>Imported PDF preview</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-primary)', maxHeight: '100px', overflow: 'auto' }}>
+                    {pdfText.slice(0, 400)}{pdfText.length > 400 ? '...' : ''}
+                  </div>
+                </div>
+              )}
+
+              <div style={{
+                marginTop: '16px',
+                padding: '12px 16px',
+                borderRadius: '8px',
+                backgroundColor: message.includes('successfully') ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)',
+                border: `1px solid ${message.includes('successfully') ? 'var(--success)' : 'var(--error)'}`,
+                color: message.includes('successfully') ? 'var(--success)' : 'var(--error)',
+                fontSize: '0.85rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}>
+                <AlertCircle size={16} />
+                <span>{message}</span>
+              </div>
+            </>
           )}
         </div>
 
         {/* Existing Custom Questions list */}
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: 'fit-content' }}>
-          <h3 style={{ fontSize: '1.15rem' }}>Your Custom Questions ({customQuestions.length})</h3>
-          
-          {customQuestions.length === 0 ? (
+          <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '10px' }}>
+            <h3 style={{ fontSize: '1.15rem' }}>PDF Imported Questions ({pdfQuestions.length})</h3>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
+              Imported PDF questions appear here after you save them.
+            </p>
+          </div>
+
+          {pdfQuestions.length === 0 ? (
             <div style={{
               textAlign: 'center',
-              padding: '40px 20px',
+              padding: '20px',
               color: 'var(--text-muted)',
-              fontSize: '0.9rem',
-              border: '2px dashed var(--border)',
+              fontSize: '0.85rem',
+              border: '1px dashed var(--border)',
               borderRadius: '8px'
             }}>
-              <BookOpen size={36} style={{ marginBottom: '10px', opacity: 0.5 }} />
+              <BookOpen size={28} style={{ marginBottom: '8px', opacity: 0.5 }} />
+              <p>No PDF questions added yet.</p>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '180px', overflowY: 'auto', paddingRight: '4px' }}>
+              {pdfQuestions.map(q => (
+                <div key={q.id} style={{ padding: '10px 12px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ overflow: 'hidden' }}>
+                    <span style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{q.title}</span>
+                    <div style={{ display: 'flex', gap: '4px', marginTop: '5px', flexWrap: 'wrap' }}>
+                      {q.tags.map(t => <span key={t} className="tag" style={{ fontSize: '0.6rem', padding: '1px 4px' }}>{t}</span>)}
+                    </div>
+                  </div>
+                  <button className="action-btn" style={{ padding: '8px', color: 'var(--error)', borderColor: 'rgba(239, 68, 68, 0.2)', backgroundColor: 'rgba(239, 68, 68, 0.05)' }} onClick={() => deleteQuestion(q.id)}><Trash2 size={16} /></button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '10px' }}>
+            <h3 style={{ fontSize: '1.15rem' }}>Your Custom Questions ({manualQuestions.length})</h3>
+          </div>
+
+          {manualQuestions.length === 0 ? (
+            <div style={{
+              textAlign: 'center',
+              padding: '20px',
+              color: 'var(--text-muted)',
+              fontSize: '0.85rem',
+              border: '1px dashed var(--border)',
+              borderRadius: '8px'
+            }}>
+              <BookOpen size={28} style={{ marginBottom: '8px', opacity: 0.5 }} />
               <p>You haven't created any custom questions yet.</p>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '420px', overflowY: 'auto', paddingRight: '4px' }}>
-              {customQuestions.map(q => (
-                <div key={q.id} style={{
-                  padding: '12px 16px',
-                  backgroundColor: 'var(--bg-secondary)',
-                  border: '1px solid var(--border)',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '16px'
-                }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '180px', overflowY: 'auto', paddingRight: '4px' }}>
+              {manualQuestions.map(q => (
+                <div key={q.id} style={{ padding: '10px 12px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                   <div style={{ overflow: 'hidden' }}>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 600, display: 'block', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
-                      {q.title}
-                    </span>
-                    <div style={{ display: 'flex', gap: '4px', marginTop: '6px', flexWrap: 'wrap' }}>
-                      {q.tags.map(t => (
-                        <span key={t} className="tag" style={{ fontSize: '0.6rem', padding: '1px 4px' }}>{t}</span>
-                      ))}
+                    <span style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{q.title}</span>
+                    <div style={{ display: 'flex', gap: '4px', marginTop: '5px', flexWrap: 'wrap' }}>
+                      {q.tags.map(t => <span key={t} className="tag" style={{ fontSize: '0.6rem', padding: '1px 4px' }}>{t}</span>)}
                     </div>
                   </div>
-                  
-                  <button
-                    className="action-btn"
-                    style={{
-                      padding: '8px',
-                      color: 'var(--error)',
-                      borderColor: 'rgba(239, 68, 68, 0.2)',
-                      backgroundColor: 'rgba(239, 68, 68, 0.05)'
-                    }}
-                    onClick={() => deleteQuestion(q.id)}
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  <button className="action-btn" style={{ padding: '8px', color: 'var(--error)', borderColor: 'rgba(239, 68, 68, 0.2)', backgroundColor: 'rgba(239, 68, 68, 0.05)' }} onClick={() => deleteQuestion(q.id)}><Trash2 size={16} /></button>
                 </div>
               ))}
             </div>

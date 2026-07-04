@@ -248,15 +248,16 @@ function QuestionReader({
   };
 
   // Filter Categories list
+  const topicTags = questions.reduce((acc, q) => {
+    q.tags.forEach(tag => {
+      if (!acc.includes(tag)) acc.push(tag);
+    });
+    return acc;
+  }, []);
+
   const tagsList = [
     'All',
-    'Asynchronous',
-    'Arrays',
-    'Objects',
-    'Functions',
-    'Web Storage',
-    'DOM & Events',
-    'Core Basics',
+    ...topicTags,
     'Custom',
     'Bookmarked',
     'Unread'

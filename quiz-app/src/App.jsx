@@ -201,7 +201,7 @@ function App() {
           <div className="logo-icon" style={{ 
             background: topic === 'javascript' 
               ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))' 
-              : 'linear-gradient(135deg, var(--secondary), var(--secondary-glow))'
+              : ''
           }}>{logoIcon}</div>
           <span className="logo-text">{logoText}</span>
         </div>
@@ -255,7 +255,7 @@ function App() {
           <div className="logo-icon" style={{ 
             background: topic === 'javascript' 
               ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))' 
-              : 'linear-gradient(135deg, var(--secondary), var(--secondary-glow))',
+              : '',
             width: '32px', height: '32px', borderRadius: '8px', fontSize: '1rem'
           }}>{logoIcon}</div>
           <span className="logo-text" style={{ fontSize: '1.1rem' }}>{logoText}</span>
@@ -298,6 +298,7 @@ function App() {
       <main className="main-content">
         {activeTab === 'dashboard' && (
           <Dashboard 
+            topic={topic}
             questions={allQuestions}
             exercises={codingExercises}
             readQuestions={readQuestions}
@@ -310,6 +311,7 @@ function App() {
         
         {activeTab === 'questions' && (
           <QuestionReader 
+            topic={topic}
             questions={allQuestions}
             readQuestions={readQuestions}
             setReadQuestions={setReadQuestions}
