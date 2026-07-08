@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "title": "Predict the output of the Express middleware chain",
+    "code": "const express = require('express');\nconst app = express();\n\napp.use((req, res, next) => {\n  console.log('MW 1');\n  next();\n  console.log('MW 1 End');\n});\n\napp.use((req, res, next) => {\n  console.log('MW 2');\n  next();\n});\n\napp.get('/', (req, res) => {\n  console.log('Route Handler');\n  res.send('Done');\n});\n\n// A client makes a GET request to '/'",
+    "options": [
+      {
+        "key": "1",
+        "text": "MW 1 -> MW 2 -> Route Handler -> MW 1 End"
+      },
+      {
+        "key": "2",
+        "text": "MW 1 -> MW 1 End -> MW 2 -> Route Handler"
+      },
+      {
+        "key": "3",
+        "text": "MW 1 -> MW 2 -> Route Handler -> MW 2 End -> MW 1 End"
+      },
+      {
+        "key": "4",
+        "text": "MW 1 -> MW 2 -> Route Handler"
+      }
+    ],
+    "answer": "1",
+    "explanation": "Express middleware executes in a stack model (Onion Model). Code before next() is executed on the way down, and code after next() is executed on the way back up. MW 1 calls next(), causing MW 2 to execute, which calls next(), running the Route Handler. After the Route Handler finishes, the stack unwinds, printing 'MW 1 End'.",
+    "tags": ["Express.js Basics", "Middleware"]
+  },
+  {
+    "id": 2,
+    "title": "What happens when the following asynchronous error occurs in Express 4?",
+    "code": "app.get('/user', async (req, res, next) => {\n  const user = await db.fetchUser(req.query.id);\n  if (!user) {\n    throw new Error('User not found');\n  }\n  res.json(user);\n});",
+    "options": [
+      {
+        "key": "1",
+        "text": "Express 4 will automatically catch it and send it to the centralized error handler."
+      },
+      {
+        "key": "2",
+        "text": "The request will hang indefinitely unless the promise is wrapped in a try/catch block calling next(err)."
+      },
+      {
+        "key": "3",
+        "text": "The server process will crash immediately with an uncaughtException error."
+      },
+      {
+        "key": "4",
+        "text": "Express will return an automatic 404 response."
+      }
+    ],
+    "answer": "2",
+    "explanation": "In Express 4, unhandled errors in asynchronous route handlers or middleware do not trigger the error-handling middleware automatically. The promise rejects, resulting in an unhandled promise rejection, and the client request hangs. It must be wrapped in try/catch calling next(err), or you can use a wrapper package like 'express-async-handler'. (Note: Express 5 resolves this and catches async errors automatically).",
+    "tags": ["Express.js Basics", "Error Handling"]
+  },
+  {
+    "id": 3,
+    "title": "Determine the console output order in the Node.js process",
+    "code": "const fs = require('fs');\n\nfs.readFile(__filename, () => {\n  setTimeout(() => console.log('timeout'), 0);\n  setImmediate(() => console.log('immediate'));\n});",
+    "options": [
+      {
+        "key": "1",
+        "text": "Either order (timeout/immediate is non-deterministic)"
+      },
+      {
+        "key": "2",
+        "text": "timeout, then immediate"
+      },
+      {
+        "key": "3",
+        "text": "immediate, then timeout"
+      },
+      {
+        "key": "4",
+        "text": "Neither will execute"
+      }
+    ],
+    "answer": "3",
+    "explanation": "When executing inside an I/O callback (such as readFile), the Poll phase completes and the loop goes directly to the Check phase. Since setImmediate callbacks run in the Check phase and timers run in the Timers phase (which is processed in the next iteration), setImmediate is guaranteed to execute before setTimeout.",
+    "tags": ["Event Loop", "Asynchronous"]
+  },
+  {
+    "id": 4,
+    "title": "What will be printed to the console by the following script?",
+    "code": "console.log('Start');\n\nsetTimeout(() => console.log('Timeout'), 0);\n\nPromise.resolve().then(() => console.log('Promise'));\n\nprocess.nextTick(() => console.log('nextTick'));\n\nconsole.log('End');",
+    "options": [
+      {
+        "key": "1",
+        "text": "Start -> End -> Timeout -> Promise -> nextTick"
+      },
+      {
+        "key": "2",
+        "text": "Start -> End -> nextTick -> Promise -> Timeout"
+      },
+      {
+        "key": "3",
+        "text": "Start -> nextTick -> Promise -> Timeout -> End"
+      },
+      {
+        "key": "4",
+        "text": "Start -> End -> Promise -> nextTick -> Timeout"
+      }
+    ],
+    "answer": "2",
+    "explanation": "Synchronous code runs first ('Start' and 'End'). Next, the microtask queue is checked before moving to any event loop phase. The microtask queue processes process.nextTick() callbacks first ('nextTick'), then Promise callbacks ('Promise'). Finally, the event loop runs the Timers phase, executing the setTimeout callback ('Timeout').",
+    "tags": ["Event Loop", "Asynchronous"]
+  },
+  {
+    "id": 5,
+    "title": "Which MongoDB projection retrieves only the 'name' field and excludes the '_id'?",
+    "code": "// Collection model search\ndb.users.find({}, PROJECTION_OBJECT);",
+    "options": [
+      {
+        "key": "1",
+        "text": "{ name: 1 }"
+      },
+      {
+        "key": "2",
+        "text": "{ name: 1, _id: 0 }"
+      },
+      {
+        "key": "3",
+        "text": "{ name: true, id: false }"
+      },
+      {
+        "key": "4",
+        "text": "{ name: 1, _id: -1 }"
+      }
+    ],
+    "answer": "2",
+    "explanation": "By default, the '_id' field is always included in search projections. To exclude it, you must explicitly set it to 0 or false. Other fields are opted-in by setting them to 1 or true.",
+    "tags": ["MongoDB Basics", "Queries"]
+  }
+]

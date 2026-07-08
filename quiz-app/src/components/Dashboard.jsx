@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 
 function Dashboard({ 
+  topic,
   questions, 
   exercises, 
   readQuestions, 
@@ -36,7 +37,14 @@ function Dashboard({
     return acc;
   }, []);
 
-  const defaultCategories = [
+  const defaultCategories = topic === 'backend' ? [
+    'Node.js Basics',
+    'Event Loop',
+    'Express.js Basics',
+    'MongoDB Basics',
+    'Scaling',
+    'Streams'
+  ] : [
     'Asynchronous',
     'Arrays',
     'Objects',
@@ -70,13 +78,31 @@ function Dashboard({
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (questionPercent / 100) * circumference;
 
+  const welcomeTitle = topic === 'javascript'
+    ? 'Welcome to JS Prep! 👋'
+    : topic === 'react'
+    ? 'Welcome to React Prep! ⚛️'
+    : 'Welcome to Backend Prep! 🚀';
+
+  const welcomeSubtitle = topic === 'javascript'
+    ? 'Supercharge your frontend engineering interview preparation with interactive features and quizzes.'
+    : topic === 'react'
+    ? 'Level up your React developer journey with advanced pattern reviews and concepts.'
+    : 'Master Node.js, Express, and MongoDB architectures to build robust production scale apps.';
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
       {/* Welcome Banner */}
-      <div className="welcome-banner">
+      <div className="welcome-banner" style={{
+        background: topic === 'javascript'
+          ? 'linear-gradient(135deg, var(--primary-glow), rgba(6, 182, 212, 0.15))'
+          : topic === 'backend'
+          ? 'linear-gradient(135deg, var(--secondary-glow), rgba(168, 85, 247, 0.15))'
+          : 'linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(244, 63, 94, 0.15))'
+      }}>
         <div className="welcome-text">
-          <h2>Welcome to JS Prep! 👋</h2>
-          <p>Supercharge your frontend engineering interview preparation with interactive features and quizzes.</p>
+          <h2>{welcomeTitle}</h2>
+          <p>{welcomeSubtitle}</p>
         </div>
         <button className="btn-primary" onClick={() => setActiveTab('questions')}>
           Resume Learning

@@ -53,6 +53,11 @@ function renderMarkdown(text) {
     return `<img src="${cleanSrc}" alt="${alt}" class="markdown-img" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin: 16px 0; display: block;" />`;
   });
 
+  // Match Mermaid diagram code blocks
+  html = html.replace(/^[ \t]*```mermaid\r?\n([\s\S]*?)\r?\n[ \t]*```/gm, (match, code) => {
+    return `<div class="mermaid">${code}</div>`;
+  });
+
   // Match fenced code blocks with optional indentation spaces
   html = html.replace(/^[ \t]*```(?:javascript|js)?\r?\n([\s\S]*?)\r?\n[ \t]*```/gm, (match, code) => {
     // Strip common leading indentation of the code block
@@ -224,6 +229,21 @@ function QuestionReader({
       setLocalNote(notes[activeQuestion.id] || '');
     }
   }, [activeQId, activeQuestion, notes]);
+
+  // Trigger Mermaid diagram rendering
+  useEffect(() => {
+    if (activeQId && window.mermaid) {
+      setTimeout(() => {
+        try {
+          window.mermaid.run({
+            nodes: document.querySelectorAll('.mermaid')
+          });
+        } catch (e) {
+          console.error('Mermaid render error:', e);
+        }
+      }, 50);
+    }
+  }, [activeQId, questions]);
 
   // Handle note edits
   const handleNoteChange = (e) => {

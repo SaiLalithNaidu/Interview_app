@@ -6,7 +6,7 @@
       {
         "qNum": 1,
         "title": "What is React ? What is the Role of React in software development?",
-        "answer": "Q. What is React? What is the Role of React in software development?  React (library)/ Angular  (framework)  CSS, HTML & Javascript  (languages)  .NET(C#) / Spring(Java) / Laravel(PHP)  (framework)  C# / Java / PHP  (languages)  UI/ Client/ Frontendend   API Server/ Middleware   Database Server  SOL Server / Oracle  (RDBMS)  SQL  (languages)  Request  Response\n\n❖   3 Main Point about React:  1.   React is an open source Javascript Library.  2.   React is used for building user interfaces(UI).  3.   React simplifies the creation of SPA by using   reusable components.",
+        "answer": "Q. What is React? What is the Role of React in software development?  React (library)/ Angular  (framework)  CSS, HTML & Javascript  (languages)  .NET(C#) / Spring(Java) / Laravel(PHP)  (framework)  C# / Java / PHP  (languages)  UI/ Client/ Frontendend   API Server/ Middleware   Database Server  SOL Server / Oracle  (RDBMS)  SQL  (languages)  Request  Response\n\n❖   3 Main Point about React:  1.   React is an open source Javascript Library.  2.   React is used for building user interfaces(UI).  3.   React simplifies the creation of SPA by using   reusable components.\n\n### Architectural Diagram\n\n```mermaid\ngraph LR\n    Client[Client Browser] -- 1. Request URL --> WebServer[Web Server]\n    WebServer -- 2. Serves HTML/JS/CSS --> Client\n    Client -- 3. Dynamic API Request --> APIServer[API Middleware]\n    APIServer -- 4. Database Query --> Database[(SQL/NoSQL Database)]\n    Database -- 5. Query Results --> APIServer\n    APIServer -- 6. JSON Response --> Client\n```",
         "pages": [
           5,
           6
@@ -32,7 +32,7 @@
       {
         "qNum": 4,
         "title": "What is Virtual DOM ? Difference between DOM and Virtual DOM ?",
-        "answer": "Q. What is Virtual DOM? Difference between DOM and Virtual DOM?  DOM Tree(Real) Virtual DOM  Reconciliation  (React Libraries)  ❖   React uses a virtual DOM to efficiently update the UI   without re- render the entire page , which helps improve performance and make the application more responsive.\n\nQ. What is Virtual DOM? Difference between DOM and Virtual DOM?  D OM   Virtual DOM  1. DOM is   actual representation of the webpage.  Virtual DOM is lightweight copy of the DOM.  2.   Re-renders the entire page when updates occur.  Re-renders only the changed parts efficiently.  3.   Can be slower, especially with frequent updates.   Optimized for faster rendering.  4.   Suitable for static websites and simple applications  Ideal for dynamic and complex single-page applications with frequent updates",
+        "answer": "Q. What is Virtual DOM? Difference between DOM and Virtual DOM?  DOM Tree(Real) Virtual DOM  Reconciliation  (React Libraries)  ❖   React uses a virtual DOM to efficiently update the UI   without re- render the entire page , which helps improve performance and make the application more responsive.\n\nQ. What is Virtual DOM? Difference between DOM and Virtual DOM?  D OM   Virtual DOM  1. DOM is   actual representation of the webpage.  Virtual DOM is lightweight copy of the DOM.  2.   Re-renders the entire page when updates occur.  Re-renders only the changed parts efficiently.  3.   Can be slower, especially with frequent updates.   Optimized for faster rendering.  4.   Suitable for static websites and simple applications  Ideal for dynamic and complex single-page applications with frequent updates\n\n### Architectural Diagram\n\n```mermaid\ngraph TD\n    StateChange[1. UI State Changes] --> VDOMDiff[2. Create New Virtual DOM & Diff with Old]\n    VDOMDiff --> Reconciliation[3. Reconciliation Algorithm finds changes]\n    Reconciliation --> BatchUpdate[4. Batch Update only modified elements]\n    BatchUpdate --> RealDOM[5. Update Real DOM]\n```",
         "pages": [
           10,
           11
@@ -581,7 +581,7 @@
       {
         "qNum": 5,
         "title": "What is useReducer () hook? When to use useState() and when useReducer()?",
-        "answer": "❖   useReducer() is an alternative to the useState() hook when dealing with  complex state   in your components.  Component (Event Handler)  Dispatch  Reducer (Function)  Complex State  Update  Component  Re-render  Q. What is useReducer() hook? When to use useState() and when useReducer()?",
+        "answer": "❖   useReducer() is an alternative to the useState() hook when dealing with  complex state   in your components.  Component (Event Handler)  Dispatch  Reducer (Function)  Complex State  Update  Component  Re-render  Q. What is useReducer() hook? When to use useState() and when useReducer()?\n\n### Architectural Diagram\n\n```mermaid\ngraph LR\n    Component[React Component] -- 1. dispatch action --> Reducer[Reducer Function]\n    Reducer -- 2. updates state --> Store[New State]\n    Store -- 3. triggers re-render --> Component\n```",
         "pages": [
           90,
           91,
@@ -960,7 +960,7 @@
       {
         "qNum": 1,
         "title": "What is Code Splitting in React?",
-        "answer": "Bundle project files  Q. What is Code Splitting in React?  ❖   Code splitting is a technique to split the JavaScript bundle into   smaller chunks , which are   loaded on- demand .  .css  .png  .sass  .js  .css  .png  .sass  .js  With Code Splitting Implemented  All in one Request  Each chunk Loaded on demand  Without Code Splitting",
+        "answer": "Bundle project files  Q. What is Code Splitting in React?  ❖   Code splitting is a technique to split the JavaScript bundle into   smaller chunks , which are   loaded on- demand .  .css  .png  .sass  .js  .css  .png  .sass  .js  With Code Splitting Implemented  All in one Request  Each chunk Loaded on demand  Without Code Splitting\n\n### Architectural Diagram\n\n```mermaid\ngraph TD\n    subgraph Without Code Splitting\n      Bundled[Single Large bundle.js] --> Browser[Loads Entire App at Start]\n    end\n    subgraph With Code Splitting\n      Chunk1[Chunk 1: main.js] --> B1[Load Homepage]\n      Chunk2[Chunk 2: dashboard.js] -. 2. Load on demand .-> B2[Load Dashboard]\n    end\n```",
         "pages": [
           152
         ]

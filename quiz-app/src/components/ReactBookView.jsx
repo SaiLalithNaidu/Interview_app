@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Bookmark, CheckCircle, FileText, ArrowLeft, Copy } from 'lucide-react';
+import { Search, Bookmark, CheckCircle, FileText, ArrowLeft, Copy, ZoomIn, ZoomOut, Maximize2, Image, ChevronLeft, ChevronRight, AlertTriangle, RefreshCw } from 'lucide-react';
 
 // Custom token-based JavaScript syntax highlighter
 function highlightJs(code) {
@@ -38,6 +38,11 @@ function renderMarkdown(text) {
   html = html.replace(/!\[(.*?)\]\((.*?)\)/g, (match, alt, src) => {
     const cleanSrc = src.startsWith('http') || src.startsWith('/') ? src : `/${src}`;
     return `<img src="${cleanSrc}" alt="${alt}" class="markdown-img" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin: 16px 0; display: block;" />`;
+  });
+
+  // Match Mermaid diagram code blocks
+  html = html.replace(/^[ \t]*```mermaid\r?\n([\s\S]*?)\r?\n[ \t]*```/gm, (match, code) => {
+    return `<div class="mermaid">${code}</div>`;
   });
 
   // Match fenced code blocks
@@ -192,6 +197,13 @@ function ReactBookView() {
   });
   const [localNote, setLocalNote] = useState('');
 
+  // States for Visual Slide viewer
+  const [viewMode, setViewMode] = useState('slide');
+  const [activePageIndex, setActivePageIndex] = useState(0);
+  const [zoomScale, setZoomScale] = useState(1);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [imgLoadError, setImgLoadError] = useState(false);
+
   // Fetch book JSON
   useEffect(() => {
     const fetchBook = async () => {
@@ -207,6 +219,21 @@ function ReactBookView() {
     };
     fetchBook();
   }, []);
+
+  // Trigger Mermaid diagram rendering
+  useEffect(() => {
+    if (window.mermaid) {
+      setTimeout(() => {
+        try {
+          window.mermaid.run({
+            nodes: document.querySelectorAll('.mermaid')
+          });
+        } catch (e) {
+          console.error('Mermaid render error:', e);
+        }
+      }, 50);
+    }
+  }, [activeChapterId, activeQNum, bookData]);
 
   // Save progress states
   useEffect(() => {
@@ -228,6 +255,35 @@ function ReactBookView() {
   useEffect(() => {
     setLocalNote(bookNotes[uniqueKey] || '');
   }, [activeChapterId, activeQNum, bookNotes, uniqueKey]);
+
+  // Reset slide page index and zoom when question changes
+  useEffect(() => {
+    setActivePageIndex(0);
+    setZoomScale(1);
+    setImgLoadError(false);
+  }, [activeChapterId, activeQNum]);
+
+  const handlePrevPage = () => {
+    if (activePageIndex > 0) setActivePageIndex(prev => prev - 1);
+  };
+
+  const handleNextPage = () => {
+    if (activeQuestion?.pages && activePageIndex < activeQuestion.pages.length - 1) {
+      setActivePageIndex(prev => prev + 1);
+    }
+  };
+
+  const zoomIn = () => {
+    setZoomScale(prev => Math.min(prev + 0.25, 3));
+  };
+
+  const zoomOut = () => {
+    setZoomScale(prev => Math.max(prev - 0.25, 0.5));
+  };
+
+  const resetZoom = () => {
+    setZoomScale(1);
+  };
 
   const handleNoteChange = (e) => {
     const val = e.target.value;
@@ -435,18 +491,22 @@ function ReactBookView() {
         {activeQuestion ? (
           <div className="detail-card">
             {/* Header Toolbar */}
-            <div className="detail-header">
-              <button className="back-btn" onClick={() => setMobileDetailView(false)}>
-                <ArrowLeft size={18} /> Back
+            <div className="reader-header" style={{ marginBottom: '24px' }}>
+              <button 
+                className="action-btn mobile-back-btn" 
+                style={{ display: 'none' }}
+                onClick={() => setMobileDetailView(false)}
+              >
+                <ArrowLeft size={16} /> Back to List
               </button>
-              <div className="actions-group">
+              <div className="reader-actions" style={{ marginLeft: 'auto' }}>
                 <button
                   className={`action-btn ${bookRead.includes(uniqueKey) ? 'active' : ''}`}
                   onClick={toggleRead}
                   title="Mark as Read"
                   style={{ color: bookRead.includes(uniqueKey) ? 'var(--success)' : '' }}
                 >
-                  <CheckCircle size={18} />
+                  <CheckCircle size={16} />
                   <span>{bookRead.includes(uniqueKey) ? 'Completed' : 'Complete'}</span>
                 </button>
                 <button
@@ -454,11 +514,11 @@ function ReactBookView() {
                   onClick={toggleBookmark}
                   title="Bookmark Question"
                 >
-                  <Bookmark size={18} style={{ fill: bookBookmarks.includes(uniqueKey) ? 'var(--primary)' : 'transparent', color: bookBookmarks.includes(uniqueKey) ? 'var(--primary)' : '' }} />
+                  <Bookmark size={16} style={{ fill: bookBookmarks.includes(uniqueKey) ? 'var(--primary)' : 'transparent', color: bookBookmarks.includes(uniqueKey) ? 'var(--primary)' : '' }} />
                   <span>Bookmark</span>
                 </button>
                 <button className="action-btn" onClick={copyAnswer} title="Copy Answer Text">
-                  <Copy size={18} />
+                  <Copy size={16} />
                   <span>{copiedAnswer ? 'Copied!' : 'Copy'}</span>
                 </button>
               </div>
@@ -468,13 +528,140 @@ function ReactBookView() {
             <div className="detail-body">
               <div className="question-category-tag">{activeChapter?.title} - Question {activeQuestion.qNum}</div>
               <h1 className="question-title-display">{activeQuestion.title}</h1>
-              
-              <div className="answer-section">
-                <div 
-                  className="markdown-body" 
-                  dangerouslySetInnerHTML={{ __html: renderMarkdown(activeQuestion.answer) }}
-                />
+
+              {/* View Mode Toggle: Slide vs. Text */}
+              <div className="slide-mode-toggle">
+                <button 
+                  className={`slide-toggle-btn ${viewMode === 'slide' ? 'active' : ''}`}
+                  onClick={() => setViewMode('slide')}
+                >
+                  <Image size={14} /> Slide Mode
+                </button>
+                <button 
+                  className={`slide-toggle-btn ${viewMode === 'text' ? 'active' : ''}`}
+                  onClick={() => setViewMode('text')}
+                >
+                  <FileText size={14} /> Text Mode
+                </button>
               </div>
+              
+              {viewMode === 'slide' && !imgLoadError && activeQuestion.pages && activeQuestion.pages.length > 0 ? (
+                <div className="slide-viewer-container">
+                  <div className="slide-viewer-canvas">
+                    {/* Page Indicator */}
+                    <div className="slide-indicator-overlay">
+                      Page {activePageIndex + 1} of {activeQuestion.pages.length} (Slide {activeQuestion.pages[activePageIndex]})
+                    </div>
+
+                    {/* Navigation Arrows */}
+                    {activeQuestion.pages.length > 1 && (
+                      <>
+                        <button 
+                          className="slide-nav-btn prev" 
+                          onClick={handlePrevPage}
+                          disabled={activePageIndex === 0}
+                          title="Previous Page"
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button 
+                          className="slide-nav-btn next" 
+                          onClick={handleNextPage}
+                          disabled={activePageIndex === activeQuestion.pages.length - 1}
+                          title="Next Page"
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                      </>
+                    )}
+
+                    {/* Image Render */}
+                    <div className="slide-image-wrapper">
+                      <img 
+                        src={`/react_images/page_${activeQuestion.pages[activePageIndex]}.png`}
+                        alt={`Question ${activeQuestion.qNum} Page ${activeQuestion.pages[activePageIndex]}`}
+                        className="slide-img"
+                        style={{ transform: `scale(${zoomScale})` }}
+                        onError={() => setImgLoadError(true)}
+                      />
+                    </div>
+
+                    {/* Dots indicators for navigation */}
+                    {activeQuestion.pages.length > 1 && (
+                      <div className="slide-dots-indicator">
+                        {activeQuestion.pages.map((_, idx) => (
+                          <button 
+                            key={idx}
+                            className={`slide-dot ${idx === activePageIndex ? 'active' : ''}`}
+                            onClick={() => setActivePageIndex(idx)}
+                            title={`Go to page ${idx + 1}`}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Controls Toolbar overlay */}
+                    <div className="slide-controls-overlay">
+                      <button 
+                        className="slide-control-btn"
+                        onClick={zoomIn}
+                        title="Zoom In"
+                      >
+                        <ZoomIn size={16} />
+                      </button>
+                      <button 
+                        className="slide-control-btn"
+                        onClick={zoomOut}
+                        title="Zoom Out"
+                        disabled={zoomScale <= 0.5}
+                      >
+                        <ZoomOut size={16} />
+                      </button>
+                      <button 
+                        className="slide-control-btn"
+                        onClick={resetZoom}
+                        title="Reset Zoom"
+                        disabled={zoomScale === 1}
+                      >
+                        <RefreshCw size={14} />
+                      </button>
+                      <button 
+                        className="slide-control-btn"
+                        onClick={() => setIsFullscreen(true)}
+                        title="View Fullscreen"
+                      >
+                        <Maximize2 size={16} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                /* Fallback text answer / Markdown body */
+                <div>
+                  {imgLoadError && viewMode === 'slide' && (
+                    <div className="slide-fallback-container">
+                      <div className="slide-fallback-header">
+                        <div className="slide-fallback-icon">
+                          <AlertTriangle size={20} />
+                        </div>
+                        <div>
+                          <div className="slide-fallback-title">Visual Slide Not Available Yet</div>
+                          <div className="slide-fallback-desc">
+                            Image file <code>page_{activeQuestion?.pages?.[activePageIndex]}.png</code> was not found in <code>public/images/react-book/</code>. Showing text explanation as fallback.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="answer-section">
+                    <div 
+                      className="markdown-body" 
+                      dangerouslySetInnerHTML={{ __html: renderMarkdown(activeQuestion.answer) }}
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* Personal Notes Section */}
               <div className="notes-section" style={{ marginTop: '32px', paddingTop: '24px', borderTop: '1px solid var(--border)' }}>
@@ -498,6 +685,32 @@ function ReactBookView() {
           </div>
         )}
       </div>
+
+      {/* Fullscreen Overlay Modal */}
+      {isFullscreen && (
+        <div className="slide-fullscreen-modal">
+          <div className="slide-fullscreen-header">
+            <span className="slide-fullscreen-title">
+              Q{activeQuestion.qNum}. {activeQuestion.title} (Page {activeQuestion.pages[activePageIndex]})
+            </span>
+            <button 
+              className="slide-fullscreen-close"
+              onClick={() => setIsFullscreen(false)}
+            >
+              Close
+            </button>
+          </div>
+          <div className="slide-fullscreen-body">
+            <img 
+              src={`/react_images/page_${activeQuestion.pages[activePageIndex]}.png`}
+              alt={`Fullscreen Page ${activeQuestion.pages[activePageIndex]}`}
+              className="slide-fullscreen-img"
+              onClick={() => setIsFullscreen(false)}
+              title="Click to Close"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

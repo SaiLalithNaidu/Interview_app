@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "What is Node.js and how does it handle concurrency?",
+    "body": "Node.js is a runtime environment built on Chrome's V8 engine that runs on a single thread. However, it achieves high concurrency using asynchronous non-blocking I/O operations delegated to **libuv**.\n\nWhen a task is deferred (e.g. database query, file reading, or network requests):\n1. V8 registers a callback and hands the operation over to libuv.\n2. Libuv runs the task asynchronously using OS-native system calls (like epoll on Linux, kqueue on macOS) or its own internal Thread Pool (default 4 threads).\n3. When the operation completes, the OS or Worker thread signals libuv, which pushes the callback into the event loop queue.\n4. When V8's call stack is empty, the Event Loop pulls the callback and executes it on the main thread.\n\n```mermaid\ngraph TD\n    Client[Client Requests] --> V8[V8 Main Thread Call Stack]\n    V8 -- Synchronous Task --> Done[Execute & Return]\n    V8 -- Asynchronous I/O Task --> Libuv[Libuv Event Loop]\n    Libuv -- Kernel Async API --> OS[OS Kernel e.g., epoll/IOCP]\n    Libuv -- CPU/File Task --> ThreadPool[Libuv Thread Pool default: 4 threads]\n    OS -- Task Complete --> EventQueue[Event/Callback Queue]\n    ThreadPool -- Task Complete --> EventQueue\n    EventQueue -- Loop Polls and Pushes when stack is empty --> V8\n```",
+    "tags": ["Node.js Basics", "Architecture"]
+  },
+  {
+    "id": 2,
+    "title": "Explain the phases of the Node.js Event Loop.",
+    "body": "The Event Loop in libuv runs continuously through several phases, executing queues of FIFO callbacks in each iteration:\n\n1. **Timers**: Handles callbacks from `setTimeout()` and `setInterval()`.\n2. **Pending Callbacks**: Executes I/O callbacks deferred from the previous cycle.\n3. **Idle, Prepare**: Used internally for housekeeping.\n4. **Poll**: Retrieves new I/O events. If the queue is empty, the loop blocks here to wait for new events.\n5. **Check**: Executes callbacks from `setImmediate()`.\n6. **Close Callbacks**: Handles connection close events like `socket.on('close')`.\n\n*Note:* The **Microtask Queue** (containing `process.nextTick()` and Promise callbacks) is checked and completely drained between *every* phase of the Event Loop.\n\n```mermaid\ngraph TD\n    Start([Start Event Loop Iteration]) --> Timers[1. Timers Phase setTimeout/setInterval]\n    Timers --> Micro1[Drain Microtask Queue nextTick -> Promises]\n    Micro1 --> Pending[2. Pending Callbacks Phase System I/O]\n    Pending --> Micro2[Drain Microtask Queue nextTick -> Promises]\n    Micro2 --> Poll[3. Poll Phase Retrieve new I/O Callbacks]\n    Poll --> Micro3[Drain Microtask Queue nextTick -> Promises]\n    Micro3 --> Check[4. Check Phase setImmediate Callbacks]\n    Check --> Micro4[Drain Microtask Queue nextTick -> Promises]\n    Micro4 --> Close[5. Close Callbacks Phase socket.on close]\n    Close --> Micro5[Drain Microtask Queue nextTick -> Promises]\n    Micro5 --> CheckEnd{Any active handles/requests?}\n    CheckEnd -- Yes --> Start\n    CheckEnd -- No --> Exit([Exit Process])\n```",
+    "tags": ["Event Loop"]
+  },
+  {
+    "id": 3,
+    "title": "What is the difference between process.nextTick() and setImmediate()?",
+    "body": "* **`process.nextTick()`**: Pushes the callback to the **Microtask Queue**. It executes *immediately* after the currently executing operation finishes, before the Event Loop transitions to the next phase. If called recursively, it will block the Event Loop from entering further phases (causing I/O starvation).\n* **`setImmediate()`**: Schedules the callback to execute in the **Check Phase** of the Event Loop. It yields control back to the Event Loop, allowing other I/O operations to process first.\n\n```mermaid\ngraph LR\n    subgraph Synchronous Call Stack\n        Task[Current JS Code]\n    end\n    subgraph Microtask Queues processed next\n        NextTickQueue[process.nextTick Queue] --> PromiseQueue[Promise Queue]\n    end\n    subgraph Macrotask Event Loop Phases\n        TimersPhase[Timer Phase setTimeout] --> PollPhase[Poll Phase I/O Callbacks] --> CheckPhase[Check Phase setImmediate]\n    end\n    \n    Task -- registers --> NextTickQueue\n    Task -- registers --> PromiseQueue\n    Task -- registers --> CheckPhase\n    \n    NextTickQueue -.-> PromiseQueue\n    PromiseQueue -.-> TimersPhase\n```",
+    "tags": ["Event Loop", "Asynchronous"]
+  },
+  {
+    "id": 4,
+    "title": "Compare Worker Threads, Child Processes, and Clustering.",
+    "body": "Since Node.js is single-threaded, running intensive CPU tasks will block the Event Loop. Scaling approaches:\n\n1. **Clustering**: Spawns multiple OS processes running the exact same Node app. Port 8080 is shared, and requests are load-balanced (usually round-robin) across workers. Memory is isolated.\n2. **Child Processes**: Spawns a separate process executing a script/binary command. Communicates via IPC (Inter-Process Communication). Useful for invoking non-JS binaries.\n3. **Worker Threads**: Runs JS code on separate threads *within the same process*. Can share memory spaces via `SharedArrayBuffer` to avoid data copy overhead.\n\n```mermaid\ngraph TD\n    subgraph Clustering\n        MasterProcess[Master Process Port 8080]\n        MasterProcess -- Load Balancer --> ChildProcess1[Worker Process 1 Memory: Isolated]\n        MasterProcess -- Load Balancer --> ChildProcess2[Worker Process 2 Memory: Isolated]\n    end\n\n    subgraph Worker Threads\n        SingleProcess[Node Process PID: 1234]\n        SingleProcess --> MainThread[Main Thread Event Loop]\n        SingleProcess --> SharedMem[(Shared Array Buffer)]\n        SingleProcess --> Worker1[Worker Thread 1 V8 Sandbox]\n        SingleProcess --> Worker2[Worker Thread 2 V8 Sandbox]\n        Worker1 <--> SharedMem\n        Worker2 <--> SharedMem\n    end\n```",
+    "tags": ["Multi-processing", "Scaling"]
+  },
+  {
+    "id": 5,
+    "title": "Explain Streams and how Backpressure is handled.",
+    "body": "Streams read/write data in chunks sequentially instead of buffering everything in RAM. Backpressure is the state where a Writable stream's internal write buffer fills up because the producer (Readable) is faster than the consumer (Writable).\n\nHandling Backpressure:\n1. When the Writable buffer is full, `write(chunk)` returns `false`.\n2. The Readable stream pauses (`stream.pause()`).\n3. The Writable stream drains its buffer and fires the `drain` event.\n4. The Readable stream resumes (`stream.resume()`).\n\n```mermaid\ngraph LR\n    Source[Readable Stream Source] -- 1. Pushes data chunks --> Buffer[Writable Buffer highWaterMark reached]\n    Buffer -- 2. write returns false --> Pause[Pause Readable Stream]\n    Buffer -- 3. Flushes data to disk/socket --> Empty[Buffer Drained]\n    Empty -- 4. Fires drain event --> Resume[Resume Readable Stream]\n```",
+    "tags": ["Streams", "Performance"]
+  },
+  {
+    "id": 6,
+    "title": "Describe the Request-Response Lifecycle in Express.js.",
+    "body": "When an HTTP request reaches an Express server:\n1. Node's HTTP module wraps the socket into Request (`req`) and Response (`res`) objects.\n2. Request flows through **Global Middlewares** (e.g. loggers, body parsers) in order of registration.\n3. Express matches the path and method to the configured **Router**.\n4. Request passes through **Route-specific Middlewares** (e.g., auth guards).\n5. **Route Controller** handler runs business logic and builds the response.\n6. Response is sent with `res.json()` or `res.send()`, closing the connection.\n\n```mermaid\ngraph LR\n    Request[HTTP Request] --> GlobalMW[Global Middlewares e.g., Helmet, CORS, BodyParser]\n    GlobalMW --> Router[Express Router Match path & method]\n    Router -- Match found --> RouteMW[Route-specific Middlewares auth checks]\n    RouteMW --> Handler[Route Controller Handler]\n    Handler -- res.json / res.send --> Response[HTTP Response sent to Client]\n    Router -- No Match --> Error404[404 Route handler]\n    Error404 --> ErrorMW[Error Handling Middleware]\n```",
+    "tags": ["Express.js Basics", "Routing"]
+  },
+  {
+    "id": 7,
+    "title": "How does Express middleware work? Explain the Onion Model.",
+    "body": "Middlewares are functions with access to `req`, `res`, and `next()`. They execute sequentially by calling `next()`. If a middleware doesn't call `next()` or send a response, the request hangs.\n\nThe **Onion Model** describes how middleware wraps execution:\n1. Request flows down through the middlewares executing logic *before* `next()` is called.\n2. It reaches the router controller.\n3. After the controller executes, code execution winds back up through the middlewares *after* their `next()` invocations in reverse stack order.\n\n```mermaid\ngraph TD\n    subgraph Request Journey\n        Req[Request Received] --> MW1_Start[1. MW 1 Code before next]\n        MW1_Start --> MW2_Start[2. MW 2 Code before next]\n        MW2_Start --> Controller[3. Route Controller Logic]\n    end\n    subgraph Response Journey\n        Controller --> MW2_End[4. MW 2 Code after next]\n        MW2_End --> MW1_End[5. MW 1 Code after next]\n        MW1_End --> Res[Response Transmitted]\n    end\n```",
+    "tags": ["Express.js Basics", "Middleware"]
+  },
+  {
+    "id": 8,
+    "title": "How do you implement centralized error handling in Express?",
+    "body": "Centralized error handling is created by defining an error-handling middleware function with **exactly 4 arguments**: `(err, req, res, next)`.\n\nWhenever sync code throws an error, or async code triggers `next(err)`:\n1. Express stops executing the regular routing middleware stack.\n2. It traverses down to find the registered error handling middleware.\n3. The error handler logs the error, formats a clean JSON payload, and responds to the client.\n\n```mermaid\ngraph TD\n    Router[Controller Handler] -- 1. Async Catch Block next err --> ErrorRouter[Passes to next err]\n    Router -- 2. Sync Error thrown --> CatchAll[Express Engine Catches]\n    ErrorRouter --> ErrorMW[Centralized Error Middleware err, req, res, next]\n    CatchAll --> ErrorMW\n    ErrorMW -- 3. Format Error Stack/Message --> Client[Send styled 500 JSON Response]\n```",
+    "tags": ["Express.js Basics", "Error Handling"]
+  },
+  {
+    "id": 9,
+    "title": "Explain CORS and Preflight Requests.",
+    "body": "CORS (Cross-Origin Resource Sharing) is a browser safety measure preventing pages from reading data from other domains.\n\nWhen making 'non-simple' requests (e.g. using `Content-Type: application/json` or `PUT`/`DELETE` methods):\n1. The browser first sends a preflight `OPTIONS` request.\n2. The server responds with approved origins, headers, and methods.\n3. If origin A is allowed, the browser proceeds to issue the actual HTTP request.\n\n```mermaid\nsequenceDiagram\n    participant Browser as Browser (Origin A)\n    participant Server as Express Server (Origin B)\n\n    Note over Browser, Server: Triggering a PUT request (Preflight Required)\n    Browser->>Server: 1. OPTIONS /api/data (Preflight)\n    Note over Server: CORS middleware intercepts OPTIONS,<br/>validates Origin A is allowed\n    Server-->>Browser: 2. 204 No Content (Access-Control-Allow-Origin: Origin A)\n    \n    Browser->>Server: 3. PUT /api/data (Actual Request)\n    Note over Server: Executes Controller logic\n    Server-->>Browser: 4. 200 OK (Response Data)\n```",
+    "tags": ["Express.js Basics", "Security"]
+  },
+  {
+    "id": 10,
+    "title": "Contrast MongoDB's Document model with Relational SQL.",
+    "body": "* **Relational SQL**: Stores data in structured tables with foreign keys. Relies on `JOIN` tables to assemble composite objects. Changes require schema migrations.\n* **MongoDB Document Model**: Stores data as **BSON documents** (Binary JSON) in collections. Enables nested lists and subdocuments. Relational data is co-located inside the same document, eliminating multi-table joins and speeding up reads.\n\n```mermaid\ngraph TD\n    subgraph Relational SQL joins\n        UserTable[Users Table: id, name, email]\n        OrdersTable[Orders Table: id, user_id, total]\n        UserTable -- Primary to Foreign Key --> OrdersTable\n        Query[SQL: SELECT * FROM Users JOIN Orders]\n    end\n    subgraph MongoDB Document Co-location\n        MongoColl[Users Collection]\n        Doc[\"Document: {<br>&nbsp;&nbsp;_id: 1,<br>&nbsp;&nbsp;name: 'Alice',<br>&nbsp;&nbsp;orders: [<br>&nbsp;&nbsp;&nbsp;&nbsp;{ id: 101, total: 50 },<br>&nbsp;&nbsp;&nbsp;&nbsp;{ id: 102, total: 100 }<br>&nbsp;&nbsp;]<br>}\"]\n        MongoColl --> Doc\n    end\n```",
+    "tags": ["MongoDB Basics", "NoSQL"]
+  },
+  {
+    "id": 11,
+    "title": "How does Indexing work in MongoDB?",
+    "body": "By default, querying a field requires a **COLLSCAN** (Collection Scan), reading all documents ($O(N)$). Creating an index (e.g. `createIndex({ email: 1 })`) builds a **B-Tree** sorted pointer structure.\n\nQueries can then perform an **IXSCAN** (Index Scan), traversing the tree in $O(\\log N)$ time, and jumping directly to the document's physical location on disk.\n\n```mermaid\ngraph TD\n    Query[Query: Find User where email = alice@abc.com] --> SearchType{Is Email Indexed?}\n    SearchType -- No Index --> COLLSCAN[COLLSCAN: Linear scan of all documents on disk]\n    SearchType -- Has Index --> IXSCAN[IXSCAN: Traverse B-Tree index]\n    IXSCAN --> FindNode[Find leaf node containing email]\n    FindNode --> Pointer[Retrieve Record ID / Disk pointer]\n    Pointer --> FetchDoc[Fetch document from disk storage]\n```",
+    "tags": ["MongoDB Basics", "Indexes"]
+  },
+  {
+    "id": 12,
+    "title": "When should you Normalise vs Denormalise in MongoDB?",
+    "body": "* **Denormalization (Embedding)**: Subdocuments are stored inside parent documents.\n  * *Best for*: One-to-Few relationships, data read together, or static data (e.g. addresses list).\n  * *Pros*: Rapid single-query reads.\n  * *Cons*: 16MB document size limit, data duplication updates.\n* **Normalization (Referencing)**: Storing `_id` references of separate documents.\n  * *Best for*: One-to-Many / Many-to-Many relationships, frequently updating details, or boundless child arrays (e.g. comments log).\n  * *Pros*: No duplicate entries, compact document size.\n  * *Cons*: Requires multiple queries or heavy `$lookup` aggregation joins.\n\n```mermaid\ngraph TD\n    subgraph Embedding Denormalized\n        Parent[User Document]\n        Parent --> Addr1[Embedded Address 1]\n        Parent --> Addr2[Embedded Address 2]\n    end\n    subgraph Referencing Normalized\n        UserDoc[User Document]\n        OrderDoc1[Order Document 1]\n        OrderDoc2[Order Document 2]\n        OrderDoc1 -- holds ref user_id --> UserDoc\n        OrderDoc2 -- holds ref user_id --> UserDoc\n    end\n```",
+    "tags": ["MongoDB Basics", "Schema Design"]
+  },
+  {
+    "id": 13,
+    "title": "How does the MongoDB Aggregation Pipeline work?",
+    "body": "The aggregation pipeline is a data-processing framework where document streams flow through serial transformational stages. Each stage outputs a document array that serves as input for the next stage.\n\nCommon stages:\n* `$match`: Filter matches (SQL `WHERE`)\n* `$group`: Accumulate results (SQL `GROUP BY`)\n* `$project`: Reshape keys (SQL `SELECT`)\n* `$lookup`: Join other collection (SQL `LEFT JOIN`)\n\n```mermaid\ngraph LR\n    Input[Raw User Collection] --> Match[\"Stage 1: $match (status: 'active')\"]\n    Match --> Group[\"Stage 2: $group (by: 'country', sum: '$spend')\"]\n    Group --> Project[\"Stage 3: $project (hide '_id', show 'totalSpend')\"]\n    Project --> Sort[\"Stage 4: $sort (totalSpend: -1)\"]\n    Sort --> Output[Final Aggregated Report]\n```",
+    "tags": ["MongoDB Basics", "Aggregation"]
+  },
+  {
+    "id": 14,
+    "title": "Explain Replica Sets and Sharding in MongoDB scaling.",
+    "body": "MongoDB handles horizontal scaling and failover via:\n\n1. **Replica Sets (High Availability)**: Multiple servers replicate the same database. Write operations flow to the **Primary** node. **Secondaries** replicate the oplog. If Primary goes offline, an automated Election picks a replacement secondary.\n2. **Sharding (Horizontal Partitioning)**: Distributes datasets across cluster machines based on a Shard Key. The **Mongos Router** parses query coordinates, routing commands to shards containing the targeted range.\n\n```mermaid\ngraph TD\n    subgraph Replica Set Setup\n        Primary[Primary Node Write/Read] -- Replicates oplog --> Secondary1[Secondary Node Read-only]\n        Primary -- Replicates oplog --> Secondary2[Secondary Node Read-only]\n        Secondary1 -. Election heartbeat .-> Primary\n        Secondary2 -. Election heartbeat .-> Primary\n    end\n\n    subgraph Sharded Cluster Setup\n        Client[Client Application] --> Mongos[Mongos Query Router]\n        ConfigDb[(Config Servers metadata)] <--> Mongos\n        Mongos --> ShardA[Shard A: range A-M]\n        Mongos --> ShardB[Shard B: range N-Z]\n    end\n```",
+    "tags": ["MongoDB Basics", "Scaling"]
+  }
+]

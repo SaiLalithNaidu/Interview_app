@@ -40,6 +40,11 @@ function renderMarkdown(text) {
     return `<img src="${cleanSrc}" alt="${alt}" class="markdown-img" style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin: 16px 0; display: block;" />`;
   });
 
+  // Match Mermaid diagram code blocks
+  html = html.replace(/^[ \t]*```mermaid\r?\n([\s\S]*?)\r?\n[ \t]*```/gm, (match, code) => {
+    return `<div class="mermaid">${code}</div>`;
+  });
+
   // Match fenced code blocks
   html = html.replace(/^[ \t]*```(?:javascript|js)?\r?\n([\s\S]*?)\r?\n[ \t]*```/gm, (match, code) => {
     const lines = code.split('\n');
@@ -186,6 +191,21 @@ function Flashcards({ questions, topic }) {
   useEffect(() => {
     localStorage.setItem(prefix + 'flashcards_mastered', JSON.stringify(masteredIds));
   }, [masteredIds, prefix]);
+
+  // Trigger Mermaid diagram rendering
+  useEffect(() => {
+    if (window.mermaid) {
+      setTimeout(() => {
+        try {
+          window.mermaid.run({
+            nodes: document.querySelectorAll('.mermaid')
+          });
+        } catch (e) {
+          console.error('Mermaid render error:', e);
+        }
+      }, 50);
+    }
+  }, [currentIndex, flipped, selectedTag, questions]);
 
   // Extract all categories / tags from active questions database
   const allTags = questions.reduce((acc, q) => {
