@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Bookmark, CheckCircle, FileText, ArrowLeft, Copy, ZoomIn, ZoomOut, Maximize2, Image, ChevronLeft, ChevronRight, AlertTriangle, RefreshCw } from 'lucide-react';
 
+// Helper to fetch slide images. In production, fetches from raw GitHub CDN (via jsDelivr) to keep the Netlify build bundle extremely small.
+const getImagePath = (pageNum) => {
+  const isProd = import.meta.env.PROD;
+  if (isProd) {
+    return `https://cdn.jsdelivr.net/gh/SaiLalithNaidu/Interview_app@main/quiz-app/public/react_images/page_${pageNum}.png`;
+  }
+  return `/react_images/page_${pageNum}.png`;
+};
+
 // Custom token-based JavaScript syntax highlighter
 function highlightJs(code) {
   const regex = /(\/\*[\s\S]*?\*\/|\/\/.*|["'`][\s\S]*?["'`])/g;
@@ -578,7 +587,7 @@ function ReactBookView() {
                     {/* Image Render */}
                     <div className="slide-image-wrapper">
                       <img 
-                        src={`/react_images/page_${activeQuestion.pages[activePageIndex]}.png`}
+                        src={getImagePath(activeQuestion.pages[activePageIndex])}
                         alt={`Question ${activeQuestion.qNum} Page ${activeQuestion.pages[activePageIndex]}`}
                         className="slide-img"
                         style={{ transform: `scale(${zoomScale})` }}
@@ -702,7 +711,7 @@ function ReactBookView() {
           </div>
           <div className="slide-fullscreen-body">
             <img 
-              src={`/react_images/page_${activeQuestion.pages[activePageIndex]}.png`}
+              src={getImagePath(activeQuestion.pages[activePageIndex])}
               alt={`Fullscreen Page ${activeQuestion.pages[activePageIndex]}`}
               className="slide-fullscreen-img"
               onClick={() => setIsFullscreen(false)}

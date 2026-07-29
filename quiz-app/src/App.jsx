@@ -10,7 +10,10 @@ import {
   FileText,
   Sun,
   Moon,
-  Menu
+  Menu,
+  Maximize,
+  Minimize,
+  X
 } from 'lucide-react';
 
 // Import subcomponents
@@ -32,6 +35,10 @@ function App() {
   // Selected topic: 'javascript' | 'react' | 'backend'
   const [topic, setTopic] = useState(() => localStorage.getItem('active_topic') || 'javascript');
 
+  // UI Full Screen & Mobile Menu State
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   // Data States
   const [jsQuestions, setJsQuestions] = useState([]);
   const [jsExercises, setJsExercises] = useState([]);
@@ -48,6 +55,29 @@ function App() {
   const [quizProgress, setQuizProgress] = useState({});
   const [customQuestions, setCustomQuestions] = useState([]);
   const [mockHistory, setMockHistory] = useState([]);
+
+  // Sync fullscreen state with document native listener
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
+
+  const toggleFullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.error(`Error attempting to enable fullscreen mode: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  };
 
   // Load static data files for all subjects
   useEffect(() => {
@@ -222,9 +252,9 @@ function App() {
 
   return (
     <div className="app-container">
-      {/* Desktop Sidebar */}
-      <aside className="sidebar">
-        <div className="logo-container">
+      {/* Sleek Top Navbar */}
+      <header className="top-navbar">
+        <div className="top-nav-brand">
           <div className="logo-icon" style={{
             background: topic === 'javascript'
               ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))'
@@ -232,108 +262,132 @@ function App() {
               ? 'linear-gradient(135deg, var(--secondary), var(--secondary-glow))'
               : 'linear-gradient(135deg, hsl(330, 85%, 60%), rgba(219, 39, 119, 0.4))'
           }}>{logoIcon}</div>
-          <span className="logo-text">{logoText}</span>
-        </div>
+          <div className="brand-titles">
+            <span className="logo-text">{logoText}</span>
+            <span className="brand-subtitle">Interview Kit</span>
+          </div>
 
-        {/* Subject Topic Selector */}
-        <div className="topic-selector-container">
-          <span className="topic-label">Subject Syllabus</span>
-          <div className="topic-buttons" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4px' }}>
+          {/* Subject Syllabus Pills */}
+          <div className="topic-selector-pills">
             <button
-              className={`topic-btn ${topic === 'javascript' ? 'active' : ''}`}
+              className={`topic-pill ${topic === 'javascript' ? 'active' : ''}`}
               onClick={() => setTopic('javascript')}
-              style={{ padding: '6px 2px', fontSize: '0.75rem', textAlign: 'center' }}
             >
               JS Core
             </button>
             <button
-              className={`topic-btn ${topic === 'react' ? 'active' : ''}`}
+              className={`topic-pill ${topic === 'react' ? 'active' : ''}`}
               onClick={() => setTopic('react')}
-              style={{ padding: '6px 2px', fontSize: '0.75rem', textAlign: 'center' }}
             >
               ReactJS
             </button>
             <button
-              className={`topic-btn ${topic === 'backend' ? 'active' : ''}`}
+              className={`topic-pill ${topic === 'backend' ? 'active' : ''}`}
               onClick={() => setTopic('backend')}
-              style={{ padding: '6px 2px', fontSize: '0.75rem', textAlign: 'center' }}
             >
               Backend
             </button>
           </div>
         </div>
 
-        <nav className="nav-links">
+        {/* Desktop Navigation Tab Bar */}
+        <nav className="top-nav-links">
           {navTabs.map(tab => {
             const Icon = tab.icon;
             return (
               <button
                 key={tab.id}
-                className={`nav-button ${activeTab === tab.id ? 'active' : ''}`}
-                onClick={() => setActiveTab(tab.id)}
+                className={`top-nav-btn ${activeTab === tab.id ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setIsMobileMenuOpen(false);
+                }}
               >
-                <Icon size={18} />
-                {tab.label}
+                <Icon size={16} />
+                <span>{tab.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="sidebar-footer">
-          <button className="theme-toggle-btn" onClick={toggleTheme}>
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            Toggle Theme
-          </button>
-        </div>
-      </aside>
-
-      {/* Mobile Sticky Header */}
-      <header className="mobile-header">
-        <div className="logo-container">
-          <div className="logo-icon" style={{
-            background: topic === 'javascript'
-              ? 'linear-gradient(135deg, var(--primary), var(--primary-glow))'
-              : topic === 'backend'
-              ? 'linear-gradient(135deg, var(--secondary), var(--secondary-glow))'
-              : 'linear-gradient(135deg, hsl(330, 85%, 60%), rgba(219, 39, 119, 0.4))',
-            width: '32px', height: '32px', borderRadius: '8px', fontSize: '1rem'
-          }}>{logoIcon}</div>
-          <span className="logo-text" style={{ fontSize: '1.1rem' }}>{logoText}</span>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <select
-            className="form-control"
-            style={{ padding: '6px 12px', fontSize: '0.8rem', width: '100px', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border)', color: 'var(--text-primary)' }}
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
+        {/* Action Controls */}
+        <div className="top-nav-actions">
+          <button
+            className={`top-action-btn ${isFullscreen ? 'active-fullscreen' : ''}`}
+            onClick={toggleFullScreen}
+            title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen Mode"}
+            aria-label="Toggle Fullscreen Mode"
           >
-            <option value="javascript">JS Core</option>
-            <option value="react">ReactJS</option>
-            <option value="backend">Backend</option>
-          </select>
-          <button className="theme-toggle-btn" style={{ padding: '8px' }} onClick={toggleTheme}>
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            {isFullscreen ? <Minimize size={17} /> : <Maximize size={17} />}
+            <span className="action-btn-text">{isFullscreen ? "Exit Fullscreen" : "Full Screen"}</span>
+          </button>
+
+          <button
+            className="top-action-btn icon-only"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? "Switch to Light Theme" : "Switch to Dark Theme"}
+            aria-label="Toggle Theme"
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle Navigation Menu"
+          >
+            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="mobile-nav">
-        {navTabs.map(tab => {
-          const Icon = tab.icon;
-          return (
-            <button
-              key={tab.id}
-              className={`mobile-nav-btn ${activeTab === tab.id ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              <Icon size={20} />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
-      </nav>
+      {/* Mobile Drawer Overlay */}
+      {isMobileMenuOpen && (
+        <div className="mobile-drawer">
+          <div className="mobile-topic-selector">
+            <span className="topic-label">Subject Syllabus:</span>
+            <div className="mobile-topic-btns">
+              <button
+                className={`topic-pill ${topic === 'javascript' ? 'active' : ''}`}
+                onClick={() => setTopic('javascript')}
+              >
+                JS Core
+              </button>
+              <button
+                className={`topic-pill ${topic === 'react' ? 'active' : ''}`}
+                onClick={() => setTopic('react')}
+              >
+                ReactJS
+              </button>
+              <button
+                className={`topic-pill ${topic === 'backend' ? 'active' : ''}`}
+                onClick={() => setTopic('backend')}
+              >
+                Backend
+              </button>
+            </div>
+          </div>
+
+          <div className="mobile-drawer-links">
+            {navTabs.map(tab => {
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  className={`mobile-drawer-btn ${activeTab === tab.id ? 'active' : ''}`}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    setIsMobileMenuOpen(false);
+                  }}
+                >
+                  <Icon size={18} />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Main Content Body */}
       <main className="main-content">
