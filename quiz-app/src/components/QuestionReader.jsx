@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Bookmark, CheckCircle, FileText, ArrowLeft, Copy } from 'lucide-react';
+import { Search, Bookmark, CheckCircle, FileText, ArrowLeft, Copy, X } from 'lucide-react';
 
 // Custom token-based JavaScript syntax highlighter
 function highlightJs(code) {
@@ -319,7 +319,7 @@ function QuestionReader({
       {/* Left Pane: Question List, Search, Tags */}
       <div className="pane-sidebar">
         <div className="search-container">
-          <Search className="search-icon" size={18} />
+          <Search className="search-icon" size={15} />
           <input 
             type="text" 
             placeholder="Search questions..." 
@@ -327,6 +327,16 @@ function QuestionReader({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
+          {searchTerm && (
+            <button 
+              className="search-clear-btn" 
+              onClick={() => setSearchTerm('')}
+              title="Clear search"
+              aria-label="Clear search"
+            >
+              <X size={14} />
+            </button>
+          )}
         </div>
 
         <div className="filters-row">

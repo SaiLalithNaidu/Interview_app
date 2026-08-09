@@ -136,13 +136,13 @@ async function compressFile(source, destination) {
   };
 
   return (
-    <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '24px', paddingBottom: '40px' }}>
+    <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '14px', paddingBottom: '16px' }}>
       {/* Title Header */}
       <div>
-        <h1 style={{ fontSize: '1.8rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <h1 style={{ fontSize: '1.5rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
           Visual Cheat Sheets & Playgrounds
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '2px' }}>
           Interactive visual references and layout sandboxes to master CSS and frontend patterns.
         </p>
       </div>

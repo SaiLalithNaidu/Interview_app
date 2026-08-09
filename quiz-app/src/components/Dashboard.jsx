@@ -91,7 +91,7 @@ function Dashboard({
     : 'Master Node.js, Express, and MongoDB architectures to build robust production scale apps.';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {/* Welcome Banner */}
       <div className="welcome-banner" style={{
         background: topic === 'javascript'
@@ -156,7 +156,7 @@ function Dashboard({
       <div style={{
         display: 'grid',
         gridTemplateColumns: '1fr 2fr',
-        gap: '32px',
+        gap: '14px',
         flexWrap: 'wrap'
       }} className="responsive-grid-dashboard">
         
