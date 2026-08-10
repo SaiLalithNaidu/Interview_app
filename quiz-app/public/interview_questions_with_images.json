@@ -1,0 +1,1012 @@
+[
+  {
+    "id": 1,
+    "chapter": "Chapter 1: React-Basics - I",
+    "qNum": "Q1",
+    "title": "What is React ? What is the Role of React in software development?",
+    "fullLine": "Q1: What is React ? What is the Role of React in software development?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM.jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM.jpeg)\n\n*Reference image for Q1: What is React ? What is the Role of React in software development?*"
+  },
+  {
+    "id": 2,
+    "chapter": "Chapter 1: React-Basics - I",
+    "qNum": "Q3",
+    "title": "What is DOM ? What is the difference between HTML and DOM ?",
+    "fullLine": "Q3: What is DOM ? What is the difference between HTML and DOM ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (4).jpeg)\n\n*Reference image for Q3: What is DOM ? What is the difference between HTML and DOM ?*"
+  },
+  {
+    "id": 3,
+    "chapter": "Chapter 2: React-Basics - II",
+    "qNum": "Q8",
+    "title": "How React provides Reusability and Composition ?",
+    "fullLine": "Q8: How React provides Reusability and Composition ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (2).jpeg)\n\n*Reference image for Q8: How React provides Reusability and Composition ?*"
+  },
+  {
+    "id": 4,
+    "chapter": "Chapter 3: Project Files & Folders",
+    "qNum": "Q2",
+    "title": "What is the role of public folder in React?",
+    "fullLine": "Q2: What is the role of public folder in React?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (3).jpeg)\n\n*Reference image for Q2: What is the role of public folder in React?*"
+  },
+  {
+    "id": 5,
+    "chapter": "Chapter 3: Project Files & Folders",
+    "qNum": "Q5",
+    "title": "What is the role of index.js file and ReactDOM in React?",
+    "fullLine": "Q5: What is the role of index.js file and ReactDOM in React?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (4).jpeg)\n\n*Reference image for Q5: What is the role of index.js file and ReactDOM in React?*"
+  },
+  {
+    "id": 6,
+    "chapter": "Chapter 3: Project Files & Folders",
+    "qNum": "Q6",
+    "title": "What is the role of App.js file in React?",
+    "fullLine": "Q6: What is the role of App.js file in React?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (5).jpeg)\n\n*Reference image for Q6: What is the role of App.js file in React?*"
+  },
+  {
+    "id": 7,
+    "chapter": "Chapter 3: Project Files & Folders",
+    "qNum": "Q8",
+    "title": "Can we have a function without a return inside App.js?",
+    "fullLine": "Q8: Can we have a function without a return inside App.js?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (6).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (6).jpeg)\n\n*Reference image for Q8: Can we have a function without a return inside App.js?*"
+  },
+  {
+    "id": 8,
+    "chapter": "Chapter 4: JSX",
+    "qNum": "Q1",
+    "title": "What is the role of JSX in React? (3 points)",
+    "fullLine": "Q1: What is the role of JSX in React? (3 points)",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (5).jpeg)\n\n*Reference image for Q1: What is the role of JSX in React? (3 points)*"
+  },
+  {
+    "id": 9,
+    "chapter": "Chapter 4: JSX",
+    "qNum": "Q2",
+    "title": "What are the 5 Advantages of JSX?",
+    "fullLine": "Q2: What are the 5 Advantages of JSX?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (7).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (7).jpeg)\n\n*Reference image for Q2: What are the 5 Advantages of JSX?*"
+  },
+  {
+    "id": 10,
+    "chapter": "Chapter 4: JSX",
+    "qNum": "Q9",
+    "title": "What is Transpiler ? What is the difference between Compiler & Transpiler ?",
+    "fullLine": "Q9: What is Transpiler ? What is the difference between Compiler & Transpiler ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (8).jpeg)\n\n*Reference image for Q9: What is Transpiler ? What is the difference between Compiler & Transpiler ?*"
+  },
+  {
+    "id": 11,
+    "chapter": "Chapter 5: Components (Functional/Class)",
+    "qNum": "Q1",
+    "title": "What are React Components ? What are the main elements of it?",
+    "fullLine": "Q1: What are React Components ? What are the main elements of it?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (9).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (9).jpeg)\n\n*Reference image for Q1: What are React Components ? What are the main elements of it?*"
+  },
+  {
+    "id": 12,
+    "chapter": "Chapter 5: Components (Functional/Class)",
+    "qNum": "Q5",
+    "title": "Why to Avoid Prop Drilling? In how many ways can avoid Prop Drilling?",
+    "fullLine": "Q5: Why to Avoid Prop Drilling? In how many ways can avoid Prop Drilling?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (10).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (10).jpeg)\n\n*Reference image for Q5: Why to Avoid Prop Drilling? In how many ways can avoid Prop Drilling?*"
+  },
+  {
+    "id": 13,
+    "chapter": "Chapter 5: Components (Functional/Class)",
+    "qNum": "Q7",
+    "title": "How to pass data between class components in React?",
+    "fullLine": "Q7: How to pass data between class components in React?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (11).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (11).jpeg)\n\n*Reference image for Q7: How to pass data between class components in React?*"
+  },
+  {
+    "id": 14,
+    "chapter": "Chapter 5: Components (Functional/Class)",
+    "qNum": "Q9",
+    "title": "What are the 5 differences btw Functional components & Class components ?",
+    "fullLine": "Q9: What are the 5 differences btw Functional components & Class components ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg)\n\n*Reference image for Q9: What are the 5 differences btw Functional components & Class components ?*"
+  },
+  {
+    "id": 15,
+    "chapter": "Chapter 6: Routing",
+    "qNum": "Q2",
+    "title": "How to Implement Routing in React?",
+    "fullLine": "Q2: How to Implement Routing in React?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (13).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (13).jpeg)\n\n*Reference image for Q2: How to Implement Routing in React?*"
+  },
+  {
+    "id": 16,
+    "chapter": "Chapter 6: Routing",
+    "qNum": "Q3",
+    "title": "What are the roles of <Routes> & <Route> component in React Routing?",
+    "fullLine": "Q3: What are the roles of <Routes> & <Route> component in React Routing?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (14).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (14).jpeg)\n\n*Reference image for Q3: What are the roles of <Routes> & <Route> component in React Routing?*"
+  },
+  {
+    "id": 17,
+    "chapter": "Chapter 6: Routing",
+    "qNum": "Q5",
+    "title": "What is the role of Switch Component in React Routing?",
+    "fullLine": "Q5: What is the role of Switch Component in React Routing?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (15).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (15).jpeg)\n\n*Reference image for Q5: What is the role of Switch Component in React Routing?*"
+  },
+  {
+    "id": 18,
+    "chapter": "Chapter 7: useState / useEffect",
+    "qNum": "Q2",
+    "title": "What are State, Stateless, Stateful and State Management terms?",
+    "fullLine": "Q2: What are State, Stateless, Stateful and State Management terms?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (16).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (16).jpeg)\n\n*Reference image for Q2: What are State, Stateless, Stateful and State Management terms?*"
+  },
+  {
+    "id": 19,
+    "chapter": "Chapter 7: useState / useEffect",
+    "qNum": "Q3",
+    "title": "What is the role of useState() hook and how it works?",
+    "fullLine": "Q3: What is the role of useState() hook and how it works?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (17).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (17).jpeg)\n\n*Reference image for Q3: What is the role of useState() hook and how it works?*"
+  },
+  {
+    "id": 20,
+    "chapter": "Chapter 7: useState / useEffect",
+    "qNum": "Q4",
+    "title": "What is the role of useEffect(). How it works and what is its use ?",
+    "fullLine": "Q4: What is the role of useEffect(). How it works and what is its use ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (18).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (18).jpeg)\n\n*Reference image for Q4: What is the role of useEffect(). How it works and what is its use ?*"
+  },
+  {
+    "id": 21,
+    "chapter": "Chapter 7: useState / useEffect",
+    "qNum": "Q6",
+    "title": "What is the meaning of the empty array [] in useEffect()?",
+    "fullLine": "Q6: What is the meaning of the empty array [] in useEffect()?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (19).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (19).jpeg)\n\n*Reference image for Q6: What is the meaning of the empty array [] in useEffect()?*"
+  },
+  {
+    "id": 22,
+    "chapter": "Chapter 8: useContext / useReducer",
+    "qNum": "Q2",
+    "title": "What is createContext() method? What are Provider & Consumer properties?",
+    "fullLine": "Q2: What is createContext() method? What are Provider & Consumer properties?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (20).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (20).jpeg)\n\n*Reference image for Q2: What is createContext() method? What are Provider & Consumer properties?*"
+  },
+  {
+    "id": 23,
+    "chapter": "Chapter 8: useContext / useReducer",
+    "qNum": "Q4",
+    "title": "What are the similarities between useState() and useReducer() hook?",
+    "fullLine": "Q4: What are the similarities between useState() and useReducer() hook?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (21).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (21).jpeg)\n\n*Reference image for Q4: What are the similarities between useState() and useReducer() hook?*"
+  },
+  {
+    "id": 24,
+    "chapter": "Chapter 9: useCallback / useMemo / useRef / useLayoutEffect",
+    "qNum": "Q2",
+    "title": "What parameters does the useCallback hook accept & what does it return?",
+    "fullLine": "Q2: What parameters does the useCallback hook accept & what does it return?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (22).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (22).jpeg)\n\n*Reference image for Q2: What parameters does the useCallback hook accept & what does it return?*"
+  },
+  {
+    "id": 25,
+    "chapter": "Chapter 9: useCallback / useMemo / useRef / useLayoutEffect",
+    "qNum": "Q3",
+    "title": "What is the role of useMemo() Hook?",
+    "fullLine": "Q3: What is the role of useMemo() Hook?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM.jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM.jpeg)\n\n*Reference image for Q3: What is the role of useMemo() Hook?*"
+  },
+  {
+    "id": 26,
+    "chapter": "Chapter 9: useCallback / useMemo / useRef / useLayoutEffect",
+    "qNum": "Q4",
+    "title": "What is the role of useRef() Hook?",
+    "fullLine": "Q4: What is the role of useRef() Hook?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (1).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (1).jpeg)\n\n*Reference image for Q4: What is the role of useRef() Hook?*"
+  },
+  {
+    "id": 27,
+    "chapter": "Chapter 9: useCallback / useMemo / useRef / useLayoutEffect",
+    "qNum": "Q5",
+    "title": "What is useLayoutEffect() Hook? Compare it with useEffect() hook.",
+    "fullLine": "Q5: What is useLayoutEffect() Hook? Compare it with useEffect() hook.",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (2).jpeg)\n\n*Reference image for Q5: What is useLayoutEffect() Hook? Compare it with useEffect() hook.*"
+  },
+  {
+    "id": 28,
+    "chapter": "Chapter 10: Hooks - Best Practices / Short Answer",
+    "qNum": "Q1",
+    "title": "What are the Rules or Best Practices for hooks implementation?",
+    "fullLine": "Q1: What are the Rules or Best Practices for hooks implementation?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (3).jpeg)\n\n*Reference image for Q1: What are the Rules or Best Practices for hooks implementation?*"
+  },
+  {
+    "id": 29,
+    "chapter": "Chapter 10: Hooks - Best Practices / Short Answer",
+    "qNum": "Q2",
+    "title": "What are Custom Hooks ?",
+    "fullLine": "Q2: What are Custom Hooks ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (4).jpeg)\n\n*Reference image for Q2: What are Custom Hooks ?*"
+  },
+  {
+    "id": 30,
+    "chapter": "Chapter 10: Hooks - Best Practices / Short Answer",
+    "qNum": "Q3",
+    "title": "Tell 3 scenarios in which you can use useEffect() hook?",
+    "fullLine": "Q3: Tell 3 scenarios in which you can use useEffect() hook?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (5).jpeg)\n\n*Reference image for Q3: Tell 3 scenarios in which you can use useEffect() hook?*"
+  },
+  {
+    "id": 31,
+    "chapter": "Chapter 10: Hooks - Best Practices / Short Answer",
+    "qNum": "Q7",
+    "title": "What is the advantage of React Hooks over Lifecycle methods?",
+    "fullLine": "Q7: What is the advantage of React Hooks over Lifecycle methods?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (6).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (6).jpeg)\n\n*Reference image for Q7: What is the advantage of React Hooks over Lifecycle methods?*"
+  },
+  {
+    "id": 32,
+    "chapter": "Chapter 10: Hooks - Best Practices / Short Answer",
+    "qNum": "Q8",
+    "title": "What is Context API ?",
+    "fullLine": "Q8: What is Context API ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (7).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (7).jpeg)\n\n*Reference image for Q8: What is Context API ?*"
+  },
+  {
+    "id": 33,
+    "chapter": "Chapter 11: Lifecycle Methods - I",
+    "qNum": "Q3",
+    "title": "What are Constructors in class components? When to use them?",
+    "fullLine": "Q3: What are Constructors in class components? When to use them?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (8).jpeg)\n\n*Reference image for Q3: What are Constructors in class components? When to use them?*"
+  },
+  {
+    "id": 34,
+    "chapter": "Chapter 12: Lifecycle Methods - II",
+    "qNum": "Q1",
+    "title": "What is the role of componentDidUpdate() method in component life cycle?",
+    "fullLine": "Q1: What is the role of componentDidUpdate() method in component life cycle?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM.jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM.jpeg)\n\n*Reference image for Q1: What is the role of componentDidUpdate() method in component life cycle?*"
+  },
+  {
+    "id": 35,
+    "chapter": "Chapter 13: Controlled Components",
+    "qNum": "Q2",
+    "title": "What are the Differences btw Controlled & Uncontrolled Components?",
+    "fullLine": "Q2: What are the Differences btw Controlled & Uncontrolled Components?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (1).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (1).jpeg)\n\n*Reference image for Q2: What are the Differences btw Controlled & Uncontrolled Components?*"
+  },
+  {
+    "id": 36,
+    "chapter": "Chapter 13: Controlled Components",
+    "qNum": "Q4",
+    "title": "What are the advantages of using controlled components in React forms?",
+    "fullLine": "Q4: What are the advantages of using controlled components in React forms?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (2).jpeg)\n\n*Reference image for Q4: What are the advantages of using controlled components in React forms?*"
+  },
+  {
+    "id": 37,
+    "chapter": "Chapter 13: Controlled Components",
+    "qNum": "Q8",
+    "title": "In what scenarios might using uncontrolled components be advantageous?",
+    "fullLine": "Q8: In what scenarios might using uncontrolled components be advantageous?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (1).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (1).jpeg)\n\n*Reference image for Q8: In what scenarios might using uncontrolled components be advantageous?*"
+  },
+  {
+    "id": 38,
+    "chapter": "Chapter 14: Code Splitting",
+    "qNum": "Q6",
+    "title": "What is the purpose of the fallback prop in Suspense?",
+    "fullLine": "Q6: What is the purpose of the fallback prop in Suspense?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (3).jpeg)\n\n*Reference image for Q6: What is the purpose of the fallback prop in Suspense?*"
+  },
+  {
+    "id": 39,
+    "chapter": "Chapter 15: React - Others",
+    "qNum": "Q3",
+    "title": "What are the differences between React & React Native ?",
+    "fullLine": "Q3: What are the differences between React & React Native ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (4).jpeg)\n\n*Reference image for Q3: What are the differences between React & React Native ?*"
+  },
+  {
+    "id": 40,
+    "chapter": "Chapter 15: React - Others",
+    "qNum": "Q5",
+    "title": "What are the Top 3 ways to achieve state management? When to use what in React?",
+    "fullLine": "Q5: What are the Top 3 ways to achieve state management? When to use what in React?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (10).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (10).jpeg)\n\n*Reference image for Q5: What are the Top 3 ways to achieve state management? When to use what in React?*"
+  },
+  {
+    "id": 41,
+    "chapter": "Chapter 15: React - Others",
+    "qNum": "Q6",
+    "title": "How can you Implement Authentication in a React application?",
+    "fullLine": "Q6: How can you Implement Authentication in a React application?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (6).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (6).jpeg)\n\n*Reference image for Q6: How can you Implement Authentication in a React application?*"
+  },
+  {
+    "id": 42,
+    "chapter": "Chapter 15: React - Others",
+    "qNum": "Q7",
+    "title": "What is the use of React Profiler ?",
+    "fullLine": "Q7: What is the use of React Profiler ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (14).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (14).jpeg)\n\n*Reference image for Q7: What is the use of React Profiler ?*"
+  },
+  {
+    "id": 43,
+    "chapter": "Chapter 15: React - Others",
+    "qNum": "Q11",
+    "title": "Explain Reactive Programming with example?",
+    "fullLine": "Q11: Explain Reactive Programming with example?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (7).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.35 PM (7).jpeg)\n\n*Reference image for Q11: Explain Reactive Programming with example?*"
+  },
+  {
+    "id": 44,
+    "chapter": "Chapter 16: Action / Store / Reducer",
+    "qNum": "Q3",
+    "title": "What is the Flow of data in React while using Redux?",
+    "fullLine": "Q3: What is the Flow of data in React while using Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM.jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM.jpeg)\n\n*Reference image for Q3: What is the Flow of data in React while using Redux?*"
+  },
+  {
+    "id": 45,
+    "chapter": "Chapter 16: Action / Store / Reducer",
+    "qNum": "Q4",
+    "title": "How to install Redux for React application?",
+    "fullLine": "Q4: How to install Redux for React application?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (1).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (1).jpeg)\n\n*Reference image for Q4: How to install Redux for React application?*"
+  },
+  {
+    "id": 46,
+    "chapter": "Chapter 16: Action / Store / Reducer",
+    "qNum": "Q6",
+    "title": "Difference between Action Creators , Action Object & Action Type ?",
+    "fullLine": "Q6: Difference between Action Creators , Action Object & Action Type ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (2).jpeg)\n\n*Reference image for Q6: Difference between Action Creators , Action Object & Action Type ?*"
+  },
+  {
+    "id": 47,
+    "chapter": "Chapter 16: Action / Store / Reducer",
+    "qNum": "Q7",
+    "title": "Explain React Component Structure while using Redux?",
+    "fullLine": "Q7: Explain React Component Structure while using Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (3).jpeg)\n\n*Reference image for Q7: Explain React Component Structure while using Redux?*"
+  },
+  {
+    "id": 48,
+    "chapter": "Chapter 17: Core Principles / Pros-Cons / Local & Redux State",
+    "qNum": "Q4",
+    "title": "What are the challenges or disadvantages while using Redux?",
+    "fullLine": "Q4: What are the challenges or disadvantages while using Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (4).jpeg)\n\n*Reference image for Q4: What are the challenges or disadvantages while using Redux?*"
+  },
+  {
+    "id": 49,
+    "chapter": "Chapter 18: Redux - Short Answer",
+    "qNum": "Q2",
+    "title": "What is the role of Connect function in React-Redux?",
+    "fullLine": "Q2: What is the role of Connect function in React-Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (5).jpeg)\n\n*Reference image for Q2: What is the role of Connect function in React-Redux?*"
+  },
+  {
+    "id": 50,
+    "chapter": "Chapter 18: Redux - Short Answer",
+    "qNum": "Q3",
+    "title": "What are the 4 Important Files in React-Redux project?",
+    "fullLine": "Q3: What are the 4 Important Files in React-Redux project?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (6).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (6).jpeg)\n\n*Reference image for Q3: What are the 4 Important Files in React-Redux project?*"
+  },
+  {
+    "id": 51,
+    "chapter": "Chapter 18: Redux - Short Answer",
+    "qNum": "Q5",
+    "title": "Explain the concept of immutability in the context of Redux?",
+    "fullLine": "Q5: Explain the concept of immutability in the context of Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (7).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (7).jpeg)\n\n*Reference image for Q5: Explain the concept of immutability in the context of Redux?*"
+  },
+  {
+    "id": 52,
+    "chapter": "Chapter 18: Redux - Short Answer",
+    "qNum": "Q6",
+    "title": "Which are the typical properties of an Action object in React-Redux project?",
+    "fullLine": "Q6: Which are the typical properties of an Action object in React-Redux project?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (8).jpeg)\n\n*Reference image for Q6: Which are the typical properties of an Action object in React-Redux project?*"
+  },
+  {
+    "id": 53,
+    "chapter": "Chapter 18: Redux - Short Answer",
+    "qNum": "Q9",
+    "title": "How does Redux handle communication between components?",
+    "fullLine": "Q9: How does Redux handle communication between components?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (1).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (1).jpeg)\n\n*Reference image for Q9: How does Redux handle communication between components?*"
+  },
+  {
+    "id": 54,
+    "chapter": "Chapter 19: Thunk / Middleware / Flux",
+    "qNum": "Q1",
+    "title": "What is the difference between Regular Action creator & Thunk action creator?",
+    "fullLine": "Q1: What is the difference between Regular Action creator & Thunk action creator?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (2).jpeg)\n\n*Reference image for Q1: What is the difference between Regular Action creator & Thunk action creator?*"
+  },
+  {
+    "id": 55,
+    "chapter": "Chapter 19: Thunk / Middleware / Flux",
+    "qNum": "Q2",
+    "title": "Explain the concept of Middleware in React-Redux?",
+    "fullLine": "Q2: Explain the concept of Middleware in React-Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (4).jpeg)\n\n*Reference image for Q2: Explain the concept of Middleware in React-Redux?*"
+  },
+  {
+    "id": 56,
+    "chapter": "Chapter 19: Thunk / Middleware / Flux",
+    "qNum": "Q3",
+    "title": "How can you handle Asynchronous Operations & side-effects in React-Redux?",
+    "fullLine": "Q3: How can you handle Asynchronous Operations & side-effects in React-Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (3).jpeg)\n\n*Reference image for Q3: How can you handle Asynchronous Operations & side-effects in React-Redux?*"
+  },
+  {
+    "id": 57,
+    "chapter": "Chapter 19: Thunk / Middleware / Flux",
+    "qNum": "Q4",
+    "title": "How does Error Handling work in Redux?",
+    "fullLine": "Q4: How does Error Handling work in Redux?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (3).jpeg)\n\n*Reference image for Q4: How does Error Handling work in Redux?*"
+  },
+  {
+    "id": 58,
+    "chapter": "Chapter 19: Thunk / Middleware / Flux",
+    "qNum": "Q5",
+    "title": "What is the difference between Flux & Redux ?",
+    "fullLine": "Q5: What is the difference between Flux & Redux ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (4).jpeg)\n\n*Reference image for Q5: What is the difference between Flux & Redux ?*"
+  },
+  {
+    "id": 59,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q1",
+    "title": "What are Variables ? What is the difference between var, let, and const ?",
+    "fullLine": "Q1: What are Variables ? What is the difference between var, let, and const ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (5).jpeg)\n\n*Reference image for Q1: What are Variables ? What is the difference between var, let, and const ?*"
+  },
+  {
+    "id": 60,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q2",
+    "title": "What are the Types of Conditions statements in JS?",
+    "fullLine": "Q2: What are the Types of Conditions statements in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (6).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (6).jpeg)\n\n*Reference image for Q2: What are the Types of Conditions statements in JS?*"
+  },
+  {
+    "id": 61,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q3",
+    "title": "What is Error Handling in JS?",
+    "fullLine": "Q3: What is Error Handling in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (3).jpeg)\n\n*Reference image for Q3: What is Error Handling in JS?*"
+  },
+  {
+    "id": 62,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q4",
+    "title": "What is the difference between Spread and Rest operator in JS?",
+    "fullLine": "Q4: What is the difference between Spread and Rest operator in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (7).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (7).jpeg)\n\n*Reference image for Q4: What is the difference between Spread and Rest operator in JS?*"
+  },
+  {
+    "id": 63,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q5",
+    "title": "What are Arrays in JS? How to get, add & remove elements from arrays?",
+    "fullLine": "Q5: What are Arrays in JS? How to get, add & remove elements from arrays?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (8).jpeg)\n\n*Reference image for Q5: What are Arrays in JS? How to get, add & remove elements from arrays?*"
+  },
+  {
+    "id": 64,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q6",
+    "title": "What is Array Destructuring in JS?",
+    "fullLine": "Q6: What is Array Destructuring in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (10).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (10).jpeg)\n\n*Reference image for Q6: What is Array Destructuring in JS?*"
+  },
+  {
+    "id": 65,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q7",
+    "title": "What are Functions in JS? What are the types of function?",
+    "fullLine": "Q7: What are Functions in JS? What are the types of function?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (11).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (11).jpeg)\n\n*Reference image for Q7: What are Functions in JS? What are the types of function?*"
+  },
+  {
+    "id": 66,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q8",
+    "title": "Difference between Named and Anonymous functions ? When to use what?",
+    "fullLine": "Q8: Difference between Named and Anonymous functions ? When to use what?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (21).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (21).jpeg)\n\n*Reference image for Q8: Difference between Named and Anonymous functions ? When to use what?*"
+  },
+  {
+    "id": 67,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q9",
+    "title": "What is Function Expression in JS?",
+    "fullLine": "Q9: What is Function Expression in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (11).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (11).jpeg)\n\n*Reference image for Q9: What is Function Expression in JS?*"
+  },
+  {
+    "id": 68,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q10",
+    "title": "What are Arrow Functions in JS? What is it use?",
+    "fullLine": "Q10: What are Arrow Functions in JS? What is it use?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.34 PM (8).jpeg)\n\n*Reference image for Q10: What are Arrow Functions in JS? What is it use?*"
+  },
+  {
+    "id": 69,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q11",
+    "title": "What are Callback Functions ? What is it use?",
+    "fullLine": "Q11: What are Callback Functions ? What is it use?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.38 PM.jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.38 PM.jpeg)\n\n*Reference image for Q11: What are Callback Functions ? What is it use?*"
+  },
+  {
+    "id": 70,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q12",
+    "title": "What is Higher-order function In JS?",
+    "fullLine": "Q12: What is Higher-order function In JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (1).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (1).jpeg)\n\n*Reference image for Q12: What is Higher-order function In JS?*"
+  },
+  {
+    "id": 71,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q13",
+    "title": "What are Pure and Impure functions in JS?",
+    "fullLine": "Q13: What are Pure and Impure functions in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg)\n\n*Reference image for Q13: What are Pure and Impure functions in JS?*"
+  },
+  {
+    "id": 72,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q14",
+    "title": "What are template literals and string interpolation in strings?",
+    "fullLine": "Q14: What are template literals and string interpolation in strings?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (2).jpeg)\n\n*Reference image for Q14: What are template literals and string interpolation in strings?*"
+  },
+  {
+    "id": 73,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q15",
+    "title": "What are Objects in JS?",
+    "fullLine": "Q15: What are Objects in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (3).jpeg)\n\n*Reference image for Q15: What are Objects in JS?*"
+  },
+  {
+    "id": 74,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q16",
+    "title": "What is the difference between an array and an object ?",
+    "fullLine": "Q16: What is the difference between an array and an object ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (7).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (7).jpeg)\n\n*Reference image for Q16: What is the difference between an array and an object ?*"
+  },
+  {
+    "id": 75,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q17",
+    "title": "How do you add or modify or delete properties of an object?",
+    "fullLine": "Q17: How do you add or modify or delete properties of an object?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (4).jpeg)\n\n*Reference image for Q17: How do you add or modify or delete properties of an object?*"
+  },
+  {
+    "id": 76,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q19",
+    "title": "What is the difference between synchronous and asynchronous programming?",
+    "fullLine": "Q19: What is the difference between synchronous and asynchronous programming?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.37 PM (2).jpeg)\n\n*Reference image for Q19: What is the difference between synchronous and asynchronous programming?*"
+  },
+  {
+    "id": 77,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q21",
+    "title": "How to implement Promises in JavaScript?",
+    "fullLine": "Q21: How to implement Promises in JavaScript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.38 PM (5).jpeg)\n\n*Reference image for Q21: How to implement Promises in JavaScript?*"
+  },
+  {
+    "id": 78,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q22",
+    "title": "What is the purpose of async/ await ? Compare it with Promises?",
+    "fullLine": "Q22: What is the purpose of async/ await ? Compare it with Promises?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.36 PM (8).jpeg)\n\n*Reference image for Q22: What is the purpose of async/ await ? Compare it with Promises?*"
+  },
+  {
+    "id": 79,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q23",
+    "title": "What are Classes in JS?",
+    "fullLine": "Q23: What are Classes in JS?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg)\n\n*Reference image for Q23: What are Classes in JS?*"
+  },
+  {
+    "id": 80,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q24",
+    "title": "What is a Constructor ?",
+    "fullLine": "Q24: What is a Constructor ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg)\n\n*Reference image for Q24: What is a Constructor ?*"
+  },
+  {
+    "id": 81,
+    "chapter": "Chapter 20: JS Essentials for React",
+    "qNum": "Q25",
+    "title": "What is the use of this keyword ?",
+    "fullLine": "Q25: What is the use of this keyword ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM.jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM.jpeg)\n\n*Reference image for Q25: What is the use of this keyword ?*"
+  },
+  {
+    "id": 82,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q1",
+    "title": "What is Typescript ? Or What is the difference between Typescript and Javascript?",
+    "fullLine": "Q1: What is Typescript ? Or What is the difference between Typescript and Javascript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg)\n\n*Reference image for Q1: What is Typescript ? Or What is the difference between Typescript and Javascript?*"
+  },
+  {
+    "id": 83,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q2",
+    "title": "How to install Typescript and check version?",
+    "fullLine": "Q2: How to install Typescript and check version?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (1).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (1).jpeg)\n\n*Reference image for Q2: How to install Typescript and check version?*"
+  },
+  {
+    "id": 84,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q3",
+    "title": "What is the difference between let and var keyword?",
+    "fullLine": "Q3: What is the difference between let and var keyword?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (8).jpeg)\n\n*Reference image for Q3: What is the difference between let and var keyword?*"
+  },
+  {
+    "id": 85,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q4",
+    "title": "What is Type annotation ?",
+    "fullLine": "Q4: What is Type annotation ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (21).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (21).jpeg)\n\n*Reference image for Q4: What is Type annotation ?*"
+  },
+  {
+    "id": 86,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q5",
+    "title": "What are Built in/ Primitive and User-Defined/ Non-primitive Types in Typescript?",
+    "fullLine": "Q5: What are Built in/ Primitive and User-Defined/ Non-primitive Types in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (2).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (2).jpeg)\n\n*Reference image for Q5: What are Built in/ Primitive and User-Defined/ Non-primitive Types in Typescript?*"
+  },
+  {
+    "id": 87,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q6",
+    "title": "What is “any” type in Typescript?",
+    "fullLine": "Q6: What is “any” type in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (8).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (8).jpeg)\n\n*Reference image for Q6: What is “any” type in Typescript?*"
+  },
+  {
+    "id": 88,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q7",
+    "title": "What is Enum type in Typescript?",
+    "fullLine": "Q7: What is Enum type in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (3).jpeg)\n\n*Reference image for Q7: What is Enum type in Typescript?*"
+  },
+  {
+    "id": 89,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q8",
+    "title": "What is the difference between void and never types in Typescript?",
+    "fullLine": "Q8: What is the difference between void and never types in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg)\n\n*Reference image for Q8: What is the difference between void and never types in Typescript?*"
+  },
+  {
+    "id": 90,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q9",
+    "title": "What is Type Assertion in Typescript?",
+    "fullLine": "Q9: What is Type Assertion in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (4).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (4).jpeg)\n\n*Reference image for Q9: What is Type Assertion in Typescript?*"
+  },
+  {
+    "id": 91,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q10",
+    "title": "What are Arrow Functions in Typescript?",
+    "fullLine": "Q10: What are Arrow Functions in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (9).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (9).jpeg)\n\n*Reference image for Q10: What are Arrow Functions in Typescript?*"
+  },
+  {
+    "id": 92,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q11",
+    "title": "What is Object Oriented Programming in Typescript?",
+    "fullLine": "Q11: What is Object Oriented Programming in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg)\n\n*Reference image for Q11: What is Object Oriented Programming in Typescript?*"
+  },
+  {
+    "id": 93,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q12",
+    "title": "What are Classes and Objects in Typescript?",
+    "fullLine": "Q12: What are Classes and Objects in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg)\n\n*Reference image for Q12: What are Classes and Objects in Typescript?*"
+  },
+  {
+    "id": 94,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q13",
+    "title": "What is Constructor ?",
+    "fullLine": "Q13: What is Constructor ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (12).jpeg)\n\n*Reference image for Q13: What is Constructor ?*"
+  },
+  {
+    "id": 95,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q14",
+    "title": "What are Access Modifiers in Typescript?",
+    "fullLine": "Q14: What are Access Modifiers in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (3).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (3).jpeg)\n\n*Reference image for Q14: What are Access Modifiers in Typescript?*"
+  },
+  {
+    "id": 96,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q15",
+    "title": "What is Encapsulation in Typescript?",
+    "fullLine": "Q15: What is Encapsulation in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg)\n\n*Reference image for Q15: What is Encapsulation in Typescript?*"
+  },
+  {
+    "id": 97,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q16",
+    "title": "What is Inheritance in Typescript?",
+    "fullLine": "Q16: What is Inheritance in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg)\n\n*Reference image for Q16: What is Inheritance in Typescript?*"
+  },
+  {
+    "id": 98,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q17",
+    "title": "What is Polymorphism in Typescript?",
+    "fullLine": "Q17: What is Polymorphism in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (5).jpeg)\n\n*Reference image for Q17: What is Polymorphism in Typescript?*"
+  },
+  {
+    "id": 99,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q18",
+    "title": "What is Interface in Typescript?",
+    "fullLine": "Q18: What is Interface in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (9).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.33 PM (9).jpeg)\n\n*Reference image for Q18: What is Interface in Typescript?*"
+  },
+  {
+    "id": 100,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q19",
+    "title": "What's the difference between extends and implements in TypeScript ?",
+    "fullLine": "Q19: What's the difference between extends and implements in TypeScript ?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg)\n\n*Reference image for Q19: What's the difference between extends and implements in TypeScript ?*"
+  },
+  {
+    "id": 101,
+    "chapter": "Chapter 21: Typescript",
+    "qNum": "Q20",
+    "title": "Is Multiple Inheritance possible in Typescript?",
+    "fullLine": "Q20: Is Multiple Inheritance possible in Typescript?",
+    "imagePath": "/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg",
+    "hasAnswerImage": true,
+    "body": "![Answer Image](/New/WhatsApp Image 2026-08-09 at 5.18.39 PM (9).jpeg)\n\n*Reference image for Q20: Is Multiple Inheritance possible in Typescript?*"
+  }
+]

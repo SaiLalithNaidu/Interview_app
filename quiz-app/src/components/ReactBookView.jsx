@@ -7,6 +7,9 @@ import {
 
 // Helper to fetch slide images from jsDelivr CDN in production or local public folder in dev
 const getImagePath = (pageNum) => {
+  if (typeof pageNum === 'string' && pageNum.startsWith('/')) {
+    return pageNum;
+  }
   const isProd = import.meta.env.PROD;
   if (isProd) {
     return `https://cdn.jsdelivr.net/gh/SaiLalithNaidu/Interview_app@main/quiz-app/public/react_images/page_${pageNum}.png`;
@@ -695,8 +698,8 @@ function ReactBookView() {
                           {/* Slide Image */}
                           <div className="slide-image-wrapper">
                             <img
-                              src={getImagePath(activeQuestion.pages[activePageIndex])}
-                              alt={`Question ${activeQuestion.qNum} Slide ${activeQuestion.pages[activePageIndex]}`}
+                              src={activeQuestion.image || getImagePath(activeQuestion.pages?.[activePageIndex])}
+                              alt={`Question ${activeQuestion.qNum} Slide`}
                               className="slide-img"
                               style={{ transform: `scale(${zoomScale})` }}
                               onError={() => setImgLoadError(true)}
